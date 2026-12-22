@@ -2,94 +2,55 @@
 
 **Learn. Practise. Test. Excel.**
 
-MedPrep AI is a **free, open-source, AI-powered medical and surgical examination preparation platform**.
-It generates examination-standard multiple-choice questions with Google Gemini AI, runs timed
-examination simulations, and works **online and offline** as an installable Progressive Web App (PWA).
+A free, open-source, AI-powered medical and surgical exam preparation platform. No sign-up. No tracking. Just open it and start learning.
 
-> ⚠️ **Educational use only.** MedPrep AI is a revision tool. It is **not** a clinical decision-support
-> system and does **not** provide medical advice. Always verify content against current textbooks,
-> recognised examination resources, and applicable clinical guidelines.
+🌐 **Live:** [medprep-ai.onrender.com](https://medprep-ai.onrender.com/)
 
 ---
 
-## Status
+## What it does
 
-| Area                                                                          | Status      |
-| ----------------------------------------------------------------------------- | ----------- |
-| Phase 1 — Planning, architecture, initial setup                               | ✅ Complete |
-| Phase 2 — Backend initialization & dependencies                               | ⏳ Next     |
-| Phases 3–15 — Backend (Express, MongoDB, models, APIs, Gemini, engine, tests) | 🔜 Planned  |
-| Phases 16–25 — Frontend (HTML/CSS/JS, PWA, offline, integration)              | 🔜 Planned  |
-| Phases 26–29 — Testing, open-source release, Render deployment                | 🔜 Planned  |
+MedPrep AI helps medical students, healthcare students, graduates, and professionals prepare for medical and surgical examinations. It generates examination-standard multiple-choice questions with Google Gemini AI, runs timed exam simulations, and works **online and offline** as an installable Progressive Web App.
 
-See [`docs/PHASES.md`](docs/PHASES.md) for the full 29-phase checklist.
+**Core features:**
+
+- 🤖 **AI-generated MCQs** — four options, one correct answer, detailed explanations covering every distractor
+- ⏱️ **Timed exam simulations** — countdown timer with auto-submit on expiry, warning states at 5 min and 1 min
+- 🎯 **Practice mode** — answer at your own pace with instant feedback
+- 📚 **Flashcards** — 3D flip animation, keyboard navigation, browse and study modes
+- 📝 **Revision notes** — structured markdown summaries with key points and related topics
+- 💬 **AI Revision Assistant** — ask any medical question, get a structured answer
+- 🔁 **Mistake review** — revisit every wrong answer across all sessions
+- 📊 **Results dashboard** — score ring, per-topic performance bars, question-by-question review
+- 📴 **Offline mode** — download subject bundles, take quizzes without internet, sync when back online
+- 🎨 **Premium UI** — dark/light modes, responsive design, subtle animations
+- 🔐 **No accounts** — progress stored locally; anonymous ID for cross-session history
+
+**Coverage:** 51 subjects across 4 disciplines — Basic Medical Sciences, Clinical Medicine, Surgical Sciences, and Other Medical Disciplines.
 
 ---
 
-## Technology Stack
+## Tech stack
 
 | Layer      | Technology                                      |
 | ---------- | ----------------------------------------------- |
 | Backend    | Node.js, Express.js, Mongoose                   |
 | Database   | MongoDB Atlas                                   |
-| AI         | Google Gemini API                               |
+| AI         | Google Gemini (`@google/genai`)                 |
 | Frontend   | HTML5, CSS3, Vanilla JavaScript, Fetch API, PWA |
 | Testing    | Jest, Supertest                                 |
 | Deployment | Render                                          |
 
-No React, Next.js, Vue, Angular, or EJS. The Express server serves the HTML, CSS, JS, images,
-`manifest.json`, and `service-worker.js` directly.
-
 ---
 
-## Key Features (target)
-
-- AI-generated medical & surgical MCQs with detailed explanations
-- Timed examination simulations with auto-submit
-- Practice mode, exam mode, quick quiz, clinical cases, surgical practice
-- Flashcards, AI revision assistant, topic revision notes, daily challenge
-- Mistake review and performance dashboard
-- **No registration or sign-in required** — progress stored locally (localStorage + IndexedDB)
-- Installable PWA with offline quizzes and timers
-- Dark and light modes
-
----
-
-## Quick Start (after Phase 2 is complete)
+## Quick start
 
 ```bash
-# 1. Clone and install
-git clone https://github.com/<your-username>/medprep-ai.git
+git clone https://github.com/your-username/medprep-ai.git
 cd medprep-ai
 npm install
-
-# 2. Configure environment
-copy .env.example .env
-# Then edit .env and fill in MONGODB_URI and GEMINI_API_KEY
-
-# 3. Run in development
+cp .env.example .env
+# Fill in MONGODB_URI and GEMINI_API_KEY
+npm run seed
 npm run dev
-# Open http://localhost:3000
 ```
-
----
-
-## Documentation
-
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — system design and request flow
-- [`docs/PHASES.md`](docs/PHASES.md) — development roadmap
-- [`CONTRIBUTING.md`](CONTRIBUTING.md) — how to contribute
-- [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) — community guidelines
-
----
-
-## Contributing
-
-Contributions of medical MCQs, surgical MCQs, clinical cases, revision notes, flashcards, and
-corrections are welcome. Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) first.
-
----
-
-## License
-
-[MIT](LICENSE) © 2025 MedPrep AI Contributors

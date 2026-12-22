@@ -117,3 +117,34 @@ describe('Landing page — static assets', () => {
     expect(res.text).toContain('/js/home.js');
   });
 });
+
+describe('Mobile menu (Phase 25.6)', () => {
+  test('landing.css mobile media query sets display: flex on .site-nav__list', async () => {
+    const res = await request(app).get('/css/landing.css');
+    expect(res.text).toMatch(/\.site-nav__list\s*\{[^}]*display:\s*flex/);
+  });
+
+  test('landing.css does not hide .site-nav__list', async () => {
+    const res = await request(app).get('/css/landing.css');
+    expect(res.text).not.toMatch(/\.site-nav__list\s*\{[^}]*display:\s*none/);
+  });
+
+  test('landing.css loads after components.css on every page', async () => {
+    const pages = ['/', '/subjects', '/subjects/cardiology', '/quiz', '/play', '/history'];
+    for (const p of pages) {
+      const res = await request(app).get(p);
+      const componentsPos = res.text.indexOf('/css/components.css');
+      const landingPos = res.text.indexOf('/css/landing.css');
+      expect(landingPos).toBeGreaterThan(componentsPos);
+    }
+  });
+
+  test('mobile menu toggle and nav targets exist on every page with a nav', async () => {
+    const pages = ['/', '/subjects', '/subjects/cardiology', '/quiz', '/history', '/mistakes', '/assistant', '/flashcards', '/notes'];
+    for (const p of pages) {
+      const res = await request(app).get(p);
+      expect(res.text).toContain('data-menu-toggle');
+      expect(res.text).toContain('id="primary-nav"');
+    }
+  });
+});

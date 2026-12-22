@@ -78,9 +78,7 @@
   background: var(--color-surface-2);
 }
 
-@media (max-width: 640px) {
-  .site-nav__list { display: none; }
-}
+
 
 /* ---------- Buttons ---------- */
 
@@ -322,3 +320,4 @@
   .pwa-install-banner { animation: none; }
   .btn-primary::after { display: none; }
 }
+

@@ -60,7 +60,7 @@
     box-shadow: var(--shadow-lg);
   }
   .site-nav--open { display: block; }
-  .site-nav__list { flex-direction: column; gap: 0.25rem; }
+  .site-nav__list { display: flex; flex-direction: column; gap: 0.25rem; }
   .site-nav a { display: block; padding: 0.75rem 0.5rem; font-size: var(--text-base); color: var(--color-text); }
 }
 
@@ -744,3 +744,4 @@
   background: var(--color-danger-soft);
   color: var(--color-danger);
 }
+
