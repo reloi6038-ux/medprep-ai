@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a2540" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+    <meta name="robots" content="noindex" />
+    <title>Admin — MedPrep AI</title>
+
+    <script src="/js/theme-bootstrap.js"></script>
+
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/themes.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/landing.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="/" aria-label="MedPrep AI home">
+          <img class="brand__mark" src="/icons/icon.svg" alt="" width="32" height="32" aria-hidden="true" />
+          <span class="brand__text">MedPrep<span class="brand__accent">AI</span></span>
+        </a>
+
+        <div class="site-header__actions">
+          <button
+            type="button"
+            class="icon-btn"
+            data-theme-toggle
+            aria-label="Toggle dark mode"
+            title="Toggle dark mode"
+          >
+            <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="container container--narrow">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li aria-current="page">Admin</li>
+          </ol>
+        </nav>
+
+        <!-- Auth gate -->
+        <div class="admin-gate" data-admin-gate>
+          <div class="admin-gate__card">
+            <span class="admin-gate__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </span>
+            <h1 class="admin-gate__title">Admin access</h1>
+            <p class="admin-gate__hint">
+              Enter the <code>ADMIN_KEY</code> from your <code>.env</code> file.
+            </p>
+
+            <form class="admin-gate__form" data-auth-form novalidate>
+              <input
+                type="password"
+                name="adminKey"
+                class="admin-gate__input"
+                placeholder="Admin key"
+                autocomplete="off"
+                aria-label="Admin key"
+                required
+              />
+              <button type="submit" class="btn btn-primary" data-auth-submit>Unlock</button>
+            </form>
+
+            <p class="admin-gate__error is-hidden" data-auth-error role="alert"></p>
+            <p class="admin-gate__warning">
+              Development-only auth. The key is stored in <code>sessionStorage</code> and
+              cleared when you close the tab.
+            </p>
+          </div>
+        </div>
+
+        <!-- Main admin content -->
+        <div class="admin-main" data-admin-main hidden>
+          <header class="admin-main__header">
+            <div>
+              <h1 class="admin-main__title">Content management</h1>
+              <p class="admin-main__subtitle">
+                Add, edit, or remove subjects and topics.
+              </p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-logout>Logout</button>
+          </header>
+
+          <!-- Subjects -->
+          <section class="admin-section" data-subjects-section>
+            <header class="admin-section__header">
+              <h2 class="admin-section__title">Subjects</h2>
+              <p class="admin-section__count" data-subjects-count>—</p>
+            </header>
+
+            <form class="admin-form" data-subject-form novalidate>
+              <input type="hidden" name="id" />
+              <div class="admin-form__row">
+                <label class="admin-form__field">
+                  <span class="admin-form__label">Name *</span>
+                  <input type="text" name="name" class="admin-form__input" placeholder="Cardiology" required />
+                </label>
+                <label class="admin-form__field">
+                  <span class="admin-form__label">Slug (optional)</span>
+                  <input type="text" name="slug" class="admin-form__input" placeholder="cardiology" />
+                  <span class="admin-form__hint" data-subject-slug-hint>Auto-generated from the name.</span>
+                </label>
+              </div>
+              <div class="admin-form__row">
+                <label class="admin-form__field">
+                  <span class="admin-form__label">Category *</span>
+                  <select name="category" class="admin-form__select" required>
+                    <option value="">Choose…</option>
+                    <option value="basic-sciences">Basic Sciences</option>
+                    <option value="clinical-medicine">Clinical Medicine</option>
+                    <option value="surgical-sciences">Surgical Sciences</option>
+                    <option value="other-disciplines">Other Disciplines</option>
+                  </select>
+                </label>
+                <label class="admin-form__field">
+                  <span class="admin-form__label">Order</span>
+                  <input type="number" name="order" class="admin-form__input" min="0" max="9999" value="0" />
+                </label>
+              </div>
+              <label class="admin-form__field">
+                <span class="admin-form__label">Description</span>
+                <textarea name="description" class="admin-form__textarea" rows="2" maxlength="1000"></textarea>
+              </label>
+              <div class="admin-form__actions">
+                <button type="button" class="btn btn-secondary btn-sm is-hidden" data-subject-cancel>Cancel</button>
+                <button type="submit" class="btn btn-primary btn-sm" data-subject-submit>Create subject</button>
+              </div>
+              <p class="admin-form__error is-hidden" data-subject-error role="alert"></p>
+            </form>
+
+            <ul class="admin-list" data-subjects-list>
+              <li class="admin-list__empty">Loading subjects…</li>
+            </ul>
+          </section>
+
+          <!-- Topics -->
+          <section class="admin-section" data-topics-section>
+            <header class="admin-section__header">
+              <h2 class="admin-section__title">Topics</h2>
+              <p class="admin-section__count" data-topics-count>—</p>
+            </header>
+
+            <form class="admin-form" data-topic-form novalidate>
+              <input type="hidden" name="id" />
+              <div class="admin-form__row">
+                <label class="admin-form__field">
+                  <span class="admin-form__label">Subject *</span>
+                  <select name="subject" class="admin-form__select" required data-topic-subject>
+                    <option value="">Choose a subject…</option>
+                  </select>
+                </label>
+                <label class="admin-form__field">
+                  <span class="admin-form__label">Name *</span>
+                  <input type="text" name="name" class="admin-form__input" placeholder="Heart Failure" required />
+                </label>
+              </div>
+              <div class="admin-form__row">
+                <label class="admin-form__field">
+                  <span class="admin-form__label">Slug (optional)</span>
+                  <input type="text" name="slug" class="admin-form__input" placeholder="heart-failure" />
+                  <span class="admin-form__hint" data-topic-slug-hint>Auto-generated from the name.</span>
+                </label>
+                <label class="admin-form__field">
+                  <span class="admin-form__label">Order</span>
+                  <input type="number" name="order" class="admin-form__input" min="0" max="9999" value="0" />
+                </label>
+              </div>
+              <label class="admin-form__field">
+                <span class="admin-form__label">Description</span>
+                <textarea name="description" class="admin-form__textarea" rows="2" maxlength="500"></textarea>
+              </label>
+              <div class="admin-form__actions">
+                <button type="button" class="btn btn-secondary btn-sm is-hidden" data-topic-cancel>Cancel</button>
+                <button type="submit" class="btn btn-primary btn-sm" data-topic-submit>Create topic</button>
+              </div>
+              <p class="admin-form__error is-hidden" data-topic-error role="alert"></p>
+            </form>
+
+            <ul class="admin-list" data-topics-list>
+              <li class="admin-list__empty">Loading topics…</li>
+            </ul>
+          </section>
+        </div>
+
+        <noscript>
+          <div class="empty-state">
+            <h2 class="empty-state__title">JavaScript required</h2>
+            <p class="empty-state__body">The admin panel needs JavaScript enabled.</p>
+          </div>
+        </noscript>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__bottom">
+          <p class="site-footer__copy">
+            © <span data-year>2025</span> MedPrep AI Contributors · MIT License
+          </p>
+          <p class="site-footer__version">v0.1.0</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/js/storage.js" defer></script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/chrome.js" defer></script>
+    <script src="/js/admin.js" defer></script>
+      <script src="/js/clear-data.js" defer></script>
+  </body>
+</html>
+

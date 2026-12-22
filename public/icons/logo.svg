@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" role="img" aria-label="MedPrep AI">
+  <defs>
+    <linearGradient id="badgeL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0891b2"/>
+      <stop offset="1" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="textAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0891b2"/>
+      <stop offset="1" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Badge at left -->
+  <g transform="translate(4 4)">
+    <circle cx="44" cy="44" r="40" fill="url(#badgeL)"/>
+    <path d="M44 32 C 38 22, 25 23, 22 33 C 19 43, 27 54, 44 66 C 61 54, 69 43, 66 33 C 63 23, 50 22, 44 32 Z"
+          fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M23 44 L 32 44 L 36 38 L 40 50 L 46 38 L 50 44 L 65 44"
+          fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Text -->
+  <text x="104" y="50" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        font-size="30" font-weight="700" fill="#0a2540" letter-spacing="-0.5">MedPrep</text>
+  <text x="248" y="50" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        font-size="30" font-weight="700" fill="url(#textAccent)" letter-spacing="-0.5">AI</text>
+  <text x="104" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        font-size="12" font-weight="600" fill="#64748b" letter-spacing="1.2">LEARN · PRACTISE · TEST · EXCEL</text>
+</svg>

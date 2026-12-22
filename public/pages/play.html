@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a2540" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+    <link rel="apple-touch-icon" href="/icons/icon.svg" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MedPrep AI" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Play a MedPrep AI quiz." />
+    <title>Quiz — MedPrep AI</title>
+
+    <script src="/js/theme-bootstrap.js"></script>
+
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/themes.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/landing.css" />
+    <link rel="stylesheet" href="/css/quiz.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="/" aria-label="MedPrep AI home">
+          <img class="brand__mark" src="/icons/icon.svg" alt="" width="32" height="32" aria-hidden="true" />
+          <span class="brand__text">MedPrep<span class="brand__accent">AI</span></span>
+        </a>
+
+        <nav class="site-nav" id="primary-nav" aria-label="Primary">
+          <ul class="site-nav__list">
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/subjects">Subjects</a></li>
+            <li><a href="/#how-it-works">How it works</a></li>
+          </ul>
+        </nav>
+
+        <div class="site-header__actions">
+          <button
+            type="button"
+            class="icon-btn"
+            data-theme-toggle
+            aria-label="Toggle dark mode"
+            title="Toggle dark mode"
+          >
+            <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn site-nav__toggle"
+            data-menu-toggle
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 6h18M3 12h18M3 18h18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="container container--narrow">
+        <!-- Play view -->
+        <div data-play-view>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="/">Home</a></li>
+              <li><a href="/subjects">Subjects</a></li>
+              <li data-breadcrumb-subject>Quiz</li>
+            </ol>
+          </nav>
+
+          <header class="play-header">
+            <div class="play-header__info">
+              <p class="play-header__meta">
+                <span class="play-header__badge" data-play-mode>Practice</span>
+                <span data-play-subject></span>
+                <span data-play-topic></span>
+              </p>
+              <h1 class="play-header__title">
+                Question <span data-play-position>1</span> of
+                <span data-play-total>10</span>
+              </h1>
+            </div>
+
+            <div class="play-header__timer" data-play-timer hidden>
+              <span class="timer__label">Time remaining</span>
+              <span class="timer__value" data-timer-value>--:--</span>
+            </div>
+          </header>
+
+          <div class="play-progress" data-play-progress>
+            <div class="play-progress__bar" style="width: 0%"></div>
+          </div>
+
+          <!-- Question navigation panel (Phase 20) -->
+          <div class="nav-panel" data-nav-panel hidden aria-label="Question navigation">
+            <span class="nav-panel__label">Jump to:</span>
+            <div class="nav-panel__grid" data-nav-grid></div>
+          </div>
+
+          <article class="question-card" data-question-card aria-live="polite">
+            <div class="question-card__header">
+              <button
+                type="button"
+                class="flag-btn"
+                data-flag-btn
+                aria-pressed="false"
+                aria-label="Flag question for review"
+              >
+                <svg class="flag-btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M5 3h14v18l-7-5-7 5z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span data-flag-label>Flag for review</span>
+              </button>
+            </div>
+
+            <p class="question-card__stem" data-question-stem>Loading…</p>
+            <ul class="question-card__options" data-question-options></ul>
+          </article>
+
+          <div class="play-controls">
+            <button type="button" class="btn btn-secondary" data-prev>Previous</button>
+            <button type="button" class="btn btn-primary" data-next>Next</button>
+            <button type="button" class="btn btn-primary" data-submit-quiz hidden>
+              Submit quiz
+            </button>
+          </div>
+        </div>
+
+        <!-- Results overlay -->
+        <div class="results-overlay" data-results-overlay>
+          <div class="results-card">
+            <h2 class="results-card__title">Quiz complete</h2>
+            <p class="results-card__subtitle">Here is how you did.</p>
+
+            <p
+              class="results-card__auto-message is-hidden"
+              data-results-auto-message
+              role="status"
+            >
+              <svg class="results-card__auto-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+                <path
+                  d="M12 7v5l3 2"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span>Time expired — your quiz was submitted automatically.</span>
+            </p>
+
+            <div class="results-summary">
+              <div class="results-stat">
+                <span class="results-stat__value" data-result-score>0%</span>
+                <span class="results-stat__label">Score</span>
+              </div>
+              <div class="results-stat">
+                <span class="results-stat__value" data-result-correct>0</span>
+                <span class="results-stat__label">Correct</span>
+              </div>
+              <div class="results-stat">
+                <span class="results-stat__value" data-result-incorrect>0</span>
+                <span class="results-stat__label">Incorrect</span>
+              </div>
+              <div class="results-stat">
+                <span class="results-stat__value" data-result-unanswered>0</span>
+                <span class="results-stat__label">Unanswered</span>
+              </div>
+            </div>
+
+            <p class="results-card__meta">
+              Time used: <strong data-result-time>0:00</strong>
+            </p>
+
+            <div class="results-actions">
+              <a href="/subjects" class="btn btn-secondary">Back to subjects</a>
+              <a href="/results" class="btn btn-secondary" data-results-view-full>View full results</a>
+              <a href="/quiz" class="btn btn-primary" data-results-try-again>Try again</a>
+            </div>
+          </div>
+        </div>
+
+        <noscript>
+          <div class="empty-state">
+            <h2 class="empty-state__title">JavaScript required</h2>
+            <p class="empty-state__body">
+              MedPrep AI needs JavaScript enabled to run quizzes. Please enable
+              JavaScript and reload this page.
+            </p>
+          </div>
+        </noscript>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__bottom">
+          <p class="site-footer__copy">
+            © <span data-year>2025</span> MedPrep AI Contributors · MIT License
+          </p>
+          <p class="site-footer__version">v0.1.0</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/js/storage.js" defer></script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/idb.js" defer></script>
+    <script src="/js/bundle.js" defer></script>
+    <script src="/js/offline.js" defer></script>
+    <script src="/js/timer.js" defer></script>
+    <script src="/js/chrome.js" defer></script>
+    <script src="/js/play.js" defer></script>
+      <script src="/js/pwa.js" defer></script>
+      <script src="/js/clear-data.js" defer></script>
+  </body>
+</html>
+
+
+
+
+
+
+

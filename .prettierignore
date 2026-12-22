@@ -1,0 +1,8 @@
+node_modules
+coverage
+package-lock.json
+public/icons
+public/images
+public/assets
+*.min.js
+*.min.css

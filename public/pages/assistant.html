@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a2540" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+    <link rel="apple-touch-icon" href="/icons/icon.svg" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MedPrep AI" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Ask the MedPrep AI revision assistant." />
+    <title>AI Assistant — MedPrep AI</title>
+
+    <script src="/js/theme-bootstrap.js"></script>
+
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/themes.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/landing.css" />
+    <link rel="stylesheet" href="/css/assistant.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="/" aria-label="MedPrep AI home">
+          <img class="brand__mark" src="/icons/icon.svg" alt="" width="32" height="32" aria-hidden="true" />
+          <span class="brand__text">MedPrep<span class="brand__accent">AI</span></span>
+        </a>
+
+        <nav class="site-nav" id="primary-nav" aria-label="Primary">
+          <ul class="site-nav__list">
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/subjects">Subjects</a></li>
+            <li><a href="/#how-it-works">How it works</a></li>
+          </ul>
+        </nav>
+
+        <div class="site-header__actions">
+          <button
+            type="button"
+            class="icon-btn"
+            data-theme-toggle
+            aria-label="Toggle dark mode"
+            title="Toggle dark mode"
+          >
+            <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn site-nav__toggle"
+            data-menu-toggle
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 6h18M3 12h18M3 18h18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" data-assistant-page>
+      <div class="container container--medium">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li aria-current="page">AI Assistant</li>
+          </ol>
+        </nav>
+
+        <header class="page-header">
+          <div class="page-header__row">
+            <h1 class="page-header__title">AI Revision Assistant</h1>
+            <span class="assistant-badge">Powered by Gemini</span>
+          </div>
+          <p class="page-subtitle">
+            Ask any medical or surgical question. Answers are structured revision
+            notes with key points and related topics.
+          </p>
+        </header>
+
+        <div class="assistant-layout">
+          <section class="chat-container" aria-label="Conversation">
+            <div class="chat-messages" data-chat-messages>
+              <!-- populated by JS -->
+            </div>
+            <div class="chat-empty" data-chat-empty>
+              <div class="chat-empty__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 3l1.9 5.8L20 10l-5 3.6L16.5 20 12 16.5 7.5 20 9 13.6 4 10l6.1-1.2z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <h2 class="chat-empty__title">What would you like to learn?</h2>
+              <p class="chat-empty__body">
+                Ask a question about any medical or surgical topic. The assistant
+                will give you a structured revision note.
+              </p>
+            </div>
+          </section>
+
+          <div class="suggestions" data-suggestions>
+            <p class="suggestions__label">Try one of these:</p>
+            <div class="suggestions__list">
+              <button type="button" class="suggestion" data-suggestion>
+                What is the pathophysiology of heart failure?
+              </button>
+              <button type="button" class="suggestion" data-suggestion>
+                First-line treatment for atrial fibrillation?
+              </button>
+              <button type="button" class="suggestion" data-suggestion>
+                How is diabetic ketoacidosis diagnosed and managed?
+              </button>
+              <button type="button" class="suggestion" data-suggestion>
+                What are the common complications of diabetes mellitus?
+              </button>
+              <button type="button" class="suggestion" data-suggestion>
+                Clinical presentation of acute appendicitis?
+              </button>
+            </div>
+          </div>
+
+          <form class="composer" data-composer>
+            <label for="question-input" class="sr-only">Your question</label>
+            <textarea
+              id="question-input"
+              class="composer__input"
+              data-question-input
+              rows="2"
+              placeholder="Type your medical question… (Enter to send, Shift+Enter for new line)"
+              maxlength="1000"
+              required
+            ></textarea>
+            <div class="composer__actions">
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                data-clear-chat
+                title="Clear conversation"
+              >
+                Clear chat
+              </button>
+              <button type="submit" class="btn btn-primary" data-send>
+                Ask
+              </button>
+            </div>
+          </form>
+
+          <p class="assistant-disclaimer" role="note">
+            <strong>Educational use only.</strong> AI-generated answers can contain
+            errors. Always verify against current textbooks and guidelines before
+            clinical use.
+          </p>
+        </div>
+
+        <noscript>
+          <div class="empty-state">
+            <h2 class="empty-state__title">JavaScript required</h2>
+            <p class="empty-state__body">
+              MedPrep AI needs JavaScript enabled to use the revision assistant.
+            </p>
+          </div>
+        </noscript>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__bottom">
+          <p class="site-footer__copy">
+            © <span data-year>2025</span> MedPrep AI Contributors · MIT License
+          </p>
+          <p class="site-footer__version">v0.1.0</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/js/storage.js" defer></script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/idb.js" defer></script>
+    <script src="/js/offline.js" defer></script>
+    <script src="/js/markdown.js" defer></script>
+    <script src="/js/chrome.js" defer></script>
+    <script src="/js/assistant.js" defer></script>
+      <script src="/js/pwa.js" defer></script>
+      <script src="/js/clear-data.js" defer></script>
+  </body>
+</html>
+
+
+
+
+

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a2540" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+    <link rel="apple-touch-icon" href="/icons/icon.svg" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MedPrep AI" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Review every question you got wrong on MedPrep AI." />
+    <title>Mistakes — MedPrep AI</title>
+
+    <script src="/js/theme-bootstrap.js"></script>
+
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/themes.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/landing.css" />
+    <link rel="stylesheet" href="/css/quiz.css" />
+    <link rel="stylesheet" href="/css/results.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="/" aria-label="MedPrep AI home">
+          <img class="brand__mark" src="/icons/icon.svg" alt="" width="32" height="32" aria-hidden="true" />
+          <span class="brand__text">MedPrep<span class="brand__accent">AI</span></span>
+        </a>
+
+        <nav class="site-nav" id="primary-nav" aria-label="Primary">
+          <ul class="site-nav__list">
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/subjects">Subjects</a></li>
+            <li><a href="/#how-it-works">How it works</a></li>
+          </ul>
+        </nav>
+
+        <div class="site-header__actions">
+          <button
+            type="button"
+            class="icon-btn"
+            data-theme-toggle
+            aria-label="Toggle dark mode"
+            title="Toggle dark mode"
+          >
+            <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn site-nav__toggle"
+            data-menu-toggle
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 6h18M3 12h18M3 18h18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" data-mistakes-page>
+      <div class="container container--medium">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li aria-current="page">Mistakes</li>
+          </ol>
+        </nav>
+
+        <header class="page-header">
+          <h1 class="page-header__title">Mistake review</h1>
+          <p class="page-subtitle">
+            Every question you have answered incorrectly across all sessions.
+            Revisit them to strengthen weak areas.
+          </p>
+        </header>
+
+        <div class="mistake-filters" data-mistake-filters>
+          <label class="filter-field">
+            <span class="filter-field__label">Subject</span>
+            <select class="filter-field__select" data-filter-subject>
+              <option value="">All subjects</option>
+            </select>
+          </label>
+
+          <label class="filter-field">
+            <span class="filter-field__label">Topic (slug)</span>
+            <input
+              type="text"
+              class="filter-field__input"
+              placeholder="e.g. heart-failure"
+              data-filter-topic
+            />
+          </label>
+
+          <button type="button" class="filter-reset" data-filter-reset>Reset</button>
+        </div>
+
+        <div data-mistakes-loading>
+          <div class="empty-state">
+            <h2 class="empty-state__title">Loading mistakes…</h2>
+          </div>
+        </div>
+
+        <div data-mistakes-content hidden>
+          <p class="subjects-count" data-mistakes-count></p>
+
+          <div data-mistakes-empty hidden>
+            <div class="empty-state">
+              <h2 class="empty-state__title">No mistakes yet</h2>
+              <p class="empty-state__body">
+                Take a quiz to start tracking incorrect answers for review.
+              </p>
+              <p style="margin-top: 1rem">
+                <a href="/subjects" class="btn btn-primary">Browse subjects</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="mistake-list" data-mistakes-list></div>
+        </div>
+
+        <noscript>
+          <div class="empty-state">
+            <h2 class="empty-state__title">JavaScript required</h2>
+            <p class="empty-state__body">
+              MedPrep AI needs JavaScript enabled to load mistake review.
+            </p>
+          </div>
+        </noscript>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__bottom">
+          <p class="site-footer__copy">
+            © <span data-year>2025</span> MedPrep AI Contributors · MIT License
+          </p>
+          <p class="site-footer__version">v0.1.0</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/js/storage.js" defer></script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/idb.js" defer></script>
+    <script src="/js/offline.js" defer></script>
+    <script src="/js/chrome.js" defer></script>
+    <script src="/js/mistakes.js" defer></script>
+      <script src="/js/pwa.js" defer></script>
+      <script src="/js/clear-data.js" defer></script>
+  </body>
+</html>
+
+
+
+
+

@@ -1,0 +1,53 @@
+{
+  "name": "MedPrep AI — Medical Exam Prep",
+  "short_name": "MedPrep AI",
+  "description": "Free, open-source, AI-powered medical and surgical exam preparation. No signup required.",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait-primary",
+  "theme_color": "#0a2540",
+  "background_color": "#f8fafc",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["education", "medical", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Browse Subjects",
+      "short_name": "Subjects",
+      "description": "Browse all medical and surgical subjects",
+      "url": "/subjects?source=pwa-shortcut",
+      "icons": [{ "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "AI Assistant",
+      "short_name": "Ask AI",
+      "description": "Ask the AI revision assistant a question",
+      "url": "/assistant?source=pwa-shortcut",
+      "icons": [{ "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "History",
+      "short_name": "History",
+      "description": "View your quiz history",
+      "url": "/history?source=pwa-shortcut",
+      "icons": [{ "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    }
+  ]
+}

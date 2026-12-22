@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a2540" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+    <link rel="apple-touch-icon" href="/icons/icon.svg" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MedPrep AI" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="description"
+      content="MedPrep AI — free, open-source, AI-powered medical and surgical exam preparation. No signup required."
+    />
+    <title>MedPrep AI — Learn. Practise. Test. Excel.</title>
+
+    <script src="/js/theme-bootstrap.js"></script>
+
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/themes.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/landing.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="/" aria-label="MedPrep AI home">
+          <img class="brand__mark" src="/icons/icon.svg" alt="" width="32" height="32" aria-hidden="true" />
+          <span class="brand__text">MedPrep<span class="brand__accent">AI</span></span>
+        </a>
+
+        <nav class="site-nav" id="primary-nav" aria-label="Primary">
+          <ul class="site-nav__list">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#subjects">Subjects</a></li>
+            <li><a href="#how-it-works">How it works</a></li>
+          </ul>
+        </nav>
+
+        <div class="site-header__actions">
+          <button
+            type="button"
+            class="icon-btn"
+            data-theme-toggle
+            aria-label="Toggle dark mode"
+            title="Toggle dark mode"
+          >
+            <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn site-nav__toggle"
+            data-menu-toggle
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 6h18M3 12h18M3 18h18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero__inner">
+          <p class="hero__eyebrow">Free · Open Source · No sign-up</p>
+          <h1 class="hero__title">
+            Learn. Practise. Test.<br />
+            <span class="hero__title-accent">Excel.</span>
+          </h1>
+          <p class="hero__subtitle">
+            AI-powered medical and surgical exam preparation. Timed quizzes, instant
+            explanations, and offline study — all without creating an account.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn-primary btn-lg" href="/subjects">Browse Subjects</a>
+            <a class="btn btn-secondary btn-lg" href="#how-it-works">How it works</a>
+          </div>
+
+          <ul class="hero__stats" aria-label="At a glance">
+            <li class="stat">
+              <span class="stat__value" data-count="51">51</span>
+              <span class="stat__label">Subjects</span>
+            </li>
+            <li class="stat">
+              <span class="stat__value" data-count="4">4</span>
+              <span class="stat__label">Disciplines</span>
+            </li>
+            <li class="stat">
+              <span class="stat__value" data-count="0">0</span>
+              <span class="stat__label">Sign-ups required</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="section" id="features">
+        <div class="container">
+          <header class="section__header section__header--center">
+            <h2 class="section__title">Built for exam success</h2>
+            <p class="section__subtitle">
+              Everything you need to prepare for medical and surgical exams — with or
+              without an internet connection.
+            </p>
+          </header>
+
+          <ul class="feature-grid">
+            <li class="feature-card">
+              <span class="feature-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 3l1.9 5.8L20 10l-5 3.6L16.5 20 12 16.5 7.5 20 9 13.6 4 10l6.1-1.2z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              <h3 class="feature-card__title">AI-Powered Questions</h3>
+              <p class="feature-card__body">
+                Exam-standard MCQs generated on demand with Google Gemini AI. Every
+                question has four options, one correct answer, and a detailed
+                explanation.
+              </p>
+            </li>
+
+            <li class="feature-card">
+              <span class="feature-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+                  <path
+                    d="M12 7v5l3 2"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <h3 class="feature-card__title">Timed Exam Simulations</h3>
+              <p class="feature-card__body">
+                Practice under real exam conditions with a countdown timer. Auto-submit
+                at time expiry — just like the real thing.
+              </p>
+            </li>
+
+            <li class="feature-card">
+              <span class="feature-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect
+                    x="3"
+                    y="6"
+                    width="14"
+                    height="10"
+                    rx="2"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M17 9h4v7a2 2 0 0 1-2 2h-2"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <h3 class="feature-card__title">Flashcards for Rapid Revision</h3>
+              <p class="feature-card__body">
+                Study key facts with Q/A flashcards. Filter by subject, topic, or
+                difficulty for focused sessions.
+              </p>
+            </li>
+
+            <li class="feature-card">
+              <span class="feature-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M4 15a4 4 0 0 1 0-8 5 5 0 0 1 9-1 4 4 0 0 1 7 3 4 4 0 0 1 0 8z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M4 15l-1 3 4-2M15 15l1 3-4-2"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              <h3 class="feature-card__title">Works Offline</h3>
+              <p class="feature-card__body">
+                Install as a PWA and download question bundles. Take quizzes without
+                internet — progress syncs when you are back online.
+              </p>
+            </li>
+
+            <li class="feature-card">
+              <span class="feature-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M3 12a9 9 0 1 0 3-6.7"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M3 4v5h5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              <h3 class="feature-card__title">Mistake Review</h3>
+              <p class="feature-card__body">
+                Revisit every question you got wrong. See your past answers, the
+                correct answer, and the explanation — across all sessions.
+              </p>
+            </li>
+
+            <li class="feature-card">
+              <span class="feature-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M8 8h6M8 12h6M8 16h4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <h3 class="feature-card__title">AI Revision Notes</h3>
+              <p class="feature-card__body">
+                Generate structured revision notes on any topic. Covers definition,
+                epidemiology, aetiology, pathophysiology, and management.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Subjects preview -->
+      <section class="section section--muted" id="subjects">
+        <div class="container">
+          <header class="section__header section__header--split">
+            <div>
+              <h2 class="section__title">Subjects</h2>
+              <p class="section__subtitle">
+                Browse all subjects across four major disciplines. Click any card to
+                see its topics.
+              </p>
+            </div>
+            <div class="section__header__actions">
+              <p class="section__badge" data-subjects-total>51 subjects</p>
+              <a href="/subjects" class="section__link">Browse all →</a>
+            </div>
+          </header>
+
+          <div class="subject-grid" data-subjects-grid aria-live="polite">
+            <div class="subject-card subject-card--skeleton" aria-hidden="true"></div>
+            <div class="subject-card subject-card--skeleton" aria-hidden="true"></div>
+            <div class="subject-card subject-card--skeleton" aria-hidden="true"></div>
+            <div class="subject-card subject-card--skeleton" aria-hidden="true"></div>
+            <div class="subject-card subject-card--skeleton" aria-hidden="true"></div>
+            <div class="subject-card subject-card--skeleton" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="section" id="how-it-works">
+        <div class="container">
+          <header class="section__header section__header--center">
+            <h2 class="section__title">How it works</h2>
+            <p class="section__subtitle">Three steps from revision to exam readiness.</p>
+          </header>
+
+          <ol class="steps">
+            <li class="step">
+              <span class="step__number" aria-hidden="true">1</span>
+              <h3 class="step__title">Pick a subject and topic</h3>
+              <p class="step__body">
+                Browse 51 subjects across 4 disciplines. Choose a topic to focus your
+                practice, or generate fresh AI questions on demand.
+              </p>
+            </li>
+            <li class="step">
+              <span class="step__number" aria-hidden="true">2</span>
+              <h3 class="step__title">Practise or simulate an exam</h3>
+              <p class="step__body">
+                Answer AI-generated MCQs with detailed explanations. Take timed exams
+                to simulate real exam conditions — or practise at your own pace.
+              </p>
+            </li>
+            <li class="step">
+              <span class="step__number" aria-hidden="true">3</span>
+              <h3 class="step__title">Review and improve</h3>
+              <p class="step__body">
+                See instant results, revisit your mistakes, and read AI-generated
+                revision notes on the topics that need attention.
+              </p>
+            </li>
+          </ol>
+
+          <div class="how-it-works__cta">
+            <a href="/subjects" class="btn btn-primary btn-lg">Start practising</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Disclaimer -->
+      <section class="disclaimer" aria-label="Important notice">
+        <div class="container">
+          <div class="disclaimer__inner">
+            <span class="disclaimer__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 9v4M12 17h.01"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.7 3.86a2 2 0 0 0-3.4 0z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <div>
+              <p class="disclaimer__title">Educational use only</p>
+              <p class="disclaimer__body">
+                MedPrep AI is a revision tool, not a clinical decision-support system.
+                AI-generated content may contain errors. Always verify against current
+                medical textbooks, examination resources, and applicable clinical
+                guidelines before clinical use.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__grid">
+          <div class="site-footer__col">
+            <a class="brand" href="/" aria-label="MedPrep AI home">
+              <img class="brand__mark" src="/icons/icon.svg" alt="" width="32" height="32" aria-hidden="true" />
+              <span class="brand__text">MedPrep<span class="brand__accent">AI</span></span>
+            </a>
+            <p class="site-footer__tagline">
+              Free, open-source revision for medical and surgical exams. No accounts,
+              no tracking.
+            </p>
+          </div>
+
+          <div class="site-footer__col">
+            <p class="site-footer__heading">Learn</p>
+            <ul class="site-footer__list">
+              <li><a href="/subjects">Subjects</a></li>
+              <li><a href="#how-it-works">How it works</a></li>
+              <li><a href="#features">Features</a></li>
+            </ul>
+          </div>
+
+          <div class="site-footer__col">
+            <p class="site-footer__heading">Resources</p>
+            <ul class="site-footer__list">
+              <li>
+                <a href="https://github.com/" rel="noopener noreferrer" target="_blank">GitHub</a>
+              </li>
+              <li><a href="/api" rel="noopener">API index</a></li>
+              <li><a href="/health" rel="noopener">Health check</a></li>
+              <li><a href="/admin" rel="noopener">Admin panel</a></li>
+            </ul>
+          </div>
+
+          <div class="site-footer__col">
+            <p class="site-footer__heading">Legal</p>
+            <ul class="site-footer__list">
+              <li><a href="#disclaimer">Disclaimer</a></li>
+              <li>
+                <a href="https://github.com/" rel="noopener noreferrer" target="_blank">License</a>
+              </li>
+              <li>
+                <a href="https://github.com/" rel="noopener noreferrer" target="_blank"
+                  >Code of Conduct</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="site-footer__bottom">
+          <p class="site-footer__copy">
+            © <span data-year>2025</span> MedPrep AI Contributors · MIT License
+          </p>
+          <div class="site-footer__meta">
+            <p class="site-footer__version">v0.1.0</p>
+            <button type="button" class="site-footer__clear" data-clear-local-data>
+              Clear local data
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/js/storage.js" defer></script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/idb.js" defer></script>
+    <script src="/js/offline.js" defer></script>
+    <script src="/js/clear-data.js" defer></script>
+    <script src="/js/home.js" defer></script>
+      <script src="/js/pwa.js" defer></script>
+  </body>
+</html>
+
+
+
+
+
+

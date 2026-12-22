@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a2540" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+    <link rel="apple-touch-icon" href="/icons/icon.svg" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MedPrep AI" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Browse all medical and surgical subjects on MedPrep AI." />
+    <title>Subjects — MedPrep AI</title>
+
+    <script src="/js/theme-bootstrap.js"></script>
+
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/themes.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/landing.css" />
+    <link rel="stylesheet" href="/css/subjects.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- Header — duplicated from index.html (see note in docs) -->
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="/" aria-label="MedPrep AI home">
+          <img class="brand__mark" src="/icons/icon.svg" alt="" width="32" height="32" aria-hidden="true" />
+          <span class="brand__text">MedPrep<span class="brand__accent">AI</span></span>
+        </a>
+
+        <nav class="site-nav" id="primary-nav" aria-label="Primary">
+          <ul class="site-nav__list">
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/subjects">Subjects</a></li>
+            <li><a href="/#how-it-works">How it works</a></li>
+          </ul>
+        </nav>
+
+        <div class="site-header__actions">
+          <button
+            type="button"
+            class="icon-btn"
+            data-theme-toggle
+            aria-label="Toggle dark mode"
+            title="Toggle dark mode"
+          >
+            <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn site-nav__toggle"
+            data-menu-toggle
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 6h18M3 12h18M3 18h18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li aria-current="page">Subjects</li>
+          </ol>
+        </nav>
+
+        <header class="page-header">
+          <h1 class="page-header__title">Medical Subjects</h1>
+          <p class="page-header__subtitle">
+            Browse all subjects across basic sciences, clinical medicine, surgical sciences, and
+            other medical disciplines.
+          </p>
+        </header>
+
+        <div class="subjects-toolbar">
+          <div class="search-box">
+            <svg class="search-box__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+              <path
+                d="M21 21l-4.3-4.3"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+            <input
+              type="search"
+              class="search-box__input"
+              placeholder="Search subjects…"
+              aria-label="Search subjects"
+              data-search-input
+            />
+          </div>
+
+          <div
+            class="category-tabs"
+            role="tablist"
+            aria-label="Filter by discipline"
+            data-category-tabs
+          >
+            <button
+              type="button"
+              class="category-tab category-tab--active"
+              role="tab"
+              aria-selected="true"
+              data-category="all"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              class="category-tab"
+              role="tab"
+              aria-selected="false"
+              data-category="basic-sciences"
+            >
+              Basic Sciences
+            </button>
+            <button
+              type="button"
+              class="category-tab"
+              role="tab"
+              aria-selected="false"
+              data-category="clinical-medicine"
+            >
+              Clinical Medicine
+            </button>
+            <button
+              type="button"
+              class="category-tab"
+              role="tab"
+              aria-selected="false"
+              data-category="surgical-sciences"
+            >
+              Surgical Sciences
+            </button>
+            <button
+              type="button"
+              class="category-tab"
+              role="tab"
+              aria-selected="false"
+              data-category="other-disciplines"
+            >
+              Other
+            </button>
+          </div>
+        </div>
+
+        <p class="subjects-count" data-subjects-count aria-live="polite">Loading subjects…</p>
+
+        <div class="subject-grid" data-subjects-grid>
+          <div class="subject-card subject-card--skeleton" aria-hidden="true"></div>
+          <div class="subject-card subject-card--skeleton" aria-hidden="true"></div>
+          <div class="subject-card subject-card--skeleton" aria-hidden="true"></div>
+          <div class="subject-card subject-card--skeleton" aria-hidden="true"></div>
+          <div class="subject-card subject-card--skeleton" aria-hidden="true"></div>
+          <div class="subject-card subject-card--skeleton" aria-hidden="true"></div>
+        </div>
+
+        <noscript>
+          <div class="empty-state">
+            <h2 class="empty-state__title">JavaScript required</h2>
+            <p class="empty-state__body">
+              MedPrep AI needs JavaScript enabled to load subjects. Please enable JavaScript and
+              reload this page.
+            </p>
+          </div>
+        </noscript>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__bottom">
+          <p class="site-footer__copy">
+            © <span data-year>2025</span> MedPrep AI Contributors · MIT License
+          </p>
+          <p class="site-footer__version">v0.1.0</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/js/storage.js" defer></script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/idb.js" defer></script>
+    <script src="/js/bundle.js" defer></script>
+    <script src="/js/offline.js" defer></script>
+    <script src="/js/chrome.js" defer></script>
+    <script src="/js/subjects.js" defer></script>
+      <script src="/js/pwa.js" defer></script>
+      <script src="/js/clear-data.js" defer></script>
+  </body>
+</html>
+
+
+
+
+
+
+
