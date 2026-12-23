@@ -282,11 +282,44 @@
     await refresh();
   }
 
+  async function getBundleFromCache(slug) {
+    try {
+      if (!window.MedPrep || !window.MedPrep.bundle) return null;
+      return await window.MedPrep.bundle.getCached(slug);
+    } catch {
+      return null;
+    }
+  }
+
+  function renderSubjectFromBundle(bundle, slug) {
+    var subject = {
+      name: (bundle.subject && bundle.subject.name) || slug,
+      slug: slug,
+      category: (bundle.subject && bundle.subject.category) || 'other-disciplines',
+      description: '',
+      topics: bundle.topics || [],
+    };
+    setBreadcrumb(subject.name);
+    renderHeader(subject);
+    renderTopics(subject, slug);
+    document.title = subject.name + ' — MedPrep AI';
+    updateOfflinePanel(slug);
+  }
+
   async function loadSubject() {
     var slug = getSlugFromPath();
     if (!slug) {
       showError('Subject not specified', 'No subject slug was provided in the URL.');
       return;
+    }
+
+    // Offline: go straight to bundle
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      var cachedOffline = await getBundleFromCache(slug);
+      if (cachedOffline) {
+        renderSubjectFromBundle(cachedOffline, slug);
+        return;
+      }
     }
 
     try {
@@ -302,12 +335,17 @@
           'Subject not found',
           'The subject "' + slug + '" does not exist. It may have been removed.'
         );
-      } else {
-        showError(
-          'Could not load subject',
-          (err && err.message) || 'Something went wrong. Please try again.'
-        );
+        return;
       }
+      var cachedBundle = await getBundleFromCache(slug);
+      if (cachedBundle) {
+        renderSubjectFromBundle(cachedBundle, slug);
+        return;
+      }
+      showError(
+        'Could not load subject',
+        (err && err.message) || 'Something went wrong. Please try again.'
+      );
     }
   }
 
@@ -321,3 +359,4 @@
     boot();
   }
 })();
+

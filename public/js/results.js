@@ -336,21 +336,153 @@
     );
   }
 
-  function renderReview(results) {
+  // ---------- review filters (Phase 26.7) ----------
+
+  var filterState = {
+    questions: [],
+    filterStatus: 'all',
+    filterTopic: '',
+  };
+
+  function questionStatus(q) {
+    if (q.correct) return 'correct';
+    if (q.selected === null || q.selected === undefined) return 'unanswered';
+    return 'incorrect';
+  }
+
+  function populateTopicFilter() {
+    var select = document.querySelector('[data-filter-topic]');
+    if (!select) return;
+    var seen = new Map();
+    filterState.questions.forEach(function (q) {
+      if (q.topic && q.topic.slug && !seen.has(q.topic.slug)) {
+        seen.set(q.topic.slug, q.topic.name || q.topic.slug);
+      }
+    });
+
+    var current = filterState.filterTopic;
+    select.innerHTML = '<option value="">All topics</option>';
+    seen.forEach(function (name, slug) {
+      var opt = document.createElement('option');
+      opt.value = slug;
+      opt.textContent = name;
+      select.appendChild(opt);
+    });
+    select.value = current || '';
+  }
+
+  function updateFilterCounts() {
+    var counts = {
+      all: filterState.questions.length,
+      correct: 0,
+      incorrect: 0,
+      unanswered: 0,
+    };
+    filterState.questions.forEach(function (q) {
+      counts[questionStatus(q)] += 1;
+    });
+
+    function setCount(selector, value) {
+      var el = document.querySelector(selector);
+      if (el) el.textContent = String(value);
+    }
+    setCount('[data-count-all]', counts.all);
+    setCount('[data-count-correct]', counts.correct);
+    setCount('[data-count-incorrect]', counts.incorrect);
+    setCount('[data-count-unanswered]', counts.unanswered);
+  }
+
+  function applyFilters() {
     var container = document.querySelector('[data-results-review]');
+    var emptyEl = document.querySelector('[data-review-empty]');
     if (!container) return;
 
-    var questions = Array.isArray(results.questions) ? results.questions : [];
-    if (questions.length === 0) {
-      container.innerHTML = '<p class="recommendations-empty">No question review available.</p>';
+    if (filterState.questions.length === 0) {
+      container.innerHTML =
+        '<p class="recommendations-empty">No question review available.</p>';
+      if (emptyEl) emptyEl.classList.add('is-hidden');
       return;
     }
 
-    container.innerHTML = questions
-      .map(function (q, i) {
-        return renderQuestionReview(q, i);
+    var filtered = filterState.questions
+      .map(function (q, originalIndex) {
+        return { q: q, originalIndex: originalIndex };
+      })
+      .filter(function (item) {
+        if (
+          filterState.filterStatus !== 'all' &&
+          questionStatus(item.q) !== filterState.filterStatus
+        ) {
+          return false;
+        }
+        if (
+          filterState.filterTopic &&
+          (!item.q.topic || item.q.topic.slug !== filterState.filterTopic)
+        ) {
+          return false;
+        }
+        return true;
+      });
+
+    if (filtered.length === 0) {
+      container.innerHTML = '';
+      if (emptyEl) emptyEl.classList.remove('is-hidden');
+      return;
+    }
+
+    if (emptyEl) emptyEl.classList.add('is-hidden');
+    container.innerHTML = filtered
+      .map(function (item) {
+        return renderQuestionReview(item.q, item.originalIndex);
       })
       .join('');
+  }
+
+  function wireReviewFilters() {
+    var tabs = document.querySelectorAll('[data-filter-status]');
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var status = tab.getAttribute('data-filter-status');
+        if (!status) return;
+        filterState.filterStatus = status;
+        tabs.forEach(function (t) {
+          var active = t === tab;
+          t.classList.toggle('review-filter-tab--active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        applyFilters();
+      });
+    });
+
+    var topicSelect = document.querySelector('[data-filter-topic]');
+    if (topicSelect) {
+      topicSelect.addEventListener('change', function () {
+        filterState.filterTopic = topicSelect.value || '';
+        applyFilters();
+      });
+    }
+
+    var resetBtn = document.querySelector('[data-review-reset]');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        filterState.filterStatus = 'all';
+        filterState.filterTopic = '';
+        tabs.forEach(function (t) {
+          var active = t.getAttribute('data-filter-status') === 'all';
+          t.classList.toggle('review-filter-tab--active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        if (topicSelect) topicSelect.value = '';
+        applyFilters();
+      });
+    }
+  }
+
+  function renderReview(results) {
+    filterState.questions = Array.isArray(results.questions) ? results.questions : [];
+    populateTopicFilter();
+    updateFilterCounts();
+    applyFilters();
   }
 
   // ---------- try-again link ----------
@@ -431,6 +563,7 @@
   }
 
   function boot() {
+      wireReviewFilters();
     load();
   }
 
@@ -440,3 +573,4 @@
     boot();
   }
 })();
+

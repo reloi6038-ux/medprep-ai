@@ -149,3 +149,51 @@ describe('Route ordering — no conflicts', () => {
     expect(apiRes.headers['content-type']).toMatch(/application\/json/);
   });
 });
+
+describe('Downloaded subjects visibility (Phase 26.8)', () => {
+  test('subjects.html has a Downloaded filter tab', async () => {
+    const res = await request(app).get('/subjects');
+    expect(res.text).toContain('data-category="downloaded"');
+    expect(res.text).toContain('Downloaded');
+  });
+
+  test('subjects.js has download tracking functions', async () => {
+    const res = await request(app).get('/js/subjects.js');
+    expect(res.text).toContain('loadDownloadedSlugs');
+    expect(res.text).toContain('loadSubjectsFromCache');
+    expect(res.text).toContain('downloadedSlugs');
+  });
+
+  test('subjects.js renders a download badge on cached cards', async () => {
+    const res = await request(app).get('/js/subjects.js');
+    expect(res.text).toContain('subject-card--downloaded');
+    expect(res.text).toContain('subject-card__download-badge');
+  });
+
+  test('subjects.js handles the "downloaded" pseudo-category', async () => {
+    const res = await request(app).get('/js/subjects.js');
+    expect(res.text).toContain("activeCategory === 'downloaded'");
+  });
+
+  test('subjects.js shows offline notice in the count', async () => {
+    const res = await request(app).get('/js/subjects.js');
+    expect(res.text).toContain('Offline — showing');
+  });
+
+  test('subjects.css has download badge styles', async () => {
+    const res = await request(app).get('/css/subjects.css');
+    expect(res.text).toContain('.subject-card__download-badge');
+    expect(res.text).toContain('.subject-card--downloaded');
+  });
+
+  test('subject.js has offline bundle fallback', async () => {
+    const res = await request(app).get('/js/subject.js');
+    expect(res.text).toContain('renderSubjectFromBundle');
+    expect(res.text).toContain('getBundleFromCache');
+  });
+
+  test('subject.js falls back to bundle when API fails', async () => {
+    const res = await request(app).get('/js/subject.js');
+    expect(res.text).toMatch(/cachedBundle[\s\S]{0,100}renderSubjectFromBundle/);
+  });
+});

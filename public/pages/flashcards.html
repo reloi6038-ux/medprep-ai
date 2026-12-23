@@ -151,6 +151,15 @@
         <div data-flashcards-content hidden>
           <p class="flashcards-count" data-flashcards-count aria-live="polite"></p>
 
+          <div class="flashcard-tabs" data-flashcard-tabs role="tablist" aria-label="Review filter">
+            <button type="button" class="flashcard-tab flashcard-tab--active" role="tab" aria-selected="true" data-review-tab="due">
+              Review due <span class="flashcard-tab__count" data-due-count>0</span>
+            </button>
+            <button type="button" class="flashcard-tab" role="tab" aria-selected="false" data-review-tab="all">
+              All cards <span class="flashcard-tab__count" data-all-count>0</span>
+            </button>
+          </div>
+
           <!-- Study mode -->
           <div class="flashcard-study" data-flashcard-study>
             <div class="flashcard-study__progress">
@@ -222,13 +231,45 @@
               </button>
             </div>
 
-            <p class="flashcard-hint">
+                        <div class="flashcard-rating" data-flashcard-rating hidden>
+              <p class="flashcard-rating__label">How well did you know this?</p>
+              <div class="flashcard-rating__buttons">
+                <button type="button" class="rating-btn rating-btn--again" data-rate="1">
+                  <span class="rating-btn__title">Again</span>
+                  <span class="rating-btn__interval" data-rate-interval="1">&lt;1m</span>
+                </button>
+                <button type="button" class="rating-btn rating-btn--hard" data-rate="3">
+                  <span class="rating-btn__title">Hard</span>
+                  <span class="rating-btn__interval" data-rate-interval="3">—</span>
+                </button>
+                <button type="button" class="rating-btn rating-btn--good" data-rate="4">
+                  <span class="rating-btn__title">Good</span>
+                  <span class="rating-btn__interval" data-rate-interval="4">—</span>
+                </button>
+                <button type="button" class="rating-btn rating-btn--easy" data-rate="5">
+                  <span class="rating-btn__title">Easy</span>
+                  <span class="rating-btn__interval" data-rate-interval="5">—</span>
+                </button>
+              </div>
+            </div>
+<p class="flashcard-hint">
               <kbd>Space</kbd> to flip · <kbd>←</kbd> / <kbd>→</kbd> to navigate
             </p>
           </div>
 
           <!-- List view -->
-          <div class="flashcard-list" data-flashcard-list hidden></div>
+                    <!-- All caught up state (Phase 26.9) -->
+          <div class="flashcard-caught-up" data-caught-up hidden>
+            <div class="flashcard-caught-up__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6L9 17l-5-5"/>
+              </svg>
+            </div>
+            <h3 class="flashcard-caught-up__title">All caught up!</h3>
+            <p class="flashcard-caught-up__body">You have reviewed all due cards. Come back later for the next batch.</p>
+            <button type="button" class="btn btn-secondary" data-switch-to-all>Browse all cards</button>
+          </div>
+<div class="flashcard-list" data-flashcard-list hidden></div>
 
           <div class="flashcard-view-toggle">
             <button type="button" class="btn btn-secondary btn-sm" data-view-study>
@@ -263,8 +304,11 @@
     <script src="/js/idb.js" defer></script>
     <script src="/js/offline.js" defer></script>
     <script src="/js/chrome.js" defer></script>
+    <script src="/js/sm2.js" defer></script>
     <script src="/js/flashcards.js" defer></script>
     <script src="/js/pwa.js" defer></script>
     <script src="/js/clear-data.js" defer></script>
   </body>
 </html>
+
+

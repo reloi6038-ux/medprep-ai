@@ -22,6 +22,8 @@
   var allSubjects = [];
   var activeCategory = 'all';
   var searchQuery = '';
+  var downloadedSlugs = new Set();
+  var offlineMode = false;
 
   // ---------- escaping ----------
 
@@ -40,12 +42,22 @@
     var category = subject.category || 'other-disciplines';
     var label = CATEGORY_LABELS[category] || category;
     var topics = subject.topicCount || 0;
+    var isDownloaded = downloadedSlugs.has(subject.slug);
     return (
-      '<a class="subject-card" href="/subjects/' +
+      '<a class="subject-card' +
+      (isDownloaded ? ' subject-card--downloaded' : '') +
+      '" href="/subjects/' +
       encodeURIComponent(subject.slug || '') +
       '" data-subject-slug="' +
       escapeHtml(subject.slug || '') +
       '">' +
+      (isDownloaded
+        ? '<span class="subject-card__download-badge" aria-label="Downloaded for offline">' +
+          '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<path d="M20 6L9 17l-5-5"/>' +
+          '</svg>' +
+          '</span>'
+        : '') +
       '<h3 class="subject-card__name">' +
       escapeHtml(subject.name || 'Untitled') +
       '</h3>' +
@@ -70,10 +82,17 @@
     if (!grid) return;
 
     if (subjects.length === 0) {
+      var title = 'No subjects found';
+      var body = 'Try a different category or clear the search.';
+      if (activeCategory === 'downloaded') {
+        title = 'No downloaded subjects yet';
+        body =
+          'Open any subject and click "Download for offline" to add it here for offline study.';
+      }
       grid.innerHTML =
         '<div class="empty-state">' +
-        '<h2 class="empty-state__title">No subjects found</h2>' +
-        '<p class="empty-state__body">Try a different category or clear the search.</p>' +
+        '<h2 class="empty-state__title">' + title + '</h2>' +
+        '<p class="empty-state__body">' + body + '</p>' +
         '</div>';
       return;
     }
@@ -100,7 +119,13 @@
   function updateCount(shown, total) {
     var el = document.querySelector('[data-subjects-count]');
     if (!el) return;
-    if (shown === total) {
+    if (offlineMode) {
+      el.textContent =
+        'Offline — showing ' +
+        total +
+        ' downloaded subject' +
+        (total === 1 ? '' : 's');
+    } else if (shown === total) {
       el.textContent = total + ' subject' + (total === 1 ? '' : 's');
     } else {
       el.textContent = shown + ' of ' + total + ' subjects';
@@ -113,7 +138,11 @@
     var query = searchQuery.trim().toLowerCase();
 
     var filtered = allSubjects.filter(function (s) {
-      if (activeCategory !== 'all' && s.category !== activeCategory) return false;
+      if (activeCategory === 'downloaded') {
+        if (!downloadedSlugs.has(s.slug)) return false;
+      } else if (activeCategory !== 'all' && s.category !== activeCategory) {
+        return false;
+      }
       if (query) {
         var nameMatch = (s.name || '').toLowerCase().indexOf(query) !== -1;
         var slugMatch = (s.slug || '').toLowerCase().indexOf(query) !== -1;
@@ -155,9 +184,74 @@
     });
   }
 
+  // ---------- download state + offline fallback (Phase 26.8) ----------
+
+  async function loadDownloadedSlugs() {
+    downloadedSlugs.clear();
+    try {
+      if (
+        typeof window === 'undefined' ||
+        !window.MedPrep ||
+        !window.MedPrep.idb ||
+        !window.MedPrep.idb.listBundles
+      ) {
+        return;
+      }
+      var bundles = await window.MedPrep.idb.listBundles();
+      bundles.forEach(function (b) {
+        if (b && b.subjectSlug) downloadedSlugs.add(b.subjectSlug);
+      });
+    } catch (err) {
+      console.warn('[subjects] Could not read IDB bundles:', err.message);
+    }
+  }
+
+  async function loadSubjectsFromCache() {
+    offlineMode = true;
+    downloadedSlugs.clear();
+    if (
+      typeof window === 'undefined' ||
+      !window.MedPrep ||
+      !window.MedPrep.idb ||
+      !window.MedPrep.idb.listBundles
+    ) {
+      allSubjects = [];
+      applyFilters();
+      return;
+    }
+    try {
+      var bundles = await window.MedPrep.idb.listBundles();
+      var cacheSubjects = bundles.map(function (b) {
+        var payload = b.payload || {};
+        var subj = payload.subject || {};
+        return {
+          _id: subj._id || null,
+          name: subj.name || b.subjectSlug || 'Unknown',
+          slug: b.subjectSlug,
+          category: subj.category || 'other-disciplines',
+          topicCount: (payload.topics || []).length,
+        };
+      });
+      allSubjects = cacheSubjects;
+      downloadedSlugs = new Set(
+        cacheSubjects.map(function (s) {
+          return s.slug;
+        })
+      );
+      applyFilters();
+    } catch (err) {
+      allSubjects = [];
+      applyFilters();
+    }
+  }
+
   // ---------- data ----------
 
   async function loadSubjects() {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      await loadSubjectsFromCache();
+      return;
+    }
     try {
       var subjects = await api.get('/api/subjects');
       if (!Array.isArray(subjects)) {
@@ -165,9 +259,18 @@
         return;
       }
       allSubjects = subjects;
+      offlineMode = false;
+      await loadDownloadedSlugs();
       applyFilters();
     } catch (err) {
-      renderError((err && err.message) || 'Could not load subjects.');
+      try {
+        await loadSubjectsFromCache();
+        if (allSubjects.length === 0) {
+          renderError((err && err.message) || 'Could not load subjects.');
+        }
+      } catch {
+        renderError((err && err.message) || 'Could not load subjects.');
+      }
     }
   }
 
@@ -281,3 +384,4 @@
     boot();
   }
 })();
+

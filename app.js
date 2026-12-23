@@ -137,6 +137,10 @@ app.get('/mistakes', (_req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'pages', 'mistakes.html'));
 });
 
+app.get('/dashboard', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'pages', 'dashboard.html'));
+});
+
 app.get('/assistant', (_req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'pages', 'assistant.html'));
 });
@@ -240,6 +244,7 @@ app.use('/api/exams', examRoutes);
 app.use('/api/revision-notes', revisionNoteRoutes);
 app.use('/api/flashcards', flashcardRoutes);
 app.use('/api/offline', offlineRoutes);
+app.use('/api/dashboard', require('./routes/dashboardRoutes'));
 app.use('/api/admin', require('./routes/adminRoutes'));
 
 app.use(notFoundHandler);
@@ -247,3 +252,4 @@ app.use(notFoundHandler);
 app.use(errorHandler);
 
 module.exports = app;
+

@@ -79,6 +79,16 @@
     var navList = document.querySelector('.site-nav__list');
     if (!navList) return;
 
+    // Dashboard link — first injected nav item
+    if (!navList.querySelector('a[href="/dashboard"]')) {
+      var liD = document.createElement('li');
+      var aD = document.createElement('a');
+      aD.href = '/dashboard';
+      aD.textContent = 'Dashboard';
+      liD.appendChild(aD);
+      navList.appendChild(liD);
+    }
+
     if (!navList.querySelector('a[href="/history"]')) {
       var li = document.createElement('li');
       var a = document.createElement('a');
@@ -161,3 +171,4 @@
     setFooterYear: setFooterYear,
   };
 })();
+

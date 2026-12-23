@@ -38,7 +38,7 @@
   window.MedPrep = window.MedPrep || {};
 
   var DB_NAME = 'medprep-offline';
-  var DB_VERSION = 1;
+  var DB_VERSION = 2;
 
   var dbPromise = null;
 
@@ -60,6 +60,9 @@
         }
         if (!db.objectStoreNames.contains('meta')) {
           db.createObjectStore('meta', { keyPath: 'key' });
+        }
+        if (!db.objectStoreNames.contains('cardState')) {
+          db.createObjectStore('cardState', { keyPath: 'cardId' });
         }
       };
       req.onsuccess = function () {
@@ -389,6 +392,36 @@
     });
     return result;
   }
+
+  // ---------- Card state (SM-2) helpers (Phase 26.9) ----------
+
+  function getCardState(cardId) {
+    return txGet('cardState', String(cardId)).then(function (rec) {
+      return rec || null;
+    });
+  }
+
+  function saveCardState(state) {
+    if (!state || !state.cardId) {
+      return Promise.reject(new Error('cardState requires a cardId field.'));
+    }
+    return txPut('cardState', state);
+  }
+
+  function listCardStates() {
+    return txGetAll('cardState');
+  }
+
+  function deleteCardState(cardId) {
+    return txDelete('cardState', String(cardId));
+  }
+
+  function clearCardStates() {
+    return openDb().then(function (db) {
+      var tx = db.transaction('cardState', 'readwrite');
+      return reqPromise(tx.objectStore('cardState').clear());
+    });
+  }
   // ---------- Expose ----------
 
   window.MedPrep.idb = {
@@ -409,9 +442,16 @@
     getMeta: getMeta,
     setMeta: setMeta,
 
+    getCardState: getCardState,
+    saveCardState: saveCardState,
+    listCardStates: listCardStates,
+    deleteCardState: deleteCardState,
+    clearCardStates: clearCardStates,
+
     getFlashcards: getFlashcards,
     getNotes: getNotes,
     getAllCachedFlashcards: getAllCachedFlashcards,
     getAllCachedNotes: getAllCachedNotes,
   };
 })();
+

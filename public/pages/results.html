@@ -184,7 +184,37 @@
 
           <section class="dashboard-section" aria-label="Question review">
             <h2 class="dashboard-section__title">Question review</h2>
+
+            <div class="review-filters" data-review-filters>
+              <div class="review-filter-tabs" role="tablist" aria-label="Filter by status">
+                <button type="button" class="review-filter-tab review-filter-tab--active" role="tab" aria-selected="true" data-filter-status="all">
+                  All <span class="review-filter-tab__count" data-count-all>0</span>
+                </button>
+                <button type="button" class="review-filter-tab" role="tab" aria-selected="false" data-filter-status="correct">
+                  Correct <span class="review-filter-tab__count" data-count-correct>0</span>
+                </button>
+                <button type="button" class="review-filter-tab" role="tab" aria-selected="false" data-filter-status="incorrect">
+                  Incorrect <span class="review-filter-tab__count" data-count-incorrect>0</span>
+                </button>
+                <button type="button" class="review-filter-tab" role="tab" aria-selected="false" data-filter-status="unanswered">
+                  Unanswered <span class="review-filter-tab__count" data-count-unanswered>0</span>
+                </button>
+              </div>
+
+              <label class="review-filter-topic">
+                <span class="review-filter-topic__label">Topic</span>
+                <select class="review-filter-topic__select" data-filter-topic>
+                  <option value="">All topics</option>
+                </select>
+              </label>
+            </div>
+
             <div class="review-list" data-results-review></div>
+
+            <div class="review-empty is-hidden" data-review-empty>
+              <p>No questions match the current filter.</p>
+              <button type="button" class="btn btn-secondary btn-sm" data-review-reset>Show all questions</button>
+            </div>
           </section>
 
           <div class="results-actions">
@@ -227,3 +257,4 @@
     <script src="/js/clear-data.js" defer></script>
   </body>
 </html>
+
