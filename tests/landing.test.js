@@ -140,7 +140,17 @@ describe('Mobile menu (Phase 25.6)', () => {
   });
 
   test('mobile menu toggle and nav targets exist on every page with a nav', async () => {
-    const pages = ['/', '/subjects', '/subjects/cardiology', '/quiz', '/history', '/mistakes', '/assistant', '/flashcards', '/notes'];
+    const pages = [
+      '/',
+      '/subjects',
+      '/subjects/cardiology',
+      '/quiz',
+      '/history',
+      '/mistakes',
+      '/assistant',
+      '/flashcards',
+      '/notes',
+    ];
     for (const p of pages) {
       const res = await request(app).get(p);
       expect(res.text).toContain('data-menu-toggle');

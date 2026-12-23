@@ -184,7 +184,9 @@
     try {
       var all = await window.MedPrep.idb.getAllSessions();
       return all
-        .filter(function (s) { return s.status !== 'in-progress'; })
+        .filter(function (s) {
+          return s.status !== 'in-progress';
+        })
         .map(function (s) {
           var r = s.results || {};
           return {
@@ -259,7 +261,7 @@
 
       state.page = meta.page || 1;
       state.pages = meta.pages || 1;
-      state.total = (meta.total || apiItems.length);
+      state.total = meta.total || apiItems.length;
 
       renderList(items);
       showContent();
@@ -313,4 +315,3 @@
     boot();
   }
 })();
-

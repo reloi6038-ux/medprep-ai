@@ -105,7 +105,8 @@
         clearKey();
         throw new Error('UNAUTHORIZED');
       }
-      var message = (json && json.error && json.error.message) || 'Request failed (' + res.status + ')';
+      var message =
+        (json && json.error && json.error.message) || 'Request failed (' + res.status + ')';
       throw new Error(message);
     }
 
@@ -208,7 +209,8 @@
     if (count) count.textContent = state.subjects.length + ' total';
 
     if (state.subjects.length === 0) {
-      list.innerHTML = '<li class="admin-list__empty">No subjects yet. Add the first one above.</li>';
+      list.innerHTML =
+        '<li class="admin-list__empty">No subjects yet. Add the first one above.</li>';
       return;
     }
 
@@ -216,9 +218,10 @@
       .map(function (s) {
         var catLabel = (s.category || '').replace(/-/g, ' ');
         var inactiveClass = s.isActive === false ? ' admin-item--inactive' : '';
-        var inactiveBadge = s.isActive === false
-          ? '<span class="admin-badge admin-badge--inactive">Inactive</span>'
-          : '';
+        var inactiveBadge =
+          s.isActive === false
+            ? '<span class="admin-badge admin-badge--inactive">Inactive</span>'
+            : '';
         return (
           '<li class="admin-item' +
           inactiveClass +
@@ -272,8 +275,7 @@
     if (count) count.textContent = state.topics.length + ' total';
 
     if (state.topics.length === 0) {
-      list.innerHTML =
-        '<li class="admin-list__empty">No topics yet. Add the first one above.</li>';
+      list.innerHTML = '<li class="admin-list__empty">No topics yet. Add the first one above.</li>';
       return;
     }
 
@@ -282,9 +284,10 @@
         var subjectName = t.subject && t.subject.name ? t.subject.name : '(unknown subject)';
         var subjectSlug = t.subject && t.subject.slug ? t.subject.slug : '';
         var inactiveClass = t.isActive === false ? ' admin-item--inactive' : '';
-        var inactiveBadge = t.isActive === false
-          ? '<span class="admin-badge admin-badge--inactive">Inactive</span>'
-          : '';
+        var inactiveBadge =
+          t.isActive === false
+            ? '<span class="admin-badge admin-badge--inactive">Inactive</span>'
+            : '';
         return (
           '<li class="admin-item' +
           inactiveClass +
@@ -420,7 +423,9 @@
   }
 
   function startEditSubject(id) {
-    var subject = state.subjects.find(function (s) { return s._id === id; });
+    var subject = state.subjects.find(function (s) {
+      return s._id === id;
+    });
     if (!subject) return;
     var form = document.querySelector('[data-subject-form]');
     if (!form) return;
@@ -442,7 +447,12 @@
   }
 
   async function deleteSubject(id) {
-    if (!window.confirm('Delete this subject? Questions attached to it will still exist but the subject will be hidden.')) return;
+    if (
+      !window.confirm(
+        'Delete this subject? Questions attached to it will still exist but the subject will be hidden.'
+      )
+    )
+      return;
     try {
       await adminFetch('DELETE', '/api/subjects/' + encodeURIComponent(id));
       await loadSubjects();
@@ -483,11 +493,11 @@
     if (!select) return;
     var current = select.value;
     var optionsHtml = state.subjects
-      .filter(function (s) { return s.isActive !== false; })
+      .filter(function (s) {
+        return s.isActive !== false;
+      })
       .map(function (s) {
-        return (
-          '<option value="' + escapeHtml(s.slug) + '">' + escapeHtml(s.name) + '</option>'
-        );
+        return '<option value="' + escapeHtml(s.slug) + '">' + escapeHtml(s.name) + '</option>';
       })
       .join('');
     select.innerHTML = '<option value="">Choose a subject…</option>' + optionsHtml;
@@ -560,7 +570,9 @@
   }
 
   function startEditTopic(id) {
-    var topic = state.topics.find(function (t) { return t._id === id; });
+    var topic = state.topics.find(function (t) {
+      return t._id === id;
+    });
     if (!topic) return;
     var form = document.querySelector('[data-topic-form]');
     if (!form) return;
@@ -583,7 +595,12 @@
   }
 
   async function deleteTopic(id) {
-    if (!window.confirm('Delete this topic? Questions attached to it will still exist but the topic will be hidden.')) return;
+    if (
+      !window.confirm(
+        'Delete this topic? Questions attached to it will still exist but the topic will be hidden.'
+      )
+    )
+      return;
     try {
       await adminFetch('DELETE', '/api/topics/' + encodeURIComponent(id));
       await loadTopics();
@@ -613,7 +630,9 @@
       var list = document.querySelector('[data-subjects-list]');
       if (list) {
         list.innerHTML =
-          '<li class="admin-list__empty">Could not load subjects: ' + escapeHtml(err.message) + '</li>';
+          '<li class="admin-list__empty">Could not load subjects: ' +
+          escapeHtml(err.message) +
+          '</li>';
       }
     }
   }
@@ -628,7 +647,9 @@
       var list = document.querySelector('[data-topics-list]');
       if (list) {
         list.innerHTML =
-          '<li class="admin-list__empty">Could not load topics: ' + escapeHtml(err.message) + '</li>';
+          '<li class="admin-list__empty">Could not load topics: ' +
+          escapeHtml(err.message) +
+          '</li>';
       }
     }
   }
@@ -710,7 +731,3 @@
     boot();
   }
 })();
-
-
-
-

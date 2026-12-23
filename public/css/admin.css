@@ -2,8 +2,12 @@
  * admin.css — admin panel styles (content management)
  */
 
-.container--narrow { max-width: var(--container-md); }
-.is-hidden { display: none !important; }
+.container--narrow {
+  max-width: var(--container-md);
+}
+.is-hidden {
+  display: none !important;
+}
 
 /* ---------- Auth gate ---------- */
 
@@ -178,7 +182,9 @@
 }
 
 @media (min-width: 640px) {
-  .admin-form__row { grid-template-columns: repeat(2, 1fr); }
+  .admin-form__row {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .admin-form__field {
@@ -206,7 +212,9 @@
   color: var(--color-text);
   font-size: var(--text-sm);
   font-family: inherit;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .admin-form__textarea {
@@ -276,7 +284,9 @@
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .admin-item:hover {
@@ -326,17 +336,47 @@
   letter-spacing: 0.02em;
 }
 
-.admin-badge--basic-sciences { background: var(--teal-100); color: var(--teal-700); }
-.admin-badge--clinical-medicine { background: var(--emerald-100); color: var(--emerald-700); }
-.admin-badge--surgical-sciences { background: var(--rose-100); color: var(--rose-700); }
-.admin-badge--other-disciplines { background: #ede9fe; color: #6d28d9; }
-.admin-badge--topics { background: var(--color-surface-2); color: var(--color-text-muted); }
-.admin-badge--inactive { background: var(--color-warning-soft); color: var(--color-warning); }
+.admin-badge--basic-sciences {
+  background: var(--teal-100);
+  color: var(--teal-700);
+}
+.admin-badge--clinical-medicine {
+  background: var(--emerald-100);
+  color: var(--emerald-700);
+}
+.admin-badge--surgical-sciences {
+  background: var(--rose-100);
+  color: var(--rose-700);
+}
+.admin-badge--other-disciplines {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+.admin-badge--topics {
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
+}
+.admin-badge--inactive {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
 
-[data-theme='dark'] .admin-badge--basic-sciences { background: #164e63; color: #67e8f9; }
-[data-theme='dark'] .admin-badge--clinical-medicine { background: #064e3b; color: #6ee7b7; }
-[data-theme='dark'] .admin-badge--surgical-sciences { background: #7f1d1d; color: #fca5a5; }
-[data-theme='dark'] .admin-badge--other-disciplines { background: #4c1d95; color: #c4b5fd; }
+[data-theme='dark'] .admin-badge--basic-sciences {
+  background: #164e63;
+  color: #67e8f9;
+}
+[data-theme='dark'] .admin-badge--clinical-medicine {
+  background: #064e3b;
+  color: #6ee7b7;
+}
+[data-theme='dark'] .admin-badge--surgical-sciences {
+  background: #7f1d1d;
+  color: #fca5a5;
+}
+[data-theme='dark'] .admin-badge--other-disciplines {
+  background: #4c1d95;
+  color: #c4b5fd;
+}
 
 .admin-item__actions {
   display: flex;

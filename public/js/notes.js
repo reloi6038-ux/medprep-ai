@@ -66,8 +66,7 @@
     if (!listEl) return;
 
     if (countEl) {
-      countEl.textContent =
-        notes.length === 1 ? '1 note' : notes.length + ' notes';
+      countEl.textContent = notes.length === 1 ? '1 note' : notes.length + ' notes';
     }
 
     listEl.innerHTML = notes
@@ -80,11 +79,17 @@
         var summary = n.summary || '';
         return (
           '<li>' +
-          '<a class="note-item" href="' + href + '">' +
-          '<h3 class="note-item__title">' + escapeHtml(n.title || 'Untitled') + '</h3>' +
+          '<a class="note-item" href="' +
+          href +
+          '">' +
+          '<h3 class="note-item__title">' +
+          escapeHtml(n.title || 'Untitled') +
+          '</h3>' +
           (summary ? '<p class="note-item__summary">' + escapeHtml(summary) + '</p>' : '') +
           '<div class="note-item__meta">' +
-          (subjectName ? '<span class="note-item__badge">' + escapeHtml(subjectName) + '</span>' : '') +
+          (subjectName
+            ? '<span class="note-item__badge">' + escapeHtml(subjectName) + '</span>'
+            : '') +
           (topicName ? '<span>' + escapeHtml(topicName) + '</span>' : '') +
           (words ? '<span class="note-item__wordcount">' + words + ' words</span>' : '') +
           '</div>' +
@@ -102,7 +107,9 @@
         return await window.MedPrep.idb.getNotes(subject, topic || null);
       }
       var all = await window.MedPrep.idb.getAllCachedNotes();
-      return all.map(function (item) { return item.note; });
+      return all.map(function (item) {
+        return item.note;
+      });
     } catch (err) {
       console.warn('Cache read failed:', err.message);
       return [];

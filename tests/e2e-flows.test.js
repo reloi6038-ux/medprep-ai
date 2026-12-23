@@ -25,8 +25,7 @@ const Question = require('../models/Question');
 const ExamSession = require('../models/ExamSession');
 const ClientProgress = require('../models/ClientProgress');
 
-const hasDb =
-  Boolean(env.mongoUri) && !env.mongoUri.includes('your_mongodb_connection_string');
+const hasDb = Boolean(env.mongoUri) && !env.mongoUri.includes('your_mongodb_connection_string');
 
 const describeIfDb = hasDb ? describe : describe.skip;
 
@@ -96,15 +95,12 @@ afterAll(async () => {
 describeIfDb('E2E — full quiz journey', () => {
   test('create exam → answer → submit → results → history → mistakes', async () => {
     // 1. Create a session
-    const create = await request(app)
-      .post('/api/exams')
-      .set('X-Anonymous-Id', TEST_ANON)
-      .send({
-        mode: 'practice',
-        subject: 'cardiology',
-        topic: TEST_TOPIC_SLUG,
-        count: 3,
-      });
+    const create = await request(app).post('/api/exams').set('X-Anonymous-Id', TEST_ANON).send({
+      mode: 'practice',
+      subject: 'cardiology',
+      topic: TEST_TOPIC_SLUG,
+      count: 3,
+    });
 
     expect(create.status).toBe(201);
     const sessionId = create.body.data.session._id;
@@ -134,31 +130,24 @@ describeIfDb('E2E — full quiz journey', () => {
     expect(results.body.data.summary.correct).toBe(2);
 
     // 5. History shows the session
-    const history = await request(app)
-      .get('/api/exams/history')
-      .set('X-Anonymous-Id', TEST_ANON);
+    const history = await request(app).get('/api/exams/history').set('X-Anonymous-Id', TEST_ANON);
     expect(history.status).toBe(200);
     expect(history.body.meta.total).toBeGreaterThanOrEqual(1);
 
     // 6. Mistakes shows the one wrong answer
-    const mistakes = await request(app)
-      .get('/api/exams/mistakes')
-      .set('X-Anonymous-Id', TEST_ANON);
+    const mistakes = await request(app).get('/api/exams/mistakes').set('X-Anonymous-Id', TEST_ANON);
     expect(mistakes.status).toBe(200);
     expect(mistakes.body.meta.totalMistakes).toBe(1);
   });
 
   test('exam mode auto-submit on expiry', async () => {
-    const create = await request(app)
-      .post('/api/exams')
-      .set('X-Anonymous-Id', TEST_ANON)
-      .send({
-        mode: 'exam',
-        subject: 'cardiology',
-        topic: TEST_TOPIC_SLUG,
-        count: 2,
-        durationMinutes: 1,
-      });
+    const create = await request(app).post('/api/exams').set('X-Anonymous-Id', TEST_ANON).send({
+      mode: 'exam',
+      subject: 'cardiology',
+      topic: TEST_TOPIC_SLUG,
+      count: 2,
+      durationMinutes: 1,
+    });
     const sessionId = create.body.data.session._id;
     const qid = create.body.data.questions[0]._id;
 
@@ -180,15 +169,12 @@ describeIfDb('E2E — full quiz journey', () => {
   });
 
   test('double-submit returns 409', async () => {
-    const create = await request(app)
-      .post('/api/exams')
-      .set('X-Anonymous-Id', TEST_ANON)
-      .send({
-        mode: 'practice',
-        subject: 'cardiology',
-        topic: TEST_TOPIC_SLUG,
-        count: 2,
-      });
+    const create = await request(app).post('/api/exams').set('X-Anonymous-Id', TEST_ANON).send({
+      mode: 'practice',
+      subject: 'cardiology',
+      topic: TEST_TOPIC_SLUG,
+      count: 2,
+    });
     const sid = create.body.data.session._id;
 
     const first = await request(app).post(`/api/exams/${sid}/submit`);
@@ -249,9 +235,7 @@ describeIfDb('E2E — offline bundle → sync journey', () => {
     expect(push.body.data.bookmarks).toBe(1);
 
     // 5. Pull it back
-    const pull = await request(app)
-      .get('/api/offline/sync')
-      .set('X-Anonymous-Id', TEST_ANON);
+    const pull = await request(app).get('/api/offline/sync').set('X-Anonymous-Id', TEST_ANON);
     expect(pull.status).toBe(200);
     expect(pull.body.data.exists).toBe(true);
     expect(pull.body.data.sessions[0].sessionId).toBe('e2e-offline-1');
@@ -300,9 +284,7 @@ describeIfDb('E2E — public subject + topic creation', () => {
     const subjSlug = subj.body.data.slug;
 
     const tname = 'E2E Public Topic ' + Date.now();
-    const topic = await request(app)
-      .post('/api/topics')
-      .send({ name: tname, subject: subjSlug });
+    const topic = await request(app).post('/api/topics').send({ name: tname, subject: subjSlug });
     expect(topic.status).toBe(201);
 
     // Public list now contains the new subject

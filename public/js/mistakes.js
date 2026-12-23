@@ -120,9 +120,7 @@
       '</div>' +
       '<div class="mistake-card__actions">' +
       (subjectSlug
-        ? '<a href="' +
-          practiseHref +
-          '" class="btn btn-primary btn-sm">Practise this topic</a>'
+        ? '<a href="' + practiseHref + '" class="btn btn-primary btn-sm">Practise this topic</a>'
         : '') +
       '</div>' +
       '</article>'
@@ -183,9 +181,7 @@
       });
       var json = await response.json();
       if (!response.ok) {
-        throw new Error(
-          (json && json.error && json.error.message) || 'Request failed'
-        );
+        throw new Error((json && json.error && json.error.message) || 'Request failed');
       }
       var items = Array.isArray(json.data) ? json.data : [];
       renderList(items, json.meta || {});
@@ -203,9 +199,7 @@
       if (!Array.isArray(subjects)) return;
       var optionsHtml = subjects
         .map(function (s) {
-          return (
-            '<option value="' + escapeHtml(s.slug) + '">' + escapeHtml(s.name) + '</option>'
-          );
+          return '<option value="' + escapeHtml(s.slug) + '">' + escapeHtml(s.name) + '</option>';
         })
         .join('');
       select.insertAdjacentHTML('beforeend', optionsHtml);

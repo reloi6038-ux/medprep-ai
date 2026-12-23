@@ -63,7 +63,7 @@ describe('Quiz page — offline support', () => {
   test('quiz.js has offline branch in handleSubmit', async () => {
     const res = await request(app).get('/js/quiz.js');
     expect(res.text).toContain('handleOfflineSubmit');
-    expect(res.text).toContain("navigator.onLine === false");
+    expect(res.text).toContain('navigator.onLine === false');
     expect(res.text).toContain('offline-');
   });
 

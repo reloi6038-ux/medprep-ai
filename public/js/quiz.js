@@ -92,9 +92,7 @@
   async function loadContext() {
     var q = parseQuery();
     if (!q.subject) {
-      showError(
-        'No subject specified. Please choose a subject from the Subjects page.'
-      );
+      showError('No subject specified. Please choose a subject from the Subjects page.');
       return;
     }
     try {
@@ -239,19 +237,22 @@
     updateDurationVisibility();
   }
 
-
   // ---------- Offline session creation ----------
 
   function sampleQuestions(questions, count, difficulty) {
     var pool = questions.slice();
     if (difficulty && difficulty !== 'mixed') {
-      var filtered = pool.filter(function (q) { return q.difficulty === difficulty; });
+      var filtered = pool.filter(function (q) {
+        return q.difficulty === difficulty;
+      });
       if (filtered.length >= count) pool = filtered;
     }
     // Shuffle then take first `count`
     for (var i = pool.length - 1; i > 0; i -= 1) {
       var j = Math.floor(Math.random() * (i + 1));
-      var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+      var tmp = pool[i];
+      pool[i] = pool[j];
+      pool[j] = tmp;
     }
     return pool.slice(0, Math.min(count, pool.length));
   }
@@ -266,7 +267,9 @@
 
       var bundle = await window.MedPrep.bundle.getCached(params.subject);
       if (!bundle) {
-        showError('No offline bundle for this subject. Connect to the internet and download it from the subject page first.');
+        showError(
+          'No offline bundle for this subject. Connect to the internet and download it from the subject page first.'
+        );
         setSubmitting(false);
         return;
       }
@@ -287,9 +290,10 @@
 
       var sessionId = 'offline-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
       var now = new Date();
-      var endsAt = params.mode === 'exam'
-        ? new Date(now.getTime() + params.durationMinutes * 60 * 1000).toISOString()
-        : null;
+      var endsAt =
+        params.mode === 'exam'
+          ? new Date(now.getTime() + params.durationMinutes * 60 * 1000).toISOString()
+          : null;
 
       await window.MedPrep.idb.saveSession({
         sessionId: sessionId,
@@ -300,7 +304,9 @@
         difficulty: params.difficulty,
         questionType: 'mcq',
         questions: selected,
-        answers: selected.map(function (q) { return { questionId: q._id, selected: null, flagged: false }; }),
+        answers: selected.map(function (q) {
+          return { questionId: q._id, selected: null, flagged: false };
+        }),
         startedAt: now.toISOString(),
         endsAt: endsAt,
         durationMinutes: params.mode === 'exam' ? params.durationMinutes : null,
@@ -317,14 +323,15 @@
     }
   }
 
-
   // ---------- Premium quiz setup helpers (Phase 25) ----------
 
   function capitalize(slug) {
     return String(slug || '')
       .split('-')
       .filter(Boolean)
-      .map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); })
+      .map(function (w) {
+        return w.charAt(0).toUpperCase() + w.slice(1);
+      })
       .join(' ');
   }
 
@@ -419,7 +426,6 @@
     }
   }
 
-
   // ---------- Quick-start presets (Phase 25.5) ----------
 
   function wirePresets() {
@@ -486,7 +492,3 @@
     boot();
   }
 })();
-
-
-
-

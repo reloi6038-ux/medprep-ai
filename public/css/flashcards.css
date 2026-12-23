@@ -2,8 +2,15 @@
  * flashcards.css — flashcard study UI
  */
 
-.container--medium { max-width: var(--container-lg); }
-.page-subtitle { color: var(--color-text-muted); font-size: var(--text-lg); line-height: var(--leading-relaxed); max-width: 42rem; }
+.container--medium {
+  max-width: var(--container-lg);
+}
+.page-subtitle {
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+  max-width: 42rem;
+}
 
 /* ---------- Filters ---------- */
 
@@ -19,7 +26,13 @@
   margin-bottom: var(--space-5);
 }
 
-.filter-field { display: flex; flex-direction: column; gap: 0.25rem; flex: 1; min-width: 12rem; }
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  min-width: 12rem;
+}
 
 .filter-field__label {
   font-size: var(--text-xs);
@@ -143,7 +156,10 @@
   opacity: 0.85;
 }
 
-.flashcard__face--back .flashcard__label { color: var(--color-text-muted); opacity: 1; }
+.flashcard__face--back .flashcard__label {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
 
 .flashcard__text {
   font-size: var(--text-xl);
@@ -159,7 +175,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .flashcard__inner { transition: none; }
+  .flashcard__inner {
+    transition: none;
+  }
 }
 
 /* ---------- Controls ---------- */

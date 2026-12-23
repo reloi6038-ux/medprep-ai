@@ -172,7 +172,19 @@ describe('Clear local data', () => {
   });
 
   test('all major pages load clear-data.js', async () => {
-    const pages = ['/', '/subjects', '/subjects/cardiology', '/quiz', '/play', '/history', '/mistakes', '/assistant', '/flashcards', '/notes', '/notes/any'];
+    const pages = [
+      '/',
+      '/subjects',
+      '/subjects/cardiology',
+      '/quiz',
+      '/play',
+      '/history',
+      '/mistakes',
+      '/assistant',
+      '/flashcards',
+      '/notes',
+      '/notes/any',
+    ];
     for (const page of pages) {
       const res = await request(app).get(page);
       expect(res.text).toContain('/js/clear-data.js');

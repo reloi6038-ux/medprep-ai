@@ -184,8 +184,7 @@
 
     var topics = Array.isArray(results.byTopic) ? results.byTopic : [];
     if (topics.length === 0) {
-      container.innerHTML =
-        '<p class="recommendations-empty">No topic breakdown available.</p>';
+      container.innerHTML = '<p class="recommendations-empty">No topic breakdown available.</p>';
       return;
     }
 
@@ -343,8 +342,7 @@
 
     var questions = Array.isArray(results.questions) ? results.questions : [];
     if (questions.length === 0) {
-      container.innerHTML =
-        '<p class="recommendations-empty">No question review available.</p>';
+      container.innerHTML = '<p class="recommendations-empty">No question review available.</p>';
       return;
     }
 
@@ -384,7 +382,10 @@
     if (sessionId.indexOf('offline-') === 0) {
       try {
         if (!window.MedPrep || !window.MedPrep.idb) {
-          showError('Offline support unavailable', 'This browser does not support offline storage.');
+          showError(
+            'Offline support unavailable',
+            'This browser does not support offline storage.'
+          );
           return;
         }
         var session = await window.MedPrep.idb.getSession(sessionId);
@@ -417,20 +418,14 @@
       showContent();
     } catch (err) {
       if (err && err.status === 404) {
-        showError(
-          'Results not found',
-          'This session does not exist. It may have been removed.'
-        );
+        showError('Results not found', 'This session does not exist. It may have been removed.');
       } else if (err && err.status === 409) {
         showError(
           'Results not ready',
           'This quiz has not been submitted yet. Finish it before viewing results.'
         );
       } else {
-        showError(
-          'Could not load results',
-          (err && err.message) || 'Something went wrong.'
-        );
+        showError('Could not load results', (err && err.message) || 'Something went wrong.');
       }
     }
   }
@@ -445,4 +440,3 @@
     boot();
   }
 })();
-

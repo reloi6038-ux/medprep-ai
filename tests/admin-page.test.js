@@ -134,5 +134,3 @@ describe('Nav injection', () => {
     expect(res.text).toContain('Admin panel');
   });
 });
-
-

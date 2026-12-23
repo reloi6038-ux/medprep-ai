@@ -126,8 +126,10 @@
 
     // Show Admin link only when the user has an active admin session
     try {
-      if (window.sessionStorage.getItem('medprep.adminKey') &&
-          !navList.querySelector('a[href="/admin"]')) {
+      if (
+        window.sessionStorage.getItem('medprep.adminKey') &&
+        !navList.querySelector('a[href="/admin"]')
+      ) {
         var li4 = document.createElement('li');
         var a4 = document.createElement('a');
         a4.href = '/admin';
@@ -159,7 +161,3 @@
     setFooterYear: setFooterYear,
   };
 })();
-
-
-
-

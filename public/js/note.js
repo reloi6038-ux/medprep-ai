@@ -81,8 +81,7 @@
 
     var subjectEl = document.querySelector('[data-note-subject]');
     if (subjectEl) {
-      subjectEl.textContent =
-        note.subject && note.subject.name ? note.subject.name : '';
+      subjectEl.textContent = note.subject && note.subject.name ? note.subject.name : '';
       subjectEl.hidden = !subjectEl.textContent;
     }
 
@@ -114,7 +113,9 @@
     var keyPointsList = document.querySelector('[data-note-keypoints-list]');
     if (keyPointsSection && keyPointsList && keyPoints.length > 0) {
       keyPointsList.innerHTML = keyPoints
-        .map(function (kp) { return '<li>' + escapeHtml(kp) + '</li>'; })
+        .map(function (kp) {
+          return '<li>' + escapeHtml(kp) + '</li>';
+        })
         .join('');
       keyPointsSection.hidden = false;
     }

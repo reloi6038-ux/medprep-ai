@@ -44,9 +44,7 @@ const generateRevisionNoteSchema = Joi.object({
   subject: Joi.string().trim().max(150).required(),
   topic: Joi.string().trim().max(150).required(),
   topicName: Joi.string().trim().max(150).optional(),
-  difficulty: Joi.string()
-    .valid('beginner', 'intermediate', 'advanced')
-    .default('intermediate'),
+  difficulty: Joi.string().valid('beginner', 'intermediate', 'advanced').default('intermediate'),
   style: Joi.string().valid('standard', 'concise', 'detailed', 'exam-focused').default('standard'),
   wordCount: Joi.number().integer().min(400).max(4000).default(800),
   bypassCache: Joi.boolean().default(false),

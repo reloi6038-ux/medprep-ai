@@ -248,7 +248,10 @@
       try {
         var cached = await window.MedPrep.bundle.getCached(slug);
         if (cached) {
-          setStatus('Downloaded (v' + (cached.bundleVersion || '').slice(0, 8) + ')', 'offline-panel__status--downloaded');
+          setStatus(
+            'Downloaded (v' + (cached.bundleVersion || '').slice(0, 8) + ')',
+            'offline-panel__status--downloaded'
+          );
           labelEl.textContent = 'Check for updates';
           button.className = 'btn btn-secondary btn-sm';
         } else {
@@ -318,5 +321,3 @@
     boot();
   }
 })();
-
-

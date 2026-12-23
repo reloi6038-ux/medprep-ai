@@ -50,6 +50,12 @@ const listHistory = asyncHandler(async (req, res) => {
   res.json({ success: true, data: result.items, meta: result.meta });
 });
 
+const listInProgress = asyncHandler(async (req, res) => {
+  const anonymousId = req.get('X-Anonymous-Id') || null;
+  const limit = Math.min(5, Math.max(1, parseInt(req.query.limit, 10) || 3));
+  const data = await examService.listInProgress({ anonymousId, limit });
+  res.json({ success: true, data });
+});
 const getMistakes = asyncHandler(async (req, res) => {
   const anonymousId = req.get('X-Anonymous-Id') || null;
   const { subject, topic, limit } = req.query;
@@ -65,4 +71,5 @@ module.exports = {
   getResults,
   listHistory,
   getMistakes,
+  listInProgress,
 };

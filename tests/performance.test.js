@@ -14,8 +14,7 @@ const request = require('supertest');
 const app = require('../app');
 const env = require('../config/env');
 
-const hasDb =
-  Boolean(env.mongoUri) && !env.mongoUri.includes('your_mongodb_connection_string');
+const hasDb = Boolean(env.mongoUri) && !env.mongoUri.includes('your_mongodb_connection_string');
 
 describe('Performance — payload sizes', () => {
   test('landing page HTML is under 60 KB', async () => {
@@ -71,10 +70,7 @@ describe('Performance — compression headers', () => {
     // bodies, and supertest responses are small enough to skip it.
     const fs = require('fs');
     const path = require('path');
-    const source = fs.readFileSync(
-      path.join(__dirname, '..', 'app.js'),
-      'utf8'
-    );
+    const source = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
     expect(source).toContain("require('compression')");
     expect(source).toContain('app.use(compression(');
   });
@@ -83,10 +79,7 @@ describe('Performance — compression headers', () => {
     // We can check that the source sets Cache-Control via setHeaders
     const fs = require('fs');
     const path = require('path');
-    const source = fs.readFileSync(
-      path.join(__dirname, '..', 'app.js'),
-      'utf8'
-    );
+    const source = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
     expect(source).toContain('Cache-Control');
   });
 });

@@ -173,7 +173,6 @@
 
   // ---------- boot ----------
 
-
   // ---------- Create subject (Phase 25.5) ----------
 
   function renderCreateSubjectForm() {
@@ -207,7 +206,9 @@
       var grid = document.querySelector('[data-subjects-grid]');
       if (!grid) return;
       if (grid.parentNode.querySelector('[data-create-subject-form]')) {
-        grid.parentNode.querySelector('[data-create-subject-form]').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        grid.parentNode
+          .querySelector('[data-create-subject-form]')
+          .scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
       grid.insertAdjacentHTML('beforebegin', renderCreateSubjectForm());
@@ -223,9 +224,10 @@
     form.dataset.wired = '1';
 
     var cancel = form.querySelector('[data-cancel-subject]');
-    if (cancel) cancel.addEventListener('click', function () {
-      form.remove();
-    });
+    if (cancel)
+      cancel.addEventListener('click', function () {
+        form.remove();
+      });
 
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
@@ -279,4 +281,3 @@
     boot();
   }
 })();
-

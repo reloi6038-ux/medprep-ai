@@ -202,7 +202,6 @@ function buildFlashcardsPrompt({ subjectName, topicName, difficulty, count }) {
   ].join('\n');
 }
 
-
 // ---------- Assistant Q&A (Phase 22) ----------
 
 const SYSTEM_INSTRUCTION_ASSISTANT = `You are a senior medical educator answering revision questions for medical and surgical trainees.
@@ -239,19 +238,18 @@ const ASSISTANT_ANSWER_SCHEMA = {
 };
 
 function buildAssistantPrompt({ question, style, subjectHint }) {
-  const lines = [
-    'Answer the following medical revision question:',
-    '',
-    question.trim(),
-    '',
-  ];
+  const lines = ['Answer the following medical revision question:', '', question.trim(), ''];
 
   if (style === 'concise') {
     lines.push('Keep the answer concise — 2-4 sentences per section.');
   } else if (style === 'detailed') {
-    lines.push('Provide a detailed answer — include mechanisms, drug classes with examples, and caveats.');
+    lines.push(
+      'Provide a detailed answer — include mechanisms, drug classes with examples, and caveats.'
+    );
   } else if (style === 'exam-focused') {
-    lines.push('Focus on exam-relevant facts: most common presentations, red flags, high-yield classifications.');
+    lines.push(
+      'Focus on exam-relevant facts: most common presentations, red flags, high-yield classifications.'
+    );
   }
 
   if (subjectHint) {
@@ -279,4 +277,3 @@ module.exports = {
   ASSISTANT_ANSWER_SCHEMA,
   buildAssistantPrompt,
 };
-

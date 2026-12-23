@@ -23,8 +23,7 @@ function slugify(str) {
 // ---------- Public reads ----------
 
 const listSubjects = asyncHandler(async (req, res) => {
-  const includeInactive =
-    req.query.includeInactive === '1' || req.query.includeInactive === 'true';
+  const includeInactive = req.query.includeInactive === '1' || req.query.includeInactive === 'true';
   const filter = includeInactive ? {} : { isActive: true };
   if (req.query.category) filter.category = req.query.category;
 
@@ -72,7 +71,8 @@ const createSubject = asyncHandler(async (req, res) => {
   const { name, slug, category, description, icon, color, order, isActive } = req.body;
 
   const cleanName = String(name || '').trim();
-  const finalSlug = slug && String(slug).trim() ? String(slug).toLowerCase().trim() : slugify(cleanName);
+  const finalSlug =
+    slug && String(slug).trim() ? String(slug).toLowerCase().trim() : slugify(cleanName);
 
   if (!finalSlug) {
     throw ApiError.badRequest('Could not derive a slug from the name.', 'INVALID_SLUG');

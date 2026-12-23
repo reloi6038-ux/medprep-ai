@@ -96,18 +96,12 @@ function toApiError(err) {
     );
   }
 
-  return new ApiError(
-    503,
-    'AI_UNAVAILABLE',
-    `Gemini is unavailable: ${message.slice(0, 200)}`
-  );
+  return new ApiError(503, 'AI_UNAVAILABLE', `Gemini is unavailable: ${message.slice(0, 200)}`);
 }
 
 function modelsToTry() {
   const primary = env.gemini.model;
-  const fallbacks = Array.isArray(env.gemini.fallbackModels)
-    ? env.gemini.fallbackModels
-    : [];
+  const fallbacks = Array.isArray(env.gemini.fallbackModels) ? env.gemini.fallbackModels : [];
   return [primary, ...fallbacks.filter((m) => m && m !== primary)];
 }
 

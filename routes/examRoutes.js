@@ -28,6 +28,7 @@ const {
   getResults,
   listHistory,
   getMistakes,
+  listInProgress,
 } = require('../controllers/examController');
 
 const router = express.Router();
@@ -69,10 +70,10 @@ const mistakesQuerySchema = Joi.object({
 router.post('/', validate(createSessionSchema, 'body'), createSession);
 router.get('/history', validate(historyQuerySchema, 'query'), listHistory);
 router.get('/mistakes', validate(mistakesQuerySchema, 'query'), getMistakes);
+router.get('/in-progress', listInProgress);
 router.get('/:id/results', getResults);
 router.get('/:id', getSession);
 router.put('/:id/answer', validate(answerSchema, 'body'), saveAnswer);
 router.post('/:id/submit', submitSession);
 
 module.exports = router;
-

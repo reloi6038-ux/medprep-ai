@@ -76,8 +76,12 @@
 
   function reqPromise(req) {
     return new Promise(function (resolve, reject) {
-      req.onsuccess = function () { resolve(req.result); };
-      req.onerror = function () { reject(req.error); };
+      req.onsuccess = function () {
+        resolve(req.result);
+      };
+      req.onerror = function () {
+        reject(req.error);
+      };
     });
   }
 
@@ -100,8 +104,12 @@
       var tx = db.transaction(storeName, 'readwrite');
       var req = tx.objectStore(storeName).put(value);
       return new Promise(function (resolve, reject) {
-        req.onsuccess = function () { resolve(value); };
-        req.onerror = function () { reject(req.error); };
+        req.onsuccess = function () {
+          resolve(value);
+        };
+        req.onerror = function () {
+          reject(req.error);
+        };
       });
     });
   }
@@ -147,7 +155,9 @@
   }
 
   function hasBundle(subjectSlug, topicSlug) {
-    return getBundle(subjectSlug, topicSlug).then(function (b) { return Boolean(b); });
+    return getBundle(subjectSlug, topicSlug).then(function (b) {
+      return Boolean(b);
+    });
   }
 
   // ---------- Sessions ----------
@@ -157,7 +167,9 @@
   }
 
   function getSession(sessionId) {
-    return txGet('sessions', sessionId).then(function (rec) { return rec || null; });
+    return txGet('sessions', sessionId).then(function (rec) {
+      return rec || null;
+    });
   }
 
   function getAllSessions() {
@@ -166,7 +178,9 @@
 
   function getPendingSessions() {
     return getAllSessions().then(function (all) {
-      return all.filter(function (s) { return s.pendingSync === true; });
+      return all.filter(function (s) {
+        return s.pendingSync === true;
+      });
     });
   }
 
@@ -196,7 +210,10 @@
 
     var subjectSlug = session.subject && session.subject.slug ? session.subject.slug : null;
     var bundleRecord = subjectSlug
-      ? await getBundle(subjectSlug, session.topic && session.topic.slug ? session.topic.slug : null)
+      ? await getBundle(
+          subjectSlug,
+          session.topic && session.topic.slug ? session.topic.slug : null
+        )
       : null;
 
     // Answers live in the bundle's `answers` array, keyed by questionId.
@@ -214,7 +231,9 @@
     var questionResults = [];
 
     session.questions.forEach(function (q) {
-      var ans = (session.answers || []).find(function (a) { return a.questionId === q._id; });
+      var ans = (session.answers || []).find(function (a) {
+        return a.questionId === q._id;
+      });
       var selected = ans && ans.selected ? ans.selected : null;
       var answerInfo = answersMap[q._id] || null;
       var correctOption = answerInfo ? answerInfo.correctOption : null;
@@ -260,13 +279,22 @@
     });
 
     var recommendedTopics = byTopic
-      .filter(function (t) { return t.total > 0 && t.percentage < 60; })
-      .sort(function (a, b) { return a.percentage - b.percentage; })
-      .map(function (t) { return t.topicName; });
+      .filter(function (t) {
+        return t.total > 0 && t.percentage < 60;
+      })
+      .sort(function (a, b) {
+        return a.percentage - b.percentage;
+      })
+      .map(function (t) {
+        return t.topicName;
+      });
 
     var submittedAt = new Date();
     var startedAt = session.startedAt ? new Date(session.startedAt) : submittedAt;
-    var timeUsedSeconds = Math.max(0, Math.round((submittedAt.getTime() - startedAt.getTime()) / 1000));
+    var timeUsedSeconds = Math.max(
+      0,
+      Math.round((submittedAt.getTime() - startedAt.getTime()) / 1000)
+    );
 
     var total = session.questions.length;
     var scorePercentage = total > 0 ? Math.round((correct / total) * 10000) / 100 : 0;
@@ -311,13 +339,14 @@
   // ---------- Meta ----------
 
   function getMeta(key) {
-    return txGet('meta', key).then(function (rec) { return rec ? rec.value : null; });
+    return txGet('meta', key).then(function (rec) {
+      return rec ? rec.value : null;
+    });
   }
 
   function setMeta(key, value) {
     return txPut('meta', { key: key, value: value });
   }
-
 
   // ---------- Flashcard / Note cache helpers (Phase 25) ----------
   // Reads from the bundle payload. Flashcard/note searches iterate over
@@ -386,4 +415,3 @@
     getAllCachedNotes: getAllCachedNotes,
   };
 })();
-

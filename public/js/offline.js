@@ -83,7 +83,9 @@
 
     return {
       sessions: [sessionSummary],
-      mistakes: Object.keys(mistakeMap).map(function (k) { return mistakeMap[k]; }),
+      mistakes: Object.keys(mistakeMap).map(function (k) {
+        return mistakeMap[k];
+      }),
     };
   }
 

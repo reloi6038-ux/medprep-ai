@@ -17,8 +17,7 @@ const { connectDatabase, disconnectDatabase } = require('../config/db');
 const Subject = require('../models/Subject');
 const Topic = require('../models/Topic');
 
-const hasDb =
-  Boolean(env.mongoUri) && !env.mongoUri.includes('your_mongodb_connection_string');
+const hasDb = Boolean(env.mongoUri) && !env.mongoUri.includes('your_mongodb_connection_string');
 
 const describeIfDb = hasDb ? describe : describe.skip;
 
@@ -60,9 +59,7 @@ describeIfDb('Public subject creation', () => {
   });
 
   test('POST /api/subjects still validates required fields', async () => {
-    const res = await request(app)
-      .post('/api/subjects')
-      .send({ name: '' });
+    const res = await request(app).post('/api/subjects').send({ name: '' });
     expect(res.status).toBe(400);
     expect(res.body.error.code).toBe('VALIDATION_ERROR');
   });

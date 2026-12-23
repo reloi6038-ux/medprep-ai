@@ -539,6 +539,60 @@ async function getMistakes({
   };
 }
 
+// ---------------------------------------------------------------------------
+// Phase 26.5 — resume banner support
+// ---------------------------------------------------------------------------
+
+/**
+ * List in-progress sessions for the anonymousId, most recent first.
+ * Only sessions from the last 30 days are returned.
+ *
+ * Each entry includes an `answeredCount` and a `state` field:
+ *   - 'resumable' → practice mode, or exam mode with time remaining
+ *   - 'expired'   → exam mode whose endsAt is in the past
+ *                  (clicking the banner sends the user to /play which
+ *                  auto-finalizes and shows results)
+ */
+async function listInProgress({ anonymousId = null, limit = 3 } = {}) {
+  if (!anonymousId || typeof anonymousId !== 'string') return [];
+
+  const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+
+  const sessions = await ExamSession.find({
+    anonymousId,
+    status: 'in-progress',
+    startedAt: { $gte: thirtyDaysAgo },
+  })
+    .populate('subject', 'name slug')
+    .sort({ startedAt: -1 })
+    .limit(limit)
+    .lean();
+
+  const now = Date.now();
+
+  return sessions.map((s) => {
+    const answered = (s.answers || []).filter((a) => a.selected).length;
+    const totalQuestions = (s.questions || []).length;
+    const hasDeadline = Boolean(s.endsAt);
+    const endsAtMs = hasDeadline ? new Date(s.endsAt).getTime() : null;
+    const expired = hasDeadline && endsAtMs <= now;
+    const remainingMs = hasDeadline ? Math.max(0, endsAtMs - now) : null;
+
+    return {
+      _id: s._id,
+      mode: s.mode,
+      subject: s.subject
+        ? { _id: s.subject._id, name: s.subject.name, slug: s.subject.slug }
+        : null,
+      totalQuestions,
+      answeredCount: answered,
+      startedAt: s.startedAt,
+      endsAt: s.endsAt,
+      remainingSeconds: remainingMs === null ? null : Math.ceil(remainingMs / 1000),
+      state: expired ? 'expired' : 'resumable',
+    };
+  });
+}
 module.exports = {
   createSession,
   getSessionState,
@@ -547,6 +601,5 @@ module.exports = {
   getResults,
   listHistory,
   getMistakes,
+  listInProgress,
 };
-
-

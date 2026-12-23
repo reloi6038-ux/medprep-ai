@@ -56,10 +56,7 @@
             var newWorker = registration.installing;
             if (!newWorker) return;
             newWorker.addEventListener('statechange', function () {
-              if (
-                newWorker.state === 'installed' &&
-                navigator.serviceWorker.controller
-              ) {
+              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
                 showUpdateToast();
               }
             });

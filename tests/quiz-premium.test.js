@@ -171,7 +171,7 @@ describe('Premium quiz page — presets (Phase 25.5)', () => {
   test('quiz.js has wirePresets function', async () => {
     const res = await request(app).get('/js/quiz.js');
     expect(res.text).toContain('function wirePresets');
-    expect(res.text).toContain("data-preset");
+    expect(res.text).toContain('data-preset');
   });
 
   test('quiz.css has preset styles', async () => {

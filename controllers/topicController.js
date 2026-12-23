@@ -33,8 +33,7 @@ async function resolveSubject(ref) {
 // ---------- Public reads ----------
 
 const listTopics = asyncHandler(async (req, res) => {
-  const includeInactive =
-    req.query.includeInactive === '1' || req.query.includeInactive === 'true';
+  const includeInactive = req.query.includeInactive === '1' || req.query.includeInactive === 'true';
   const page = Math.max(1, parseInt(req.query.page, 10) || 1);
   const limit = Math.min(MAX_LIMIT, Math.max(1, parseInt(req.query.limit, 10) || 50));
   const skip = (page - 1) * limit;
@@ -122,9 +121,7 @@ const createTopic = asyncHandler(async (req, res) => {
     isActive: isActive !== false,
   });
 
-  const populated = await Topic.findById(doc._id)
-    .populate('subject', 'name slug category')
-    .lean();
+  const populated = await Topic.findById(doc._id).populate('subject', 'name slug category').lean();
 
   res.status(201).json({ success: true, data: populated });
 });
@@ -165,9 +162,7 @@ const updateTopic = asyncHandler(async (req, res) => {
 
   await doc.save();
 
-  const populated = await Topic.findById(doc._id)
-    .populate('subject', 'name slug category')
-    .lean();
+  const populated = await Topic.findById(doc._id).populate('subject', 'name slug category').lean();
 
   res.json({ success: true, data: populated });
 });

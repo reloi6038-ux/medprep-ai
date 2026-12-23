@@ -161,8 +161,8 @@ describe('Phase 21 — integration with play and nav', () => {
   test('chrome.js injects History and Mistakes nav links', async () => {
     const res = await request(app).get('/js/chrome.js');
     expect(res.text).toContain('injectNavLinks');
-    expect(res.text).toContain("a[href=\"/history\"]");
-    expect(res.text).toContain("a[href=\"/mistakes\"]");
+    expect(res.text).toContain('a[href="/history"]');
+    expect(res.text).toContain('a[href="/mistakes"]');
   });
 });
 

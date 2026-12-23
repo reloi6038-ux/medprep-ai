@@ -48,7 +48,9 @@
       }
       try {
         var req = indexedDB.deleteDatabase('medprep-offline');
-        req.onsuccess = function () { resolve({ deleted: true }); };
+        req.onsuccess = function () {
+          resolve({ deleted: true });
+        };
         req.onerror = function () {
           resolve({ deleted: false, reason: req.error && req.error.message });
         };
@@ -65,7 +67,9 @@
     if (typeof caches === 'undefined') return { deleted: 0 };
     try {
       var keys = await caches.keys();
-      var medprepCaches = keys.filter(function (k) { return k.indexOf('medprep-') === 0; });
+      var medprepCaches = keys.filter(function (k) {
+        return k.indexOf('medprep-') === 0;
+      });
       for (var i = 0; i < medprepCaches.length; i += 1) {
         await caches.delete(medprepCaches[i]);
       }
@@ -104,12 +108,12 @@
   async function confirmAndClear() {
     var confirmed = window.confirm(
       'Clear all local data?\n\n' +
-      'This will remove:\n' +
-      '  • Your anonymous ID and preferences\n' +
-      '  • All offline bundles and quizzes\n' +
-      '  • Your chat history and bookmarks\n' +
-      '  • The cached app shell\n\n' +
-      'Server-side data is NOT affected. This cannot be undone.'
+        'This will remove:\n' +
+        '  • Your anonymous ID and preferences\n' +
+        '  • All offline bundles and quizzes\n' +
+        '  • Your chat history and bookmarks\n' +
+        '  • The cached app shell\n\n' +
+        'Server-side data is NOT affected. This cannot be undone.'
     );
     if (!confirmed) return null;
 

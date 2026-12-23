@@ -24,7 +24,14 @@
     <header class="site-header">
       <div class="container site-header__inner">
         <a class="brand" href="/" aria-label="MedPrep AI home">
-          <img class="brand__mark" src="/icons/icon.svg" alt="" width="32" height="32" aria-hidden="true" />
+          <img
+            class="brand__mark"
+            src="/icons/icon.svg"
+            alt=""
+            width="32"
+            height="32"
+            aria-hidden="true"
+          />
           <span class="brand__text">MedPrep<span class="brand__accent">AI</span></span>
         </a>
 
@@ -74,7 +81,16 @@
         <div class="admin-gate" data-admin-gate>
           <div class="admin-gate__card">
             <span class="admin-gate__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
                 <rect x="3" y="11" width="18" height="11" rx="2" />
                 <path d="M7 11V7a5 5 0 0 1 10 0v4" />
               </svg>
@@ -99,8 +115,8 @@
 
             <p class="admin-gate__error is-hidden" data-auth-error role="alert"></p>
             <p class="admin-gate__warning">
-              Development-only auth. The key is stored in <code>sessionStorage</code> and
-              cleared when you close the tab.
+              Development-only auth. The key is stored in <code>sessionStorage</code> and cleared
+              when you close the tab.
             </p>
           </div>
         </div>
@@ -110,9 +126,7 @@
           <header class="admin-main__header">
             <div>
               <h1 class="admin-main__title">Content management</h1>
-              <p class="admin-main__subtitle">
-                Add, edit, or remove subjects and topics.
-              </p>
+              <p class="admin-main__subtitle">Add, edit, or remove subjects and topics.</p>
             </div>
             <button type="button" class="btn btn-secondary btn-sm" data-logout>Logout</button>
           </header>
@@ -129,12 +143,25 @@
               <div class="admin-form__row">
                 <label class="admin-form__field">
                   <span class="admin-form__label">Name *</span>
-                  <input type="text" name="name" class="admin-form__input" placeholder="Cardiology" required />
+                  <input
+                    type="text"
+                    name="name"
+                    class="admin-form__input"
+                    placeholder="Cardiology"
+                    required
+                  />
                 </label>
                 <label class="admin-form__field">
                   <span class="admin-form__label">Slug (optional)</span>
-                  <input type="text" name="slug" class="admin-form__input" placeholder="cardiology" />
-                  <span class="admin-form__hint" data-subject-slug-hint>Auto-generated from the name.</span>
+                  <input
+                    type="text"
+                    name="slug"
+                    class="admin-form__input"
+                    placeholder="cardiology"
+                  />
+                  <span class="admin-form__hint" data-subject-slug-hint
+                    >Auto-generated from the name.</span
+                  >
                 </label>
               </div>
               <div class="admin-form__row">
@@ -150,16 +177,36 @@
                 </label>
                 <label class="admin-form__field">
                   <span class="admin-form__label">Order</span>
-                  <input type="number" name="order" class="admin-form__input" min="0" max="9999" value="0" />
+                  <input
+                    type="number"
+                    name="order"
+                    class="admin-form__input"
+                    min="0"
+                    max="9999"
+                    value="0"
+                  />
                 </label>
               </div>
               <label class="admin-form__field">
                 <span class="admin-form__label">Description</span>
-                <textarea name="description" class="admin-form__textarea" rows="2" maxlength="1000"></textarea>
+                <textarea
+                  name="description"
+                  class="admin-form__textarea"
+                  rows="2"
+                  maxlength="1000"
+                ></textarea>
               </label>
               <div class="admin-form__actions">
-                <button type="button" class="btn btn-secondary btn-sm is-hidden" data-subject-cancel>Cancel</button>
-                <button type="submit" class="btn btn-primary btn-sm" data-subject-submit>Create subject</button>
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-sm is-hidden"
+                  data-subject-cancel
+                >
+                  Cancel
+                </button>
+                <button type="submit" class="btn btn-primary btn-sm" data-subject-submit>
+                  Create subject
+                </button>
               </div>
               <p class="admin-form__error is-hidden" data-subject-error role="alert"></p>
             </form>
@@ -187,27 +234,56 @@
                 </label>
                 <label class="admin-form__field">
                   <span class="admin-form__label">Name *</span>
-                  <input type="text" name="name" class="admin-form__input" placeholder="Heart Failure" required />
+                  <input
+                    type="text"
+                    name="name"
+                    class="admin-form__input"
+                    placeholder="Heart Failure"
+                    required
+                  />
                 </label>
               </div>
               <div class="admin-form__row">
                 <label class="admin-form__field">
                   <span class="admin-form__label">Slug (optional)</span>
-                  <input type="text" name="slug" class="admin-form__input" placeholder="heart-failure" />
-                  <span class="admin-form__hint" data-topic-slug-hint>Auto-generated from the name.</span>
+                  <input
+                    type="text"
+                    name="slug"
+                    class="admin-form__input"
+                    placeholder="heart-failure"
+                  />
+                  <span class="admin-form__hint" data-topic-slug-hint
+                    >Auto-generated from the name.</span
+                  >
                 </label>
                 <label class="admin-form__field">
                   <span class="admin-form__label">Order</span>
-                  <input type="number" name="order" class="admin-form__input" min="0" max="9999" value="0" />
+                  <input
+                    type="number"
+                    name="order"
+                    class="admin-form__input"
+                    min="0"
+                    max="9999"
+                    value="0"
+                  />
                 </label>
               </div>
               <label class="admin-form__field">
                 <span class="admin-form__label">Description</span>
-                <textarea name="description" class="admin-form__textarea" rows="2" maxlength="500"></textarea>
+                <textarea
+                  name="description"
+                  class="admin-form__textarea"
+                  rows="2"
+                  maxlength="500"
+                ></textarea>
               </label>
               <div class="admin-form__actions">
-                <button type="button" class="btn btn-secondary btn-sm is-hidden" data-topic-cancel>Cancel</button>
-                <button type="submit" class="btn btn-primary btn-sm" data-topic-submit>Create topic</button>
+                <button type="button" class="btn btn-secondary btn-sm is-hidden" data-topic-cancel>
+                  Cancel
+                </button>
+                <button type="submit" class="btn btn-primary btn-sm" data-topic-submit>
+                  Create topic
+                </button>
               </div>
               <p class="admin-form__error is-hidden" data-topic-error role="alert"></p>
             </form>
@@ -242,7 +318,6 @@
     <script src="/js/api.js" defer></script>
     <script src="/js/chrome.js" defer></script>
     <script src="/js/admin.js" defer></script>
-      <script src="/js/clear-data.js" defer></script>
+    <script src="/js/clear-data.js" defer></script>
   </body>
 </html>
-

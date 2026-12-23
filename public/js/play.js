@@ -553,61 +553,54 @@
 
     hidePlayView();
 
-      var overlay = document.querySelector('[data-results-overlay]');
-      if (!overlay) return;
-      overlay.classList.add('results-overlay--visible');
+    var overlay = document.querySelector('[data-results-overlay]');
+    if (!overlay) return;
+    overlay.classList.add('results-overlay--visible');
 
-      document.querySelector('[data-result-score]').textContent =
-        Math.round(summary.scorePercentage || 0) + '%';
-      document.querySelector('[data-result-correct]').textContent = String(
-        summary.correct || 0
-      );
-      document.querySelector('[data-result-incorrect]').textContent = String(
-        summary.incorrect || 0
-      );
-      document.querySelector('[data-result-unanswered]').textContent = String(
-        summary.unanswered || 0
-      );
+    document.querySelector('[data-result-score]').textContent =
+      Math.round(summary.scorePercentage || 0) + '%';
+    document.querySelector('[data-result-correct]').textContent = String(summary.correct || 0);
+    document.querySelector('[data-result-incorrect]').textContent = String(summary.incorrect || 0);
+    document.querySelector('[data-result-unanswered]').textContent = String(
+      summary.unanswered || 0
+    );
 
-      var secs = summary.timeUsedSeconds || 0;
-      var mins = Math.floor(secs / 60);
-      var rem = secs % 60;
-      document.querySelector('[data-result-time]').textContent =
-        mins + ':' + String(rem).padStart(2, '0');
+    var secs = summary.timeUsedSeconds || 0;
+    var mins = Math.floor(secs / 60);
+    var rem = secs % 60;
+    document.querySelector('[data-result-time]').textContent =
+      mins + ':' + String(rem).padStart(2, '0');
 
-      // Auto-submitted indicator
-      var autoMsg = document.querySelector('[data-results-auto-message]');
-      if (autoMsg) {
-        if (results.session && results.session.autoSubmitted) {
-          autoMsg.classList.remove('is-hidden');
-        } else {
-          autoMsg.classList.add('is-hidden');
-        }
-      }
-
-      // Try again link — preserve subject when known
-      var tryAgain = document.querySelector('[data-results-try-again]');
-      if (tryAgain) {
-        if (state.session && state.session.subject && state.session.subject.slug) {
-          tryAgain.href =
-            '/quiz?subject=' + encodeURIComponent(state.session.subject.slug);
-        } else {
-          tryAgain.href = '/subjects';
-        }
-      }
-
-      // View full results — link to the dedicated results page
-      var viewFull = document.querySelector('[data-results-view-full]');
-      if (viewFull) {
-        viewFull.href = '/results?session=' + encodeURIComponent(state.sessionId);
+    // Auto-submitted indicator
+    var autoMsg = document.querySelector('[data-results-auto-message]');
+    if (autoMsg) {
+      if (results.session && results.session.autoSubmitted) {
+        autoMsg.classList.remove('is-hidden');
+      } else {
+        autoMsg.classList.add('is-hidden');
       }
     }
 
+    // Try again link — preserve subject when known
+    var tryAgain = document.querySelector('[data-results-try-again]');
+    if (tryAgain) {
+      if (state.session && state.session.subject && state.session.subject.slug) {
+        tryAgain.href = '/quiz?subject=' + encodeURIComponent(state.session.subject.slug);
+      } else {
+        tryAgain.href = '/subjects';
+      }
+    }
+
+    // View full results — link to the dedicated results page
+    var viewFull = document.querySelector('[data-results-view-full]');
+    if (viewFull) {
+      viewFull.href = '/results?session=' + encodeURIComponent(state.sessionId);
+    }
+  }
+
   async function showResults() {
     try {
-      var results = await api.get(
-        '/api/exams/' + encodeURIComponent(state.sessionId) + '/results'
-      );
+      var results = await api.get('/api/exams/' + encodeURIComponent(state.sessionId) + '/results');
       renderResults(results);
     } catch (err) {
       showFullError('Could not load results', err.message || 'Unknown error');
@@ -619,13 +612,19 @@
   async function loadOfflineSession(sessionId) {
     try {
       if (!window.MedPrep || !window.MedPrep.idb) {
-        showFullError('Offline support unavailable', 'This browser does not support offline storage.');
+        showFullError(
+          'Offline support unavailable',
+          'This browser does not support offline storage.'
+        );
         return;
       }
 
       var session = await window.MedPrep.idb.getSession(sessionId);
       if (!session) {
-        showFullError('Offline session not found', 'This offline quiz is no longer stored in this browser.');
+        showFullError(
+          'Offline session not found',
+          'This offline quiz is no longer stored in this browser.'
+        );
         return;
       }
 
@@ -764,6 +763,3 @@
     boot();
   }
 })();
-
-
-

@@ -16,8 +16,7 @@ const Subject = require('../models/Subject');
 const Topic = require('../models/Topic');
 
 const hasAdminKey = Boolean(env.adminKey) && env.adminKey !== 'your_admin_key_here';
-const hasDb =
-  Boolean(env.mongoUri) && !env.mongoUri.includes('your_mongodb_connection_string');
+const hasDb = Boolean(env.mongoUri) && !env.mongoUri.includes('your_mongodb_connection_string');
 
 const describeIfReady = hasAdminKey && hasDb ? describe : describe.skip;
 
@@ -82,16 +81,13 @@ describeIfReady('Admin API — auth', () => {
 
 describeIfReady('Admin API — subjects', () => {
   test('POST /api/subjects creates a subject with explicit slug', async () => {
-    const res = await request(app)
-      .post('/api/subjects')
-      .set(ADMIN())
-      .send({
-        name: TEST_SUBJECT_NAME,
-        slug: TEST_SUBJECT_SLUG,
-        category: 'basic-sciences',
-        description: 'Created by automated tests',
-        order: 1,
-      });
+    const res = await request(app).post('/api/subjects').set(ADMIN()).send({
+      name: TEST_SUBJECT_NAME,
+      slug: TEST_SUBJECT_SLUG,
+      category: 'basic-sciences',
+      description: 'Created by automated tests',
+      order: 1,
+    });
 
     expect(res.status).toBe(201);
     expect(res.body.success).toBe(true);
@@ -153,7 +149,9 @@ describeIfReady('Admin API — subjects', () => {
   test('GET /api/subjects?includeInactive=1 includes soft-deleted subjects', async () => {
     // Soft-delete the test subject
     if (!createdSubjectId) return;
-    await request(app).delete('/api/subjects/' + createdSubjectId).set(ADMIN());
+    await request(app)
+      .delete('/api/subjects/' + createdSubjectId)
+      .set(ADMIN());
 
     // Regular list should NOT show it
     const without = await request(app).get('/api/subjects');
@@ -182,15 +180,12 @@ describeIfReady('Admin API — subjects', () => {
 describeIfReady('Admin API — topics', () => {
   test('POST /api/topics creates a topic in the test subject', async () => {
     if (!createdSubjectId) return;
-    const res = await request(app)
-      .post('/api/topics')
-      .set(ADMIN())
-      .send({
-        name: TEST_TOPIC_NAME,
-        slug: TEST_TOPIC_SLUG,
-        subject: TEST_SUBJECT_SLUG,
-        description: 'Created by automated tests',
-      });
+    const res = await request(app).post('/api/topics').set(ADMIN()).send({
+      name: TEST_TOPIC_NAME,
+      slug: TEST_TOPIC_SLUG,
+      subject: TEST_SUBJECT_SLUG,
+      description: 'Created by automated tests',
+    });
 
     expect(res.status).toBe(201);
     expect(res.body.data.slug).toBe(TEST_TOPIC_SLUG);
@@ -200,14 +195,11 @@ describeIfReady('Admin API — topics', () => {
 
   test('POST /api/topics rejects duplicate slug in same subject', async () => {
     if (!createdSubjectId) return;
-    const res = await request(app)
-      .post('/api/topics')
-      .set(ADMIN())
-      .send({
-        name: 'Different Name',
-        slug: TEST_TOPIC_SLUG,
-        subject: TEST_SUBJECT_SLUG,
-      });
+    const res = await request(app).post('/api/topics').set(ADMIN()).send({
+      name: 'Different Name',
+      slug: TEST_TOPIC_SLUG,
+      subject: TEST_SUBJECT_SLUG,
+    });
 
     expect(res.status).toBe(400);
     expect(res.body.error.code).toBe('TOPIC_EXISTS');
@@ -249,5 +241,3 @@ describeIfReady('Admin API — topics', () => {
     expect(res.body.data.isActive).toBe(false);
   });
 });
-
-

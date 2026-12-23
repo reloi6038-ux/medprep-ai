@@ -115,12 +115,8 @@
           escapeHtml(card.back || '') +
           '</p>' +
           '<div class="flashcard-item__meta">' +
-          (card.difficulty
-            ? '<span>Difficulty: ' + escapeHtml(card.difficulty) + '</span>'
-            : '') +
-          (tags.length
-            ? '<span>Tags: ' + escapeHtml(tags.join(', ')) + '</span>'
-            : '') +
+          (card.difficulty ? '<span>Difficulty: ' + escapeHtml(card.difficulty) + '</span>' : '') +
+          (tags.length ? '<span>Tags: ' + escapeHtml(tags.join(', ')) + '</span>' : '') +
           '</div>' +
           '</article>'
         );
@@ -132,9 +128,7 @@
     var countEl = document.querySelector('[data-flashcards-count]');
     if (countEl) {
       countEl.textContent =
-        state.cards.length === 1
-          ? '1 flashcard'
-          : state.cards.length + ' flashcards';
+        state.cards.length === 1 ? '1 flashcard' : state.cards.length + ' flashcards';
     }
 
     var studyEl = document.querySelector('[data-flashcard-study]');
@@ -220,7 +214,9 @@
         return cached;
       }
       var all = await window.MedPrep.idb.getAllCachedFlashcards();
-      return all.map(function (item) { return item.card; });
+      return all.map(function (item) {
+        return item.card;
+      });
     } catch (err) {
       console.warn('Cache read failed:', err.message);
       return [];
@@ -235,22 +231,30 @@
     if (flipBtn) flipBtn.addEventListener('click', flip);
 
     var prevBtn = document.querySelector('[data-flashcard-prev]');
-    if (prevBtn) prevBtn.addEventListener('click', function () { navigate(-1); });
+    if (prevBtn)
+      prevBtn.addEventListener('click', function () {
+        navigate(-1);
+      });
 
     var nextBtn = document.querySelector('[data-flashcard-next]');
-    if (nextBtn) nextBtn.addEventListener('click', function () { navigate(1); });
+    if (nextBtn)
+      nextBtn.addEventListener('click', function () {
+        navigate(1);
+      });
 
     var studyBtn = document.querySelector('[data-view-study]');
-    if (studyBtn) studyBtn.addEventListener('click', function () {
-      state.viewMode = 'study';
-      render();
-    });
+    if (studyBtn)
+      studyBtn.addEventListener('click', function () {
+        state.viewMode = 'study';
+        render();
+      });
 
     var listBtn = document.querySelector('[data-view-list]');
-    if (listBtn) listBtn.addEventListener('click', function () {
-      state.viewMode = 'list';
-      render();
-    });
+    if (listBtn)
+      listBtn.addEventListener('click', function () {
+        state.viewMode = 'list';
+        render();
+      });
 
     var loadBtn = document.querySelector('[data-load-cards]');
     if (loadBtn) loadBtn.addEventListener('click', loadCards);

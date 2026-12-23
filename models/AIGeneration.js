@@ -52,4 +52,3 @@ aiGenerationSchema.index({ status: 1, createdAt: -1 });
 aiGenerationSchema.index({ contentType: 1, createdAt: -1 });
 
 module.exports = mongoose.model('AIGeneration', aiGenerationSchema);
-

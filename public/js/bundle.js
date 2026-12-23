@@ -37,7 +37,9 @@
     if (!MedPrep.api) throw new Error('API module not loaded.');
 
     // Fetch meta first so we can request appropriate counts if needed
-    var bundle = await MedPrep.api.get('/api/offline/bundle?' + bundleQuery(subjectSlug, topicSlug));
+    var bundle = await MedPrep.api.get(
+      '/api/offline/bundle?' + bundleQuery(subjectSlug, topicSlug)
+    );
 
     if (!bundle || !bundle.bundleVersion) {
       throw new Error('Server returned an invalid bundle.');
@@ -59,9 +61,7 @@
       );
       return {
         cached: Boolean(cached),
-        hasUpdate: cached
-          ? cached.bundleVersion !== meta.bundleVersion
-          : true,
+        hasUpdate: cached ? cached.bundleVersion !== meta.bundleVersion : true,
         currentVersion: cached ? cached.bundleVersion : null,
         remoteVersion: meta.bundleVersion,
       };

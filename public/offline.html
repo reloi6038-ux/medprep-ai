@@ -6,11 +6,15 @@
     <meta name="theme-color" content="#0a2540" />
     <title>Offline — MedPrep AI</title>
     <style>
-      * { box-sizing: border-box; }
-      html, body {
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
         margin: 0;
         padding: 0;
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         background: #f8fafc;
         color: #0f172a;
         min-height: 100vh;
@@ -35,7 +39,10 @@
         color: #0e7490;
         margin-bottom: 1.5rem;
       }
-      .icon svg { width: 2rem; height: 2rem; }
+      .icon svg {
+        width: 2rem;
+        height: 2rem;
+      }
       h1 {
         margin: 0 0 0.75rem;
         font-size: 1.75rem;
@@ -69,25 +76,46 @@
         background: #0e7490;
         color: #fff;
       }
-      .btn-primary:hover { background: #0891b2; }
+      .btn-primary:hover {
+        background: #0891b2;
+      }
       .btn-secondary {
         background: #ffffff;
         color: #0f172a;
         border-color: #cbd5e1;
       }
-      .btn-secondary:hover { background: #f1f5f9; }
+      .btn-secondary:hover {
+        background: #f1f5f9;
+      }
       .hint {
         margin-top: 2rem;
         font-size: 0.85rem;
         color: #64748b;
       }
       @media (prefers-color-scheme: dark) {
-        html, body { background: #0a0f1a; color: #f9fafb; }
-        p { color: #9ca3af; }
-        .icon { background: #164e63; color: #67e8f9; }
-        .btn-secondary { background: #1f2937; color: #f9fafb; border-color: #374151; }
-        .btn-secondary:hover { background: #374151; }
-        .hint { color: #6b7280; }
+        html,
+        body {
+          background: #0a0f1a;
+          color: #f9fafb;
+        }
+        p {
+          color: #9ca3af;
+        }
+        .icon {
+          background: #164e63;
+          color: #67e8f9;
+        }
+        .btn-secondary {
+          background: #1f2937;
+          color: #f9fafb;
+          border-color: #374151;
+        }
+        .btn-secondary:hover {
+          background: #374151;
+        }
+        .hint {
+          color: #6b7280;
+        }
       }
     </style>
   </head>
@@ -95,16 +123,22 @@
     <main class="wrap">
       <div class="card">
         <div class="icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 15a4 4 0 0 1 0-8 5 5 0 0 1 9-1 4 4 0 0 1 7 3 4 4 0 0 1 0 8z"/>
-            <path d="M4 15l-1 3 4-2M15 15l1 3-4-2"/>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 15a4 4 0 0 1 0-8 5 5 0 0 1 9-1 4 4 0 0 1 7 3 4 4 0 0 1 0 8z" />
+            <path d="M4 15l-1 3 4-2M15 15l1 3-4-2" />
           </svg>
         </div>
         <h1>You are offline</h1>
         <p>
-          MedPrep AI works offline for cached pages and previously downloaded
-          content. Reconnect to the internet to load new subjects, generate AI
-          questions, or sync your progress.
+          MedPrep AI works offline for cached pages and previously downloaded content. Reconnect to
+          the internet to load new subjects, generate AI questions, or sync your progress.
         </p>
         <div class="actions">
           <button type="button" class="btn btn-primary" onclick="window.location.reload()">
@@ -113,8 +147,8 @@
           <a class="btn btn-secondary" href="/">Go home</a>
         </div>
         <p class="hint">
-          AI features (question generation, revision assistant) require internet.
-          Cached quizzes and flashcards work offline.
+          AI features (question generation, revision assistant) require internet. Cached quizzes and
+          flashcards work offline.
         </p>
       </div>
     </main>

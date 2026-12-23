@@ -1,4 +1,3 @@
-
 describe('Phase 20 — timer and nav panel markup', () => {
   test('play page has nav panel container', async () => {
     const res = await request(app).get('/play');
