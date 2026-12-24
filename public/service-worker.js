@@ -18,7 +18,7 @@
  * ---------------------------------------------------------------------------
  */
 
-const CACHE_VERSION = 'medprep-v2';
+const CACHE_VERSION = 'medprep-v3';
 const APP_SHELL = [
   // Pages
   '/',
@@ -57,6 +57,7 @@ const APP_SHELL = [
   '/css/toast.css',
   '/css/calculators.css',
   '/css/labs.css',
+  '/css/celebrate.css',
   // Scripts
   '/js/theme-bootstrap.js',
   '/js/storage.js',
@@ -89,6 +90,7 @@ const APP_SHELL = [
   '/js/calculators-page.js',
   '/js/lab-ranges.js',
   '/js/labs-page.js',
+  '/js/celebrate.js',
 ];
 
 // ---------- install: pre-cache the app shell ----------
@@ -198,4 +200,5 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
 

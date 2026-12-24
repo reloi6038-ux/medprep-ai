@@ -174,6 +174,19 @@
     if (incorrectEl) incorrectEl.textContent = String(summary.incorrect || 0);
     var unansweredEl = document.querySelector('[data-results-unanswered]');
     if (unansweredEl) unansweredEl.textContent = String(summary.unanswered || 0);
+
+    // Success celebration on the results page too — fires after the ring
+    // animation begins so the visual sequence is: ring fills → sparkle/confetti.
+    if (window.MedPrep && window.MedPrep.celebrate) {
+      var ringWrap = document.querySelector('.score-ring-wrap');
+      var resultsCard = document.querySelector('.results-card');
+      window.setTimeout(function () {
+        window.MedPrep.celebrate.celebrateForScore(pct, {
+          target: ringWrap || resultsCard,
+          resultsEl: resultsCard,
+        });
+      }, 400);
+    }
   }
 
   // ---------- render: topic bars ----------
@@ -572,3 +585,4 @@
     boot();
   }
 })();
+
