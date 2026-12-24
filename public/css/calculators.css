@@ -322,11 +322,13 @@
   color: var(--color-text);
   font-size: var(--text-base);
   font-family: inherit;
+  appearance: textfield;
   -moz-appearance: textfield;
 }
 
 .calc-field__input::-webkit-outer-spin-button,
 .calc-field__input::-webkit-inner-spin-button {
+  appearance: none;
   -webkit-appearance: none;
   margin: 0;
 }
@@ -589,3 +591,4 @@
   .calc-detail__layout { grid-template-columns: 1fr; }
   .calc-result-wrap { position: static; }
 }
+
