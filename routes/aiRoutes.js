@@ -20,6 +20,7 @@ const {
   generateRevisionNote,
   generateFlashcards,
   askAssistant,
+  quizMe,
 } = require('../controllers/aiController');
 
 const router = express.Router();
@@ -65,6 +66,7 @@ const askAssistantSchema = Joi.object({
   question: Joi.string().trim().min(5).max(1000).required(),
   style: Joi.string().valid('standard', 'concise', 'detailed', 'exam-focused').default('standard'),
   subjectHint: Joi.string().trim().max(150).allow('').optional(),
+  bypassCache: Joi.boolean().default(false),
 });
 
 router.post('/questions/generate', validate(generateQuestionsSchema, 'body'), generateQuestions);
@@ -75,5 +77,12 @@ router.post(
 );
 router.post('/flashcards/generate', validate(generateFlashcardsSchema, 'body'), generateFlashcards);
 router.post('/ask', validate(askAssistantSchema, 'body'), askAssistant);
+
+const quizMeSchema = Joi.object({
+  question: Joi.string().trim().min(5).max(1000).required(),
+  count: Joi.number().integer().min(1).max(10).default(3),
+});
+
+router.post('/quiz-me', validate(quizMeSchema, 'body'), quizMe);
 
 module.exports = router;

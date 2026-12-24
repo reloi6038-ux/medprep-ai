@@ -38,7 +38,7 @@
   window.MedPrep = window.MedPrep || {};
 
   var DB_NAME = 'medprep-offline';
-  var DB_VERSION = 2;
+  var DB_VERSION = 3;
 
   var dbPromise = null;
 
@@ -63,6 +63,9 @@
         }
         if (!db.objectStoreNames.contains('cardState')) {
           db.createObjectStore('cardState', { keyPath: 'cardId' });
+        }
+        if (!db.objectStoreNames.contains('customFlashcards')) {
+          db.createObjectStore('customFlashcards', { keyPath: 'id' });
         }
       };
       req.onsuccess = function () {
@@ -422,6 +425,30 @@
       return reqPromise(tx.objectStore('cardState').clear());
     });
   }
+
+  // ---------- Custom flashcards (Phase 26.10) ----------
+
+  function saveCustomFlashcard(card) {
+    if (!card || !card.id) {
+      return Promise.reject(new Error('Custom flashcard requires an id field.'));
+    }
+    return txPut('customFlashcards', card);
+  }
+
+  function listCustomFlashcards() {
+    return txGetAll('customFlashcards');
+  }
+
+  function deleteCustomFlashcard(id) {
+    return txDelete('customFlashcards', String(id));
+  }
+
+  function clearCustomFlashcards() {
+    return openDb().then(function (db) {
+      var tx = db.transaction('customFlashcards', 'readwrite');
+      return reqPromise(tx.objectStore('customFlashcards').clear());
+    });
+  }
   // ---------- Expose ----------
 
   window.MedPrep.idb = {
@@ -448,10 +475,14 @@
     deleteCardState: deleteCardState,
     clearCardStates: clearCardStates,
 
+    saveCustomFlashcard: saveCustomFlashcard,
+    listCustomFlashcards: listCustomFlashcards,
+    deleteCustomFlashcard: deleteCustomFlashcard,
+    clearCustomFlashcards: clearCustomFlashcards,
+
     getFlashcards: getFlashcards,
     getNotes: getNotes,
     getAllCachedFlashcards: getAllCachedFlashcards,
     getAllCachedNotes: getAllCachedNotes,
   };
 })();
-

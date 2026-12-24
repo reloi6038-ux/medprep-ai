@@ -469,7 +469,7 @@
       await loadSubjects();
       await populateSubjectSelect();
     } catch (err) {
-      window.alert('Could not restore: ' + (err.message || 'unknown error'));
+      window.MedPrep.toast.error('Could not restore: ' + (err.message || 'unknown error'));
     }
   }
 
@@ -614,7 +614,7 @@
       await adminFetch('PUT', '/api/topics/' + encodeURIComponent(id), { isActive: true });
       await loadTopics();
     } catch (err) {
-      window.alert('Could not restore: ' + (err.message || 'unknown error'));
+      window.MedPrep.toast.error('Could not restore: ' + (err.message || 'unknown error'));
     }
   }
 
@@ -731,3 +731,4 @@
     boot();
   }
 })();
+

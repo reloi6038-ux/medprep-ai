@@ -34,12 +34,8 @@ describe('Results filters — markup', () => {
 
   test('default active tab is "all"', async () => {
     const res = await request(app).get('/results');
-    expect(res.text).toMatch(
-      /review-filter-tab--active[^>]*data-filter-status="all"/
-    );
-    expect(res.text).toMatch(
-      /data-filter-status="all"[^>]*aria-selected="true"/
-    );
+    expect(res.text).toMatch(/review-filter-tab--active[^>]*data-filter-status="all"/);
+    expect(res.text).toMatch(/data-filter-status="all"[^>]*aria-selected="true"/);
   });
 });
 

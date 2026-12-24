@@ -83,7 +83,7 @@ async function recordGeneration(record) {
 }
 
 async function askQuestion(params = {}) {
-  const { question, style = 'standard', subjectHint = '' } = params;
+  const { question, style = 'standard', subjectHint = '', bypassCache = false } = params;
 
   const cleanQuestion = cleanString(question);
   if (cleanQuestion.length < MIN_QUESTION_LEN) {
@@ -105,7 +105,7 @@ async function askQuestion(params = {}) {
   const qHash = hashQuestion(cleanQuestion, cleanStyle);
   const cacheKey = 'ask|' + qHash;
 
-  if (!env.isTest) {
+  if (!env.isTest && !bypassCache) {
     const cached = cache.get(cacheKey);
     if (cached) {
       return {

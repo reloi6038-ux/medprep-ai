@@ -23,6 +23,7 @@
     <link rel="stylesheet" href="/css/landing.css" />
     <link rel="stylesheet" href="/css/quiz.css" />
     <link rel="stylesheet" href="/css/results.css" />
+      <link rel="stylesheet" href="/css/toast.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -187,16 +188,40 @@
 
             <div class="review-filters" data-review-filters>
               <div class="review-filter-tabs" role="tablist" aria-label="Filter by status">
-                <button type="button" class="review-filter-tab review-filter-tab--active" role="tab" aria-selected="true" data-filter-status="all">
+                <button
+                  type="button"
+                  class="review-filter-tab review-filter-tab--active"
+                  role="tab"
+                  aria-selected="true"
+                  data-filter-status="all"
+                >
                   All <span class="review-filter-tab__count" data-count-all>0</span>
                 </button>
-                <button type="button" class="review-filter-tab" role="tab" aria-selected="false" data-filter-status="correct">
+                <button
+                  type="button"
+                  class="review-filter-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-filter-status="correct"
+                >
                   Correct <span class="review-filter-tab__count" data-count-correct>0</span>
                 </button>
-                <button type="button" class="review-filter-tab" role="tab" aria-selected="false" data-filter-status="incorrect">
+                <button
+                  type="button"
+                  class="review-filter-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-filter-status="incorrect"
+                >
                   Incorrect <span class="review-filter-tab__count" data-count-incorrect>0</span>
                 </button>
-                <button type="button" class="review-filter-tab" role="tab" aria-selected="false" data-filter-status="unanswered">
+                <button
+                  type="button"
+                  class="review-filter-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-filter-status="unanswered"
+                >
                   Unanswered <span class="review-filter-tab__count" data-count-unanswered>0</span>
                 </button>
               </div>
@@ -213,7 +238,9 @@
 
             <div class="review-empty is-hidden" data-review-empty>
               <p>No questions match the current filter.</p>
-              <button type="button" class="btn btn-secondary btn-sm" data-review-reset>Show all questions</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-review-reset>
+                Show all questions
+              </button>
             </div>
           </section>
 
@@ -255,6 +282,7 @@
     <script src="/js/results.js" defer></script>
     <script src="/js/pwa.js" defer></script>
     <script src="/js/clear-data.js" defer></script>
+      <script src="/js/toast.js" defer></script>
   </body>
 </html>
 

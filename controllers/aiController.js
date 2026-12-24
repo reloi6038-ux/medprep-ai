@@ -9,6 +9,7 @@ const asyncHandler = require('../utils/asyncHandler');
 const aiQuestionService = require('../services/aiQuestionService');
 const aiRevisionService = require('../services/aiRevisionService');
 const aiAssistantService = require('../services/aiAssistantService');
+const aiQuizMeService = require('../services/aiQuizMeService');
 
 const DISCLAIMER =
   'AI-generated content is for medical education and revision only. Verify against current guidelines and textbooks before clinical use.';
@@ -61,9 +62,22 @@ const askAssistant = asyncHandler(async (req, res) => {
   });
 });
 
+const quizMe = asyncHandler(async (req, res) => {
+  const result = await aiQuizMeService.quizMe(req.body);
+
+  res.status(201).json({
+    success: true,
+    data: {
+      questions: result.questions,
+    },
+    meta: result.meta,
+    disclaimer: DISCLAIMER,
+  });
+});
 module.exports = {
   generateQuestions,
   generateRevisionNote,
   generateFlashcards,
   askAssistant,
+  quizMe,
 };

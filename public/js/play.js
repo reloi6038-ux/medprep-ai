@@ -98,15 +98,13 @@
 
   // ---------- toast ----------
 
-  function showToast(message) {
-    var toast = document.createElement('div');
-    toast.className = 'toast';
-    toast.textContent = message;
-    toast.setAttribute('role', 'status');
-    document.body.appendChild(toast);
-    window.setTimeout(function () {
-      if (toast.parentNode) toast.parentNode.removeChild(toast);
-    }, 4000);
+  function showToast(message, type) {
+    if (window.MedPrep && window.MedPrep.toast) {
+      window.MedPrep.toast.show({
+        type: type || 'info',
+        message: message,
+      });
+    }
   }
 
   // ---------- error display ----------
@@ -514,18 +512,22 @@
     if (state.submitted) return;
 
     var unanswered = countUnanswered();
-    var message = 'Submit your quiz now?';
-    if (unanswered > 0) {
-      message +=
-        '\n\nYou still have ' +
-        unanswered +
-        ' unanswered question' +
-        (unanswered === 1 ? '' : 's') +
-        '.';
-    }
-    message += '\n\nYou cannot change answers after submitting.';
+    var confirmMessage =
+      unanswered > 0
+        ? 'You still have ' +
+          unanswered +
+          ' unanswered question' +
+          (unanswered === 1 ? '' : 's') +
+          '. You cannot change answers after submitting.'
+        : 'You cannot change answers after submitting.';
 
-    if (!window.confirm(message)) return;
+    var confirmed = await window.MedPrep.toast.confirm({
+      title: 'Submit your quiz?',
+      message: confirmMessage,
+      confirmLabel: 'Submit quiz',
+      cancelLabel: 'Keep working',
+    });
+    if (!confirmed) return;
 
     state.submitted = true;
     stopTimer();
@@ -537,7 +539,7 @@
       await showResults();
     } catch (err) {
       state.submitted = false;
-      window.alert('Could not submit: ' + (err.message || 'unknown error'));
+      window.MedPrep.toast.error('Could not submit: ' + (err.message || 'unknown error'));
     }
   }
 
@@ -763,3 +765,5 @@
     boot();
   }
 })();
+
+

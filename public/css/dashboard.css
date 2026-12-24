@@ -2,8 +2,15 @@
  * dashboard.css — learning dashboard
  */
 
-.container--medium { max-width: var(--container-lg); }
-.page-subtitle { color: var(--color-text-muted); font-size: var(--text-lg); line-height: var(--leading-relaxed); max-width: 42rem; }
+.container--medium {
+  max-width: var(--container-lg);
+}
+.page-subtitle {
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+  max-width: 42rem;
+}
 
 /* ---------- Empty state ---------- */
 
@@ -45,7 +52,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at top right, rgba(255,255,255,0.35), transparent 60%);
+  background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.35), transparent 60%);
   pointer-events: none;
 }
 
@@ -56,7 +63,9 @@
   box-shadow: var(--shadow-sm);
 }
 
-.streak-card[data-zero='1']::before { display: none; }
+.streak-card[data-zero='1']::before {
+  display: none;
+}
 
 .streak-card[data-zero='1'] .streak-card__flame {
   background: var(--color-surface-2);
@@ -69,16 +78,24 @@
   width: 3.5rem;
   height: 3.5rem;
   border-radius: var(--radius-lg);
-  background: rgba(255,255,255,0.25);
+  background: rgba(255, 255, 255, 0.25);
   color: #fff;
   flex-shrink: 0;
   position: relative;
   z-index: 1;
 }
 
-.streak-card__flame svg { width: 1.75rem; height: 1.75rem; }
+.streak-card__flame svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
 
-.streak-card__body { flex: 1; min-width: 0; position: relative; z-index: 1; }
+.streak-card__body {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
 
 .streak-card__value {
   font-size: var(--text-5xl);
@@ -106,7 +123,9 @@
   opacity: 0.85;
 }
 
-.streak-card__dot { opacity: 0.6; }
+.streak-card__dot {
+  opacity: 0.6;
+}
 
 /* Streak celebration when >= 7 */
 
@@ -114,18 +133,25 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.5), transparent 40%);
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.5), transparent 40%);
   pointer-events: none;
   animation: streak-shine 3s ease-in-out infinite;
 }
 
 @keyframes streak-shine {
-  0%, 100% { opacity: 0.6; }
-  50% { opacity: 1; }
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .streak-card[data-celebrate='1']::after { animation: none; }
+  .streak-card[data-celebrate='1']::after {
+    animation: none;
+  }
 }
 
 /* ---------- Totals grid ---------- */
@@ -148,7 +174,9 @@
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-xs);
   text-align: center;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .total-card:hover {
@@ -314,7 +342,9 @@
   border: 1px solid var(--color-border);
   border-left: 4px solid var(--color-danger);
   border-radius: var(--radius-lg);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .missed-item:hover {
@@ -373,7 +403,9 @@
   border-radius: var(--radius-md);
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .missed-item__cta:hover {
@@ -413,7 +445,9 @@
   border-radius: var(--radius-lg);
   text-decoration: none;
   color: inherit;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast),
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
     transform var(--transition-fast);
 }
 
@@ -449,7 +483,9 @@
   letter-spacing: 0.03em;
 }
 
-[data-theme='dark'] .recent-item__badge { color: var(--color-primary-hover); }
+[data-theme='dark'] .recent-item__badge {
+  color: var(--color-primary-hover);
+}
 
 .recent-item__offline {
   display: inline-block;
@@ -485,8 +521,12 @@
   text-align: right;
 }
 
-.recent-item__score--low { color: var(--color-warning); }
-.recent-item__score--very-low { color: var(--color-danger); }
+.recent-item__score--low {
+  color: var(--color-warning);
+}
+.recent-item__score--very-low {
+  color: var(--color-danger);
+}
 
 @media (max-width: 640px) {
   .recent-item {

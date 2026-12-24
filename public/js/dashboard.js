@@ -44,7 +44,9 @@
     return String(slug || '')
       .split('-')
       .filter(Boolean)
-      .map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); })
+      .map(function (w) {
+        return w.charAt(0).toUpperCase() + w.slice(1);
+      })
       .join(' ');
   }
 
@@ -108,8 +110,7 @@
 
     if (currentEl) currentEl.textContent = String(current);
     if (labelEl) {
-      labelEl.textContent =
-        current === 1 ? 'day streak' : 'day streak';
+      labelEl.textContent = current === 1 ? 'day streak' : 'day streak';
     }
     if (longestEl) {
       longestEl.textContent = 'Best: ' + longest + ' day' + (longest === 1 ? '' : 's');
@@ -154,10 +155,7 @@
       summaryEl.textContent =
         totalQuizzes === 0
           ? 'No activity in the last 7 days'
-          : totalQuizzes +
-            ' quiz' +
-            (totalQuizzes === 1 ? '' : 'zes') +
-            ' this week';
+          : totalQuizzes + ' quiz' + (totalQuizzes === 1 ? '' : 'zes') + ' this week';
     }
 
     var todayKey = new Date().toISOString().slice(0, 10);
@@ -165,8 +163,7 @@
     container.innerHTML = weekly
       .map(function (day) {
         var quizzes = day.quizzes || 0;
-        var pct =
-          maxQuizzes > 0 ? Math.max(6, Math.round((quizzes / maxQuizzes) * 100)) : 0;
+        var pct = maxQuizzes > 0 ? Math.max(6, Math.round((quizzes / maxQuizzes) * 100)) : 0;
         var isToday = day.date === todayKey;
         var isZero = quizzes === 0;
 
@@ -186,9 +183,7 @@
           '" style="height:' +
           (isZero ? '2' : pct) +
           '%">' +
-          (quizzes > 0
-            ? '<span class="week-bar__count">' + quizzes + '</span>'
-            : '') +
+          (quizzes > 0 ? '<span class="week-bar__count">' + quizzes + '</span>' : '') +
           '</div>' +
           '</div>' +
           '<span class="week-bar__label">' +
@@ -275,24 +270,33 @@
     list.innerHTML = recent
       .map(function (s) {
         var pct = Math.round(s.scorePercentage || 0);
-        var subjectName =
-          s.subject && s.subject.name ? s.subject.name : 'General';
+        var subjectName = s.subject && s.subject.name ? s.subject.name : 'General';
         var modeLabel = s.mode === 'exam' ? 'Exam' : 'Practice';
         var href = '/results?session=' + encodeURIComponent(s.sessionId);
         return (
           '<li>' +
-          '<a class="recent-item" href="' + href + '">' +
+          '<a class="recent-item" href="' +
+          href +
+          '">' +
           '<div class="recent-item__body">' +
           '<div class="recent-item__meta">' +
-          '<span class="recent-item__badge">' + escapeHtml(modeLabel) + '</span>' +
-          (s.isOffline
-            ? '<span class="recent-item__offline">Offline</span>'
-            : '') +
+          '<span class="recent-item__badge">' +
+          escapeHtml(modeLabel) +
+          '</span>' +
+          (s.isOffline ? '<span class="recent-item__offline">Offline</span>' : '') +
           '</div>' +
-          '<p class="recent-item__title">' + escapeHtml(subjectName) + '</p>' +
+          '<p class="recent-item__title">' +
+          escapeHtml(subjectName) +
+          '</p>' +
           '</div>' +
-          '<span class="recent-item__when">' + escapeHtml(timeAgo(s.submittedAt)) + '</span>' +
-          '<span class="recent-item__score' + scoreClass(pct) + '">' + pct + '%</span>' +
+          '<span class="recent-item__when">' +
+          escapeHtml(timeAgo(s.submittedAt)) +
+          '</span>' +
+          '<span class="recent-item__score' +
+          scoreClass(pct) +
+          '">' +
+          pct +
+          '%</span>' +
           '</a>' +
           '</li>'
         );

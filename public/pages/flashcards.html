@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="/css/components.css" />
     <link rel="stylesheet" href="/css/landing.css" />
     <link rel="stylesheet" href="/css/flashcards.css" />
+      <link rel="stylesheet" href="/css/toast.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -152,10 +153,22 @@
           <p class="flashcards-count" data-flashcards-count aria-live="polite"></p>
 
           <div class="flashcard-tabs" data-flashcard-tabs role="tablist" aria-label="Review filter">
-            <button type="button" class="flashcard-tab flashcard-tab--active" role="tab" aria-selected="true" data-review-tab="due">
+            <button
+              type="button"
+              class="flashcard-tab flashcard-tab--active"
+              role="tab"
+              aria-selected="true"
+              data-review-tab="due"
+            >
               Review due <span class="flashcard-tab__count" data-due-count>0</span>
             </button>
-            <button type="button" class="flashcard-tab" role="tab" aria-selected="false" data-review-tab="all">
+            <button
+              type="button"
+              class="flashcard-tab"
+              role="tab"
+              aria-selected="false"
+              data-review-tab="all"
+            >
               All cards <span class="flashcard-tab__count" data-all-count>0</span>
             </button>
           </div>
@@ -231,7 +244,7 @@
               </button>
             </div>
 
-                        <div class="flashcard-rating" data-flashcard-rating hidden>
+            <div class="flashcard-rating" data-flashcard-rating hidden>
               <p class="flashcard-rating__label">How well did you know this?</p>
               <div class="flashcard-rating__buttons">
                 <button type="button" class="rating-btn rating-btn--again" data-rate="1">
@@ -252,24 +265,37 @@
                 </button>
               </div>
             </div>
-<p class="flashcard-hint">
+            <p class="flashcard-hint">
               <kbd>Space</kbd> to flip · <kbd>←</kbd> / <kbd>→</kbd> to navigate
             </p>
           </div>
 
           <!-- List view -->
-                    <!-- All caught up state (Phase 26.9) -->
+          <!-- All caught up state (Phase 26.9) -->
           <div class="flashcard-caught-up" data-caught-up hidden>
             <div class="flashcard-caught-up__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 6L9 17l-5-5"/>
+              <svg
+                viewBox="0 0 24 24"
+                width="32"
+                height="32"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M20 6L9 17l-5-5" />
               </svg>
             </div>
             <h3 class="flashcard-caught-up__title">All caught up!</h3>
-            <p class="flashcard-caught-up__body">You have reviewed all due cards. Come back later for the next batch.</p>
-            <button type="button" class="btn btn-secondary" data-switch-to-all>Browse all cards</button>
+            <p class="flashcard-caught-up__body">
+              You have reviewed all due cards. Come back later for the next batch.
+            </p>
+            <button type="button" class="btn btn-secondary" data-switch-to-all>
+              Browse all cards
+            </button>
           </div>
-<div class="flashcard-list" data-flashcard-list hidden></div>
+          <div class="flashcard-list" data-flashcard-list hidden></div>
 
           <div class="flashcard-view-toggle">
             <button type="button" class="btn btn-secondary btn-sm" data-view-study>
@@ -308,7 +334,7 @@
     <script src="/js/flashcards.js" defer></script>
     <script src="/js/pwa.js" defer></script>
     <script src="/js/clear-data.js" defer></script>
+      <script src="/js/toast.js" defer></script>
   </body>
 </html>
-
 

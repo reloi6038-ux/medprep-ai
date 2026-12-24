@@ -127,15 +127,10 @@
         countEl.textContent =
           shown === 0
             ? 'No cards due for review'
-            : shown +
-              ' card' +
-              (shown === 1 ? '' : 's') +
-              ' due for review';
+            : shown + ' card' + (shown === 1 ? '' : 's') + ' due for review';
       } else {
         countEl.textContent =
-          state.allCards.length === 1
-            ? '1 flashcard'
-            : state.allCards.length + ' flashcards';
+          state.allCards.length === 1 ? '1 flashcard' : state.allCards.length + ' flashcards';
       }
     }
   }
@@ -277,12 +272,8 @@
           escapeHtml(card.back || '') +
           '</p>' +
           '<div class="flashcard-item__meta">' +
-          (card.difficulty
-            ? '<span>Difficulty: ' + escapeHtml(card.difficulty) + '</span>'
-            : '') +
-          (tags.length
-            ? '<span>Tags: ' + escapeHtml(tags.join(', ')) + '</span>'
-            : '') +
+          (card.difficulty ? '<span>Difficulty: ' + escapeHtml(card.difficulty) + '</span>' : '') +
+          (tags.length ? '<span>Tags: ' + escapeHtml(tags.join(', ')) + '</span>' : '') +
           '</div>' +
           statsBadge +
           '</article>'
@@ -414,6 +405,19 @@
         }
       }
 
+      // Load custom flashcards saved from the AI Assistant — only when no
+      // subject filter is active (custom cards have no real subject).
+      if (!subject) {
+        try {
+          var customCards = await loadCustomCards();
+          if (customCards.length > 0) {
+            cards = cards.concat(customCards);
+          }
+        } catch (customErr) {
+          console.warn('[flashcards] Custom cards failed:', customErr.message);
+        }
+      }
+
       state.allCards = cards;
       await loadStatesFromIDB();
 
@@ -442,6 +446,34 @@
       }
     } catch (err) {
       showError(err.message || 'Unknown error');
+    }
+  }
+
+  async function loadCustomCards() {
+    try {
+      if (
+        typeof window === 'undefined' ||
+        !window.MedPrep ||
+        !window.MedPrep.idb ||
+        !window.MedPrep.idb.listCustomFlashcards
+      ) {
+        return [];
+      }
+      var all = await window.MedPrep.idb.listCustomFlashcards();
+      if (!Array.isArray(all)) return [];
+      return all.map(function (c) {
+        return {
+          _id: c.id,
+          front: c.front,
+          back: c.back,
+          difficulty: 'intermediate',
+          source: 'assistant',
+          tags: ['ai-assistant'],
+        };
+      });
+    } catch (err) {
+      console.warn('[flashcards] Could not load custom cards:', err.message);
+      return [];
     }
   }
 

@@ -398,8 +398,7 @@
     if (!container) return;
 
     if (filterState.questions.length === 0) {
-      container.innerHTML =
-        '<p class="recommendations-empty">No question review available.</p>';
+      container.innerHTML = '<p class="recommendations-empty">No question review available.</p>';
       if (emptyEl) emptyEl.classList.add('is-hidden');
       return;
     }
@@ -563,7 +562,7 @@
   }
 
   function boot() {
-      wireReviewFilters();
+    wireReviewFilters();
     load();
   }
 
@@ -573,4 +572,3 @@
     boot();
   }
 })();
-

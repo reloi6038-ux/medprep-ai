@@ -263,6 +263,35 @@ function buildAssistantPrompt({ question, style, subjectHint }) {
 
   return lines.join('\n');
 }
+
+// ---------- Quiz me on this (Phase 26.10) ----------
+
+const SYSTEM_INSTRUCTION_QUIZ_ME = `You are a senior medical educator creating short multiple-choice questions to test understanding of a specific topic.
+
+Rules you must follow:
+1. Each question has exactly four options labelled A, B, C and D.
+2. Exactly one option is correct.
+3. The explanation must justify the correct answer AND explain why each wrong option is wrong.
+4. Questions must test understanding of the topic in the user's prompt.
+5. Use current, guideline-aligned clinical knowledge.
+6. Do not repeat the same fact pattern across questions in this batch.
+7. This content is for medical education and revision only. It is not clinical advice.
+8. Return ONLY a valid JSON array of question objects matching the provided schema. Do not add prose, markdown, or code fences.`;
+
+function buildQuizMePrompt({ question, count }) {
+  return [
+    `Generate ${count} intermediate-difficulty MCQs that test understanding of this medical topic:`,
+    '',
+    question,
+    '',
+    'Each question must have exactly four options labelled A, B, C and D, with exactly one correct answer.',
+    'The explanation must justify the correct answer AND explain why each wrong option is wrong.',
+    'Do not repeat the same fact pattern across questions.',
+    'Return ONLY a JSON array of question objects; no prose, no markdown, no code fences.',
+    'This content is for medical education and revision only, not clinical advice.',
+  ].join('\n');
+}
+
 module.exports = {
   SYSTEM_INSTRUCTION,
   QUESTION_ARRAY_SCHEMA,
@@ -276,4 +305,6 @@ module.exports = {
   SYSTEM_INSTRUCTION_ASSISTANT,
   ASSISTANT_ANSWER_SCHEMA,
   buildAssistantPrompt,
+  SYSTEM_INSTRUCTION_QUIZ_ME,
+  buildQuizMePrompt,
 };

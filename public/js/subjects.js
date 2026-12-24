@@ -91,8 +91,12 @@
       }
       grid.innerHTML =
         '<div class="empty-state">' +
-        '<h2 class="empty-state__title">' + title + '</h2>' +
-        '<p class="empty-state__body">' + body + '</p>' +
+        '<h2 class="empty-state__title">' +
+        title +
+        '</h2>' +
+        '<p class="empty-state__body">' +
+        body +
+        '</p>' +
         '</div>';
       return;
     }
@@ -121,10 +125,7 @@
     if (!el) return;
     if (offlineMode) {
       el.textContent =
-        'Offline — showing ' +
-        total +
-        ' downloaded subject' +
-        (total === 1 ? '' : 's');
+        'Offline — showing ' + total + ' downloaded subject' + (total === 1 ? '' : 's');
     } else if (shown === total) {
       el.textContent = total + ' subject' + (total === 1 ? '' : 's');
     } else {
@@ -384,4 +385,3 @@
     boot();
   }
 })();
-

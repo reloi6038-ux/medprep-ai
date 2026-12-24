@@ -20,8 +20,7 @@ const ExamSession = require('../models/ExamSession');
 const ClientProgress = require('../models/ClientProgress');
 const { calculateStreak } = require('../services/dashboardService');
 
-const hasDb =
-  Boolean(env.mongoUri) && !env.mongoUri.includes('your_mongodb_connection_string');
+const hasDb = Boolean(env.mongoUri) && !env.mongoUri.includes('your_mongodb_connection_string');
 const describeIfDb = hasDb ? describe : describe.skip;
 
 const TEST_ANON = 'dashboard-test-' + Date.now();
@@ -234,9 +233,7 @@ describeIfDb('Dashboard — API endpoint', () => {
       },
     });
 
-    const res = await request(app)
-      .get('/api/dashboard')
-      .set('X-Anonymous-Id', TEST_ANON);
+    const res = await request(app).get('/api/dashboard').set('X-Anonymous-Id', TEST_ANON);
 
     expect(res.status).toBe(200);
     expect(res.body.data.totals.quizzes).toBe(1);
@@ -252,9 +249,7 @@ describeIfDb('Dashboard — API endpoint', () => {
   });
 
   test('weekly array always has 7 entries', async () => {
-    const res = await request(app)
-      .get('/api/dashboard')
-      .set('X-Anonymous-Id', TEST_ANON);
+    const res = await request(app).get('/api/dashboard').set('X-Anonymous-Id', TEST_ANON);
     expect(res.body.data.weekly.length).toBe(7);
     res.body.data.weekly.forEach((d) => {
       expect(typeof d.date).toBe('string');
@@ -297,9 +292,7 @@ describeIfDb('Dashboard — API endpoint', () => {
       ],
     });
 
-    const res = await request(app)
-      .get('/api/dashboard')
-      .set('X-Anonymous-Id', OTHER_ANON);
+    const res = await request(app).get('/api/dashboard').set('X-Anonymous-Id', OTHER_ANON);
 
     expect(res.status).toBe(200);
     expect(res.body.data.totals.quizzes).toBe(1);
@@ -311,9 +304,7 @@ describeIfDb('Dashboard — API endpoint', () => {
   });
 
   test('sessions for a different anonymousId are excluded', async () => {
-    const res = await request(app)
-      .get('/api/dashboard')
-      .set('X-Anonymous-Id', TEST_ANON);
+    const res = await request(app).get('/api/dashboard').set('X-Anonymous-Id', TEST_ANON);
     // Only TEST_ANON's sessions should appear — OTHER_ANON's are 1 quiz
     expect(res.body.data.totals.quizzes).toBe(1);
   });

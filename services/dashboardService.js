@@ -69,11 +69,7 @@ function calculateStreak(activeDates) {
   // Current streak
   let current = 0;
   const cursor = new Date(
-    activeDates.has(todayKey)
-      ? today
-      : activeDates.has(yesterdayKey)
-        ? yesterday
-        : null
+    activeDates.has(todayKey) ? today : activeDates.has(yesterdayKey) ? yesterday : null
   );
   while (cursor && activeDates.has(cursor.toISOString().slice(0, 10))) {
     current += 1;
@@ -166,9 +162,7 @@ async function getDashboard({ anonymousId = null } = {}) {
         ? { slug: m.subjectSlug || '', name: m.subjectName || '' }
         : null;
     const topic =
-      m.topicSlug || m.topicName
-        ? { slug: m.topicSlug || '', name: m.topicName || '' }
-        : null;
+      m.topicSlug || m.topicName ? { slug: m.topicSlug || '', name: m.topicName || '' } : null;
     bumpTopic(subject, topic, m.timesWrong || 1);
   });
 
@@ -181,9 +175,7 @@ async function getDashboard({ anonymousId = null } = {}) {
     ...onlineSessions.map((s) => ({
       sessionId: String(s._id),
       mode: s.mode,
-      subject: s.subject
-        ? { name: s.subject.name, slug: s.subject.slug }
-        : null,
+      subject: s.subject ? { name: s.subject.name, slug: s.subject.slug } : null,
       startedAt: s.startedAt,
       submittedAt: s.submittedAt,
       totalQuestions: (s.questions || []).length,
@@ -205,24 +197,15 @@ async function getDashboard({ anonymousId = null } = {}) {
       correct: s.correct || 0,
       isOffline: true,
     })),
-  ].sort(
-    (a, b) =>
-      new Date(b.submittedAt || 0).getTime() -
-      new Date(a.submittedAt || 0).getTime()
-  );
+  ].sort((a, b) => new Date(b.submittedAt || 0).getTime() - new Date(a.submittedAt || 0).getTime());
 
   // 6. Totals
   const totalQuizzes = unified.length;
-  const totalQuestions = unified.reduce(
-    (sum, s) => sum + (s.totalQuestions || 0),
-    0
-  );
+  const totalQuestions = unified.reduce((sum, s) => sum + (s.totalQuestions || 0), 0);
   const avgScore =
     totalQuizzes > 0
       ? Math.round(
-          (unified.reduce((sum, s) => sum + (s.scorePercentage || 0), 0) /
-            totalQuizzes) *
-            100
+          (unified.reduce((sum, s) => sum + (s.scorePercentage || 0), 0) / totalQuizzes) * 100
         ) / 100
       : 0;
 
@@ -241,9 +224,7 @@ async function getDashboard({ anonymousId = null } = {}) {
     d.setUTCHours(0, 0, 0, 0);
     d.setUTCDate(d.getUTCDate() - i);
     const key = d.toISOString().slice(0, 10);
-    const daySessions = unified.filter(
-      (s) => dayKey(s.submittedAt) === key
-    );
+    const daySessions = unified.filter((s) => dayKey(s.submittedAt) === key);
     weekly.push({
       date: key,
       label: d.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }),

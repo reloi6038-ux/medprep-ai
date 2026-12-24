@@ -27,14 +27,28 @@ describe('SM-2 — newCardState', () => {
 
 describe('SM-2 — rate: failures', () => {
   test('Again (q=1) resets repetitions to 0', () => {
-    const prev = { cardId: 'c1', repetitions: 3, interval: 15, easeFactor: 2.5, totalReviews: 5, correctReviews: 5 };
+    const prev = {
+      cardId: 'c1',
+      repetitions: 3,
+      interval: 15,
+      easeFactor: 2.5,
+      totalReviews: 5,
+      correctReviews: 5,
+    };
     const next = sm2.rate(prev, 1);
     expect(next.repetitions).toBe(0);
     expect(next.interval).toBe(1);
   });
 
   test('Again lowers easeFactor but never below 1.3', () => {
-    const prev = { cardId: 'c1', repetitions: 3, interval: 15, easeFactor: 1.5, totalReviews: 5, correctReviews: 5 };
+    const prev = {
+      cardId: 'c1',
+      repetitions: 3,
+      interval: 15,
+      easeFactor: 1.5,
+      totalReviews: 5,
+      correctReviews: 5,
+    };
     const next = sm2.rate(prev, 1);
     expect(next.easeFactor).toBeGreaterThanOrEqual(1.3);
   });
@@ -75,7 +89,14 @@ describe('SM-2 — rate: passes', () => {
   });
 
   test('Hard (q=3) passes but lowers easeFactor', () => {
-    const prev = { cardId: 'c1', repetitions: 1, interval: 1, easeFactor: 2.5, totalReviews: 1, correctReviews: 1 };
+    const prev = {
+      cardId: 'c1',
+      repetitions: 1,
+      interval: 1,
+      easeFactor: 2.5,
+      totalReviews: 1,
+      correctReviews: 1,
+    };
     const next = sm2.rate(prev, 3);
     expect(next.repetitions).toBe(2);
     expect(next.easeFactor).toBeLessThan(2.5);
@@ -83,13 +104,27 @@ describe('SM-2 — rate: passes', () => {
   });
 
   test('Good (q=4) keeps easeFactor unchanged', () => {
-    const prev = { cardId: 'c1', repetitions: 1, interval: 1, easeFactor: 2.5, totalReviews: 1, correctReviews: 1 };
+    const prev = {
+      cardId: 'c1',
+      repetitions: 1,
+      interval: 1,
+      easeFactor: 2.5,
+      totalReviews: 1,
+      correctReviews: 1,
+    };
     const next = sm2.rate(prev, 4);
     expect(next.easeFactor).toBe(2.5);
   });
 
   test('Easy (q=5) increases easeFactor', () => {
-    const prev = { cardId: 'c1', repetitions: 1, interval: 1, easeFactor: 2.5, totalReviews: 1, correctReviews: 1 };
+    const prev = {
+      cardId: 'c1',
+      repetitions: 1,
+      interval: 1,
+      easeFactor: 2.5,
+      totalReviews: 1,
+      correctReviews: 1,
+    };
     const next = sm2.rate(prev, 5);
     expect(next.easeFactor).toBeGreaterThan(2.5);
   });
