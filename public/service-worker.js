@@ -18,8 +18,9 @@
  * ---------------------------------------------------------------------------
  */
 
-const CACHE_VERSION = 'medprep-v1';
+const CACHE_VERSION = 'medprep-v2';
 const APP_SHELL = [
+  // Pages
   '/',
   '/index.html',
   '/offline.html',
@@ -32,6 +33,14 @@ const APP_SHELL = [
   '/quiz',
   '/play',
   '/results',
+  '/dashboard',
+  '/flashcards',
+  '/notes',
+  '/notes/any',
+  '/admin',
+  '/calculators',
+  '/labs',
+  // Stylesheets
   '/css/tokens.css',
   '/css/themes.css',
   '/css/base.css',
@@ -41,6 +50,14 @@ const APP_SHELL = [
   '/css/quiz.css',
   '/css/results.css',
   '/css/assistant.css',
+  '/css/dashboard.css',
+  '/css/flashcards.css',
+  '/css/notes.css',
+  '/css/admin.css',
+  '/css/toast.css',
+  '/css/calculators.css',
+  '/css/labs.css',
+  // Scripts
   '/js/theme-bootstrap.js',
   '/js/storage.js',
   '/js/api.js',
@@ -57,6 +74,21 @@ const APP_SHELL = [
   '/js/mistakes.js',
   '/js/assistant.js',
   '/js/pwa.js',
+  '/js/idb.js',
+  '/js/offline.js',
+  '/js/bundle.js',
+  '/js/sm2.js',
+  '/js/dashboard.js',
+  '/js/flashcards.js',
+  '/js/notes.js',
+  '/js/note.js',
+  '/js/admin.js',
+  '/js/clear-data.js',
+  '/js/toast.js',
+  '/js/calculators.js',
+  '/js/calculators-page.js',
+  '/js/lab-ranges.js',
+  '/js/labs-page.js',
 ];
 
 // ---------- install: pre-cache the app shell ----------
@@ -166,3 +198,4 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+

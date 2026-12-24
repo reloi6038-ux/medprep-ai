@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a2540" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+    <link rel="apple-touch-icon" href="/icons/icon.svg" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MedPrep AI" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Quick reference for common laboratory reference ranges." />
+    <title>Lab Reference Ranges — MedPrep AI</title>
+
+    <script src="/js/theme-bootstrap.js"></script>
+
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/themes.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/landing.css" />
+    <link rel="stylesheet" href="/css/toast.css" />
+    <link rel="stylesheet" href="/css/labs.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="/" aria-label="MedPrep AI home">
+          <img class="brand__mark" src="/icons/icon.svg" alt="" width="32" height="32" aria-hidden="true" />
+          <span class="brand__text">MedPrep<span class="brand__accent">AI</span></span>
+        </a>
+
+        <nav class="site-nav" id="primary-nav" aria-label="Primary">
+          <ul class="site-nav__list">
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/subjects">Subjects</a></li>
+            <li><a href="/#how-it-works">How it works</a></li>
+          </ul>
+        </nav>
+
+        <div class="site-header__actions">
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode">
+            <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <button type="button" class="icon-btn site-nav__toggle" data-menu-toggle aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" data-labs-page>
+      <div class="container container--medium">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li aria-current="page">Lab reference ranges</li>
+          </ol>
+        </nav>
+
+        <header class="page-header">
+          <h1 class="page-header__title">Lab reference ranges</h1>
+          <p class="page-subtitle">
+            Quick reference for 39 common investigations. Search by name or alias,
+            filter by system, and check critical values at a glance.
+          </p>
+        </header>
+
+        <div class="lab-filters">
+          <label class="search-box">
+            <span class="sr-only">Search lab tests</span>
+            <svg class="search-box__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M21 21l-4.3-4.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <input type="search" class="search-box__input" placeholder="Search tests… (e.g. Hb, potassium, troponin)" data-lab-search aria-label="Search lab tests" />
+          </label>
+
+          <div class="lab-categories" data-lab-categories role="tablist" aria-label="Filter by category">
+            <button type="button" class="lab-cat lab-cat--active" role="tab" aria-selected="true" data-category="all">All</button>
+          </div>
+        </div>
+
+        <div class="lab-count" data-lab-count aria-live="polite">Loading…</div>
+
+        <div class="lab-grid" data-lab-grid>
+          <div class="lab-card lab-card--skeleton" aria-hidden="true"></div>
+          <div class="lab-card lab-card--skeleton" aria-hidden="true"></div>
+          <div class="lab-card lab-card--skeleton" aria-hidden="true"></div>
+          <div class="lab-card lab-card--skeleton" aria-hidden="true"></div>
+        </div>
+
+        <div class="empty-state" data-lab-empty hidden>
+          <h2 class="empty-state__title">No tests match your search</h2>
+          <p class="empty-state__body">Try a different term or category.</p>
+        </div>
+
+        <div class="lab-disclaimer" role="note">
+          <strong>Reference ranges vary by laboratory.</strong> These values are
+          typical adult references for study. Always verify against your local
+          laboratory reference intervals before acting on a result.
+        </div>
+
+        <noscript>
+          <div class="empty-state">
+            <h2 class="empty-state__title">JavaScript required</h2>
+            <p class="empty-state__body">MedPrep AI needs JavaScript enabled to display lab reference ranges.</p>
+          </div>
+        </noscript>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__bottom">
+          <p class="site-footer__copy">© <span data-year>2025</span> MedPrep AI Contributors · MIT License</p>
+          <p class="site-footer__version">v0.1.0</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/js/storage.js" defer></script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/idb.js" defer></script>
+    <script src="/js/offline.js" defer></script>
+    <script src="/js/chrome.js" defer></script>
+    <script src="/js/toast.js" defer></script>
+    <script src="/js/lab-ranges.js" defer></script>
+    <script src="/js/labs-page.js" defer></script>
+    <script src="/js/clear-data.js" defer></script>
+    <script src="/js/pwa.js" defer></script>
+  </body>
+</html>

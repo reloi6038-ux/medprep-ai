@@ -137,6 +137,10 @@ app.get('/mistakes', (_req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'pages', 'mistakes.html'));
 });
 
+app.get('/labs', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'pages', 'labs.html'));
+});
+
 app.get('/calculators', (_req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'pages', 'calculators.html'));
 });
@@ -256,4 +260,5 @@ app.use(notFoundHandler);
 app.use(errorHandler);
 
 module.exports = app;
+
 

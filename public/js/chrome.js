@@ -97,6 +97,14 @@
       liCalc.appendChild(aCalc);
       navList.appendChild(liCalc);
     }
+    if (!navList.querySelector('a[href="/labs"]')) {
+      var liLabs = document.createElement('li');
+      var aLabs = document.createElement('a');
+      aLabs.href = '/labs';
+      aLabs.textContent = 'Labs';
+      liLabs.appendChild(aLabs);
+      navList.appendChild(liLabs);
+    }
     if (!navList.querySelector('a[href="/history"]')) {
       var li = document.createElement('li');
       var a = document.createElement('a');
@@ -179,4 +187,5 @@
     setFooterYear: setFooterYear,
   };
 })();
+
 
