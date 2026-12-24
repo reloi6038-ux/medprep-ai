@@ -70,6 +70,17 @@ function validateQuestion(raw, { difficulty, questionType = 'mcq' } = {}) {
   if (explanation.length < 20) errors.push('explanation must be at least 20 characters');
   if (explanation.length > 4000) errors.push('explanation must be at most 4000 characters');
 
+  // Optional: guideline reference (e.g. "NICE 2024")
+  let guideline;
+  const rawGuideline = cleanString(raw.guideline);
+  if (rawGuideline) {
+    if (rawGuideline.length > 80) {
+      errors.push('guideline must be at most 80 characters');
+    } else {
+      guideline = rawGuideline;
+    }
+  }
+
   let normalizedDifficulty = cleanString(raw.difficulty).toLowerCase();
   if (!DIFFICULTIES.includes(normalizedDifficulty)) {
     if (difficulty && DIFFICULTIES.includes(difficulty)) normalizedDifficulty = difficulty;
@@ -120,6 +131,7 @@ function validateQuestion(raw, { difficulty, questionType = 'mcq' } = {}) {
       difficulty: normalizedDifficulty,
       questionType,
       tags,
+      guideline,
     },
   };
 }

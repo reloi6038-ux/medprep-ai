@@ -165,6 +165,26 @@
     var q = state.questions[state.currentIndex];
     if (!q) return;
 
+    // Update guideline badge in the question-card header
+    var metaEl = document.querySelector('[data-question-meta]');
+    if (metaEl) {
+      metaEl.innerHTML = '';
+      if (q.guideline) {
+        var g = document.createElement('span');
+        g.className = 'guideline-badge';
+        g.title = 'Guideline: ' + q.guideline;
+        g.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>' +
+          '<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' +
+          '</svg>' +
+          '<span>' +
+          escapeHtml(q.guideline) +
+          '</span>';
+        metaEl.appendChild(g);
+      }
+    }
+
     var posEl = document.querySelector('[data-play-position]');
     if (posEl) posEl.textContent = String(state.currentIndex + 1);
 

@@ -312,6 +312,18 @@
     var topicName = q.topic && q.topic.name ? q.topic.name : '';
     var meta = [subjectName, topicName].filter(Boolean).join(' · ');
 
+    var guidelineBadge = q.guideline
+      ? '<span class="guideline-badge" title="Guideline: ' +
+        escapeHtml(q.guideline) +
+        '">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>' +
+        '<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' +
+        '</svg>' +
+        escapeHtml(q.guideline) +
+        '</span>'
+      : '';
+
     var optionsHtml = (q.options || [])
       .map(function (opt) {
         return renderReviewOption(opt, q);
@@ -331,6 +343,7 @@
       '">' +
       statusLabel +
       '</span>' +
+      guidelineBadge +
       (meta ? '<span class="review-card__meta">' + escapeHtml(meta) + '</span>' : '') +
       '</header>' +
       '<p class="review-card__stem">' +

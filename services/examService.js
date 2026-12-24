@@ -51,6 +51,7 @@ function toAnswerSafe(q) {
         ? { _id: q.topic._id, name: q.topic.name, slug: q.topic.slug }
         : q.topic || null,
     tags: q.tags,
+    guideline: q.guideline || '',
   };
 }
 
@@ -500,6 +501,7 @@ async function getMistakes({
       selected: { $last: '$results.questionResults.selected' },
       subject: { $last: '$results.questionResults.subject' },
       topic: { $last: '$results.questionResults.topic' },
+      guideline: { $last: '$results.questionResults.guideline' },
     },
   });
 
@@ -523,6 +525,7 @@ async function getMistakes({
     explanation: item.explanation,
     subject: item.subject || null,
     topic: item.topic || null,
+    guideline: item.guideline || '',
     timesWrong: item.timesWrong,
     lastAttemptedAt: item.lastAttemptedAt,
   }));

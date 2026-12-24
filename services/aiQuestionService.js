@@ -398,6 +398,7 @@ async function generateQuestions(params = {}) {
         correctOption: candidate.correctOption,
         explanation: candidate.explanation,
         explanationPerOption: candidate.explanationPerOption,
+        guideline: candidate.guideline || '',
         subject: subjectDoc._id,
         topic: topicDoc._id,
         difficulty: candidate.difficulty,

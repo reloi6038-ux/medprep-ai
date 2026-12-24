@@ -66,6 +66,7 @@ function calculateScore({ session, questionsById }) {
       options: q.options,
       subject: subjectSummary(q.subject),
       topic: topicSummary(q.topic),
+      guideline: q.guideline || '',
     });
 
     const topicKey = q.topic && q.topic._id ? String(q.topic._id) : String(q.topic || 'unknown');

@@ -71,6 +71,8 @@ const questionSchema = new mongoose.Schema(
       default: undefined,
     },
 
+    guideline: { type: String, default: '', maxlength: 80, index: true },
+
     subject: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Subject',

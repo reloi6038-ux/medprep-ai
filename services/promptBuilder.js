@@ -19,7 +19,8 @@ Rules you must follow:
 4. Use current, guideline-aligned clinical knowledge. Avoid obsolete classifications or obsolete drug names.
 5. Never include patient-identifiable information.
 6. This content is for medical education and revision only. It is not clinical advice.
-7. Return ONLY a valid JSON array of question objects matching the provided schema. Do not add prose, markdown, or code fences.`;
+7. When a question is based on a specific clinical guideline (NICE, ESC, AHA/ACC, GOLD, GINA, WHO, KDIGO, ADA, etc.), include a "guideline" field with the guideline name and year (e.g. "NICE 2024"). Omit the guideline field when the question is not guideline-specific.
+8. Return ONLY a valid JSON array of question objects matching the provided schema. Do not add prose, markdown, or code fences.`;
 
 const QUESTION_ARRAY_SCHEMA = {
   type: Type.ARRAY,
@@ -275,8 +276,9 @@ Rules you must follow:
 4. Questions must test understanding of the topic in the user's prompt.
 5. Use current, guideline-aligned clinical knowledge.
 6. Do not repeat the same fact pattern across questions in this batch.
-7. This content is for medical education and revision only. It is not clinical advice.
-8. Return ONLY a valid JSON array of question objects matching the provided schema. Do not add prose, markdown, or code fences.`;
+7. When a question is based on a specific clinical guideline, include a "guideline" field with the guideline name and year (e.g. "NICE 2024"). Omit the guideline field when the question is not guideline-specific.
+8. This content is for medical education and revision only. It is not clinical advice.
+9. Return ONLY a valid JSON array of question objects matching the provided schema. Do not add prose, markdown, or code fences.`;
 
 function buildQuizMePrompt({ question, count }) {
   return [
