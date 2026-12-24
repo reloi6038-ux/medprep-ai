@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a2540" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+    <link rel="apple-touch-icon" href="/icons/icon.svg" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MedPrep AI" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Clinical calculators for medical and surgical trainees." />
+    <title>Clinical Calculators — MedPrep AI</title>
+
+    <script src="/js/theme-bootstrap.js"></script>
+
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/themes.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/landing.css" />
+    <link rel="stylesheet" href="/css/toast.css" />
+    <link rel="stylesheet" href="/css/calculators.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="/" aria-label="MedPrep AI home">
+          <img class="brand__mark" src="/icons/icon.svg" alt="" width="32" height="32" aria-hidden="true" />
+          <span class="brand__text">MedPrep<span class="brand__accent">AI</span></span>
+        </a>
+
+        <nav class="site-nav" id="primary-nav" aria-label="Primary">
+          <ul class="site-nav__list">
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/subjects">Subjects</a></li>
+            <li><a href="/#how-it-works">How it works</a></li>
+          </ul>
+        </nav>
+
+        <div class="site-header__actions">
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode">
+            <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <button type="button" class="icon-btn site-nav__toggle" data-menu-toggle aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" data-calculators-page>
+      <div class="container container--medium">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li aria-current="page">Clinical calculators</li>
+          </ol>
+        </nav>
+
+        <!-- Index view -->
+        <div data-calculators-index>
+          <header class="page-header">
+            <h1 class="page-header__title">Clinical calculators</h1>
+            <p class="page-subtitle">
+              15 high-yield calculators for medical and surgical trainees. All
+              work offline and update live as you type.
+            </p>
+          </header>
+
+          <div class="calc-filters">
+            <label class="search-box">
+              <span class="sr-only">Search calculators</span>
+              <svg class="search-box__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+                <path d="M21 21l-4.3-4.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <input type="search" class="search-box__input" placeholder="Search calculators… (e.g. GCS, CURB, Wells)" data-calc-search aria-label="Search calculators" />
+            </label>
+
+            <div class="calc-categories" data-calc-categories role="tablist" aria-label="Filter by category">
+              <button type="button" class="calc-cat calc-cat--active" role="tab" aria-selected="true" data-category="all">All</button>
+            </div>
+          </div>
+
+          <div class="calc-grid" data-calc-grid aria-live="polite">
+            <div class="calc-card calc-card--skeleton" aria-hidden="true"></div>
+            <div class="calc-card calc-card--skeleton" aria-hidden="true"></div>
+            <div class="calc-card calc-card--skeleton" aria-hidden="true"></div>
+            <div class="calc-card calc-card--skeleton" aria-hidden="true"></div>
+          </div>
+
+          <div class="empty-state" data-calc-empty hidden>
+            <h2 class="empty-state__title">No calculators match your search</h2>
+            <p class="empty-state__body">Try a different term or category.</p>
+          </div>
+
+          <div class="calc-disclaimer calc-disclaimer--page" role="note">
+            <strong>Educational use only.</strong> These calculators are for
+            learning and revision. Always verify against current clinical
+            guidelines and apply clinical judgment. Do not use for direct
+            patient care decisions without local protocol review.
+          </div>
+        </div>
+
+        <!-- Detail view -->
+        <div data-calculator-detail hidden>
+          <button type="button" class="calc-back" data-calc-back>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            All calculators
+          </button>
+
+          <header class="calc-detail__header" data-calc-header></header>
+
+          <div class="calc-detail__layout">
+            <form class="calc-form" data-calc-form novalidate></form>
+            <div class="calc-result-wrap">
+              <div class="calc-result" data-calc-result hidden></div>
+              <div class="calc-result-placeholder" data-calc-result-placeholder>
+                <p>Fill in the fields to see the result.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-disclaimer" role="note">
+            <strong>Educational use only.</strong> Verify against current
+            guidelines before clinical use.
+          </div>
+        </div>
+
+        <noscript>
+          <div class="empty-state">
+            <h2 class="empty-state__title">JavaScript required</h2>
+            <p class="empty-state__body">MedPrep AI needs JavaScript enabled to run clinical calculators.</p>
+          </div>
+        </noscript>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__bottom">
+          <p class="site-footer__copy">© <span data-year>2025</span> MedPrep AI Contributors · MIT License</p>
+          <p class="site-footer__version">v0.1.0</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/js/storage.js" defer></script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/idb.js" defer></script>
+    <script src="/js/offline.js" defer></script>
+    <script src="/js/chrome.js" defer></script>
+    <script src="/js/toast.js" defer></script>
+    <script src="/js/calculators.js" defer></script>
+    <script src="/js/calculators-page.js" defer></script>
+    <script src="/js/clear-data.js" defer></script>
+    <script src="/js/pwa.js" defer></script>
+  </body>
+</html>
