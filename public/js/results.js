@@ -377,8 +377,9 @@
   }
 
   function populateTopicFilter() {
-    var select = document.querySelector('[data-filter-topic]');
-    if (!select) return;
+    var row = document.querySelector('[data-topic-chip-row]');
+    if (!row) return;
+
     var seen = new Map();
     filterState.questions.forEach(function (q) {
       if (q.topic && q.topic.slug && !seen.has(q.topic.slug)) {
@@ -386,15 +387,49 @@
       }
     });
 
-    var current = filterState.filterTopic;
-    select.innerHTML = '<option value="">All topics</option>';
+    var current = filterState.filterTopic || '';
+
+    // Build the chip row
+    var html =
+      '<button type="button" class="topic-chip' +
+      (current === '' ? ' topic-chip--active' : '') +
+      '" role="tab" aria-selected="' +
+      (current === '' ? 'true' : 'false') +
+      '" data-topic-filter="">All topics</button>';
+
     seen.forEach(function (name, slug) {
-      var opt = document.createElement('option');
-      opt.value = slug;
-      opt.textContent = name;
-      select.appendChild(opt);
+      var active = current === slug;
+      html +=
+        '<button type="button" class="topic-chip' +
+        (active ? ' topic-chip--active' : '') +
+        '" role="tab" aria-selected="' +
+        (active ? 'true' : 'false') +
+        '" data-topic-filter="' +
+        escapeHtml(slug) +
+        '">' +
+        escapeHtml(name) +
+        '</button>';
     });
-    select.value = current || '';
+
+    row.innerHTML = html;
+
+    // Wire the chips (event delegation — one listener on the row)
+    if (row.dataset.wired !== '1') {
+      row.addEventListener('click', function (e) {
+        var chip = e.target.closest('[data-topic-filter]');
+        if (!chip) return;
+        var slug = chip.getAttribute('data-topic-filter') || '';
+        filterState.filterTopic = slug;
+        // Update active state
+        row.querySelectorAll('[data-topic-filter]').forEach(function (c) {
+          var isActive = (c.getAttribute('data-topic-filter') || '') === slug;
+          c.classList.toggle('topic-chip--active', isActive);
+          c.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+        applyFilters();
+      });
+      row.dataset.wired = '1';
+    }
   }
 
   function updateFilterCounts() {
@@ -479,13 +514,8 @@
       });
     });
 
-    var topicSelect = document.querySelector('[data-filter-topic]');
-    if (topicSelect) {
-      topicSelect.addEventListener('change', function () {
-        filterState.filterTopic = topicSelect.value || '';
-        applyFilters();
-      });
-    }
+    // Topic chips are wired inside populateTopicFilter via event delegation,
+    // so no separate change listener is needed here.
 
     var resetBtn = document.querySelector('[data-review-reset]');
     if (resetBtn) {
@@ -497,7 +527,15 @@
           t.classList.toggle('review-filter-tab--active', active);
           t.setAttribute('aria-selected', active ? 'true' : 'false');
         });
-        if (topicSelect) topicSelect.value = '';
+        // Reset topic chips
+        var row = document.querySelector('[data-topic-chip-row]');
+        if (row) {
+          row.querySelectorAll('[data-topic-filter]').forEach(function (c) {
+            var isAll = (c.getAttribute('data-topic-filter') || '') === '';
+            c.classList.toggle('topic-chip--active', isAll);
+            c.setAttribute('aria-selected', isAll ? 'true' : 'false');
+          });
+        }
         applyFilters();
       });
     }
@@ -598,4 +636,5 @@
     boot();
   }
 })();
+
 

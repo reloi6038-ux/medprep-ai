@@ -18,7 +18,7 @@
  * ---------------------------------------------------------------------------
  */
 
-const CACHE_VERSION = 'medprep-v3';
+const CACHE_VERSION = 'medprep-v4';
 const APP_SHELL = [
   // Pages
   '/',
@@ -200,5 +200,6 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
 
 

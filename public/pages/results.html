@@ -22,9 +22,9 @@
     <link rel="stylesheet" href="/css/components.css" />
     <link rel="stylesheet" href="/css/landing.css" />
     <link rel="stylesheet" href="/css/quiz.css" />
+    <link rel="stylesheet" href="/css/toast.css" />
+    <link rel="stylesheet" href="/css/celebrate.css" />
     <link rel="stylesheet" href="/css/results.css" />
-      <link rel="stylesheet" href="/css/toast.css" />
-      <link rel="stylesheet" href="/css/celebrate.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -32,14 +32,7 @@
     <header class="site-header">
       <div class="container site-header__inner">
         <a class="brand" href="/" aria-label="MedPrep AI home">
-          <img
-            class="brand__mark"
-            src="/icons/icon.svg"
-            alt=""
-            width="32"
-            height="32"
-            aria-hidden="true"
-          />
+          <img class="brand__mark" src="/icons/icon.svg" alt="" width="32" height="32" aria-hidden="true" />
           <span class="brand__text">MedPrep<span class="brand__accent">AI</span></span>
         </a>
 
@@ -104,7 +97,7 @@
     </header>
 
     <main id="main" data-results-page>
-      <div class="container container--medium">
+      <div class="container results-container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <ol>
             <li><a href="/">Home</a></li>
@@ -120,6 +113,7 @@
         </div>
 
         <div data-results-content hidden>
+          <!-- Session header (single column, wraps freely) -->
           <header class="session-header">
             <div class="session-header__info">
               <p class="session-header__meta">
@@ -134,10 +128,11 @@
               </p>
               <h1 class="session-header__title" data-session-title>Results</h1>
               <p class="session-header__subtitle" data-session-summary></p>
+              <p class="session-header__date" data-session-date></p>
             </div>
-            <p class="session-header__date" data-session-date></p>
           </header>
 
+          <!-- Score section -->
           <section class="score-section" aria-label="Score summary">
             <div class="score-ring-wrap">
               <svg class="score-ring" viewBox="0 0 120 120" aria-hidden="true">
@@ -174,21 +169,30 @@
             </div>
           </section>
 
+          <!-- Topic performance -->
           <section class="dashboard-section" aria-label="Performance by topic">
             <h2 class="dashboard-section__title">Performance by topic</h2>
             <div class="topic-bars" data-results-topic-bars></div>
           </section>
 
+          <!-- Recommended revision -->
           <section class="dashboard-section" aria-label="Recommended revision">
             <h2 class="dashboard-section__title">Recommended revision</h2>
             <div class="recommendations" data-results-recommendations></div>
           </section>
 
+          <!-- Question review — redesigned -->
           <section class="dashboard-section" aria-label="Question review">
             <h2 class="dashboard-section__title">Question review</h2>
 
             <div class="review-filters" data-review-filters>
-              <div class="review-filter-tabs" role="tablist" aria-label="Filter by status">
+              <!-- Status tabs: horizontal scroll strip, no wrap -->
+              <div
+                class="review-filter-tabs"
+                role="tablist"
+                aria-label="Filter by status"
+                data-filter-tabs-scroll
+              >
                 <button
                   type="button"
                   class="review-filter-tab review-filter-tab--active"
@@ -227,19 +231,29 @@
                 </button>
               </div>
 
-              <label class="review-filter-topic">
-                <span class="review-filter-topic__label">Topic</span>
-                <select class="review-filter-topic__select" data-filter-topic>
-                  <option value="">All topics</option>
-                </select>
-              </label>
+              <!-- Topic filter: horizontal chip row, scrollable -->
+              <div class="topic-chip-row" data-topic-chip-row role="tablist" aria-label="Filter by topic">
+                <button
+                  type="button"
+                  class="topic-chip topic-chip--active"
+                  role="tab"
+                  aria-selected="true"
+                  data-topic-filter=""
+                >
+                  All topics
+                </button>
+              </div>
             </div>
 
             <div class="review-list" data-results-review></div>
 
             <div class="review-empty is-hidden" data-review-empty>
               <p>No questions match the current filter.</p>
-              <button type="button" class="btn btn-secondary btn-sm" data-review-reset>
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                data-review-reset
+              >
                 Show all questions
               </button>
             </div>
@@ -256,8 +270,8 @@
           <div class="empty-state">
             <h2 class="empty-state__title">JavaScript required</h2>
             <p class="empty-state__body">
-              MedPrep AI needs JavaScript enabled to display results. Please enable JavaScript and
-              reload this page.
+              MedPrep AI needs JavaScript enabled to display results. Please enable
+              JavaScript and reload this page.
             </p>
           </div>
         </noscript>
@@ -280,12 +294,10 @@
     <script src="/js/idb.js" defer></script>
     <script src="/js/offline.js" defer></script>
     <script src="/js/chrome.js" defer></script>
-    <script src="/js/results.js" defer></script>
-    <script src="/js/pwa.js" defer></script>
-    <script src="/js/clear-data.js" defer></script>
-      <script src="/js/toast.js" defer></script>
+    <script src="/js/toast.js" defer></script>
     <script src="/js/celebrate.js" defer></script>
+    <script src="/js/results.js" defer></script>
+    <script src="/js/clear-data.js" defer></script>
+    <script src="/js/pwa.js" defer></script>
   </body>
 </html>
-
-

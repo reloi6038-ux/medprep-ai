@@ -19,7 +19,8 @@ describe('Results filters — markup', () => {
     expect(res.text).toContain('data-filter-status="correct"');
     expect(res.text).toContain('data-filter-status="incorrect"');
     expect(res.text).toContain('data-filter-status="unanswered"');
-    expect(res.text).toContain('data-filter-topic');
+    expect(res.text).toContain('data-topic-chip-row');
+    expect(res.text).toContain('data-topic-filter');
     expect(res.text).toContain('data-review-empty');
     expect(res.text).toContain('data-review-reset');
   });
@@ -47,14 +48,18 @@ describe('Results filters — styles', () => {
     expect(res.text).toContain('.review-filter-tab');
     expect(res.text).toContain('.review-filter-tab--active');
     expect(res.text).toContain('.review-filter-tab__count');
-    expect(res.text).toContain('.review-filter-topic');
-    expect(res.text).toContain('.review-filter-topic__select');
+    expect(res.text).toContain('.topic-chip-row');
+    expect(res.text).toContain('.topic-chip');
+    expect(res.text).toContain('.topic-chip--active');
     expect(res.text).toContain('.review-empty');
   });
 
-  test('results.css has mobile responsive rules for the filter bar', async () => {
+  test('results.css has mobile-first layout (filter tabs scroll, chips scroll)', async () => {
     const res = await request(app).get('/css/results.css');
-    expect(res.text).toMatch(/@media \(max-width: 640px\)[\s\S]{0,400}\.review-filters/);
+    expect(res.text).toMatch(/\.review-filter-tabs\s*\{[^}]*overflow-x:\s*auto/);
+    expect(res.text).toMatch(/\.topic-chip-row\s*\{[^}]*overflow-x:\s*auto/);
+    expect(res.text).toMatch(/\.review-filter-tabs\s*\{[^}]*flex-wrap:\s*nowrap/);
+    expect(res.text).toMatch(/\.topic-chip-row\s*\{[^}]*flex-wrap:\s*nowrap/);
   });
 });
 
@@ -111,3 +116,4 @@ describe('Results filters — existing hooks preserved', () => {
     expect(res.text).not.toMatch(/<script>/);
   });
 });
+
