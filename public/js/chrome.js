@@ -173,6 +173,66 @@
     wireMobileMenu();
     setFooterYear();
     injectNavLinks();
+
+    // Register global keyboard shortcuts with the shortcuts module
+    // (shortcuts.js loads after chrome.js, so we defer registration slightly)
+    if (window.MedPrep && window.MedPrep.shortcuts) {
+      registerGlobalShortcuts();
+    } else {
+      // Wait for shortcuts.js to load
+      document.addEventListener('DOMContentLoaded', function () {
+        if (window.MedPrep && window.MedPrep.shortcuts) {
+          registerGlobalShortcuts();
+        }
+      });
+    }
+  }
+
+  function registerGlobalShortcuts() {
+    if (!window.MedPrep || !window.MedPrep.shortcuts) return;
+
+    // Theme toggle: Shift+D
+    window.MedPrep.shortcuts.register({
+      scope: 'General',
+      keys: ['Shift+D', 'shift+d'],
+      label: 'Toggle dark mode',
+      description: 'Switch between light and dark theme',
+      when: function (e) {
+        return e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey;
+      },
+      handler: function (e) {
+        e.preventDefault();
+        var btn = document.querySelector('[data-theme-toggle]');
+        if (btn) btn.click();
+      },
+    });
+
+    // Open help modal: '?'
+    window.MedPrep.shortcuts.register({
+      scope: 'General',
+      keys: '?',
+      label: 'Open this shortcut help',
+      description: 'Show the keyboard shortcuts modal',
+      handler: function (e) {
+        e.preventDefault();
+        // Global dispatcher already opens the modal — no-op guard
+      },
+    });
+
+    // Home: Alt+H
+    window.MedPrep.shortcuts.register({
+      scope: 'General',
+      keys: 'Alt+H',
+      label: 'Go to home page',
+      description: 'Navigate to the landing page',
+      when: function (e) {
+        return e.altKey && !e.ctrlKey && !e.metaKey;
+      },
+      handler: function (e) {
+        e.preventDefault();
+        window.location.href = '/';
+      },
+    });
   }
 
   if (document.readyState === 'loading') {
@@ -187,5 +247,6 @@
     setFooterYear: setFooterYear,
   };
 })();
+
 
 

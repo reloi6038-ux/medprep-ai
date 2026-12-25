@@ -761,6 +761,70 @@
     if (submit) submit.addEventListener('click', handleSubmit);
   }
 
+  // Register quiz keyboard shortcuts with the global shortcuts module
+  function registerQuizShortcuts() {
+    if (!window.MedPrep || !window.MedPrep.shortcuts) return;
+
+    window.MedPrep.shortcuts.register({
+      scope: 'Quiz',
+      keys: 'ArrowLeft',
+      label: 'Previous question',
+      description: 'Go back to the previous question',
+      handler: function (e) {
+        e.preventDefault();
+        prevQuestion();
+      },
+    });
+
+    window.MedPrep.shortcuts.register({
+      scope: 'Quiz',
+      keys: 'ArrowRight',
+      label: 'Next question',
+      description: 'Advance to the next question',
+      handler: function (e) {
+        e.preventDefault();
+        nextQuestion();
+      },
+    });
+
+    // 1–4 select answer A–D
+    ['1', '2', '3', '4'].forEach(function (num, i) {
+      var label = ['A', 'B', 'C', 'D'][i];
+      window.MedPrep.shortcuts.register({
+        scope: 'Quiz',
+        keys: num,
+        label: 'Select option ' + label,
+        description: 'Choose answer ' + label,
+        handler: function (e) {
+          e.preventDefault();
+          var q = state.questions[state.currentIndex];
+          if (!q) return;
+          // Simulate selecting the option
+          var input = document.querySelector(
+            '[data-option-input][value="' + label + '"]'
+          );
+          if (input) {
+            input.checked = true;
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        },
+      });
+    });
+
+    // F to flag current question
+    window.MedPrep.shortcuts.register({
+      scope: 'Quiz',
+      keys: 'f',
+      label: 'Flag for review',
+      description: 'Toggle flag on the current question',
+      handler: function (e) {
+        e.preventDefault();
+        var flagBtn = document.querySelector('[data-flag-btn]');
+        if (flagBtn) flagBtn.click();
+      },
+    });
+  }
+
   function wireVisibilityCatchup() {
     // When the tab becomes visible again, recompute the timer immediately.
     // Browsers throttle setInterval to >= 1/s in background tabs, but the
@@ -775,6 +839,7 @@
 
   function boot() {
     wireControls();
+    registerQuizShortcuts();
     wireVisibilityCatchup();
     loadSession();
   }
@@ -785,5 +850,6 @@
     boot();
   }
 })();
+
 
 

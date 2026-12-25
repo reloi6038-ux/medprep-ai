@@ -376,7 +376,24 @@
     wireSearch();
     wireCategoryTabs();
     wireAddSubjectButton();
+    wireSubjectShortcuts();
     loadSubjects();
+  }
+
+  function wireSubjectShortcuts() {
+    if (!window.MedPrep || !window.MedPrep.shortcuts) return;
+
+    window.MedPrep.shortcuts.register({
+      scope: 'Subjects',
+      keys: '/',
+      label: 'Focus search',
+      description: 'Jump to the search box',
+      handler: function (e) {
+        e.preventDefault();
+        var input = document.querySelector('[data-search-input]');
+        if (input) input.focus();
+      },
+    });
   }
 
   if (document.readyState === 'loading') {
@@ -385,3 +402,4 @@
     boot();
   }
 })();
+

@@ -557,47 +557,100 @@
   }
 
   function wireKeyboard() {
-    document.addEventListener('keydown', function (e) {
-      if (state.viewMode !== 'study') return;
-      if (state.visibleCards.length === 0) return;
+    if (!window.MedPrep || !window.MedPrep.shortcuts) return;
 
-      var tag = document.activeElement && document.activeElement.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    // Only fire shortcuts while in study mode with cards loaded
+    var inStudyMode = function () {
+      return state.viewMode === 'study' && state.visibleCards.length > 0;
+    };
 
-      // Rating shortcuts when flipped
-      if (state.flipped && !state.rated) {
-        if (e.key === '1') {
-          e.preventDefault();
-          rateCurrentCard(1);
-          return;
-        }
-        if (e.key === '2') {
-          e.preventDefault();
-          rateCurrentCard(3);
-          return;
-        }
-        if (e.key === '3') {
-          e.preventDefault();
-          rateCurrentCard(4);
-          return;
-        }
-        if (e.key === '4') {
-          e.preventDefault();
-          rateCurrentCard(5);
-          return;
-        }
-      }
-
-      if (e.key === ' ' || e.code === 'Space') {
+    window.MedPrep.shortcuts.register({
+      scope: 'Flashcards',
+      keys: 'Space',
+      label: 'Flip card',
+      description: 'Reveal the answer side',
+      when: inStudyMode,
+      handler: function (e) {
         e.preventDefault();
         flip();
-      } else if (e.key === 'ArrowLeft') {
+      },
+    });
+
+    window.MedPrep.shortcuts.register({
+      scope: 'Flashcards',
+      keys: 'ArrowLeft',
+      label: 'Previous card',
+      description: 'Go back to the previous flashcard',
+      when: inStudyMode,
+      handler: function (e) {
         e.preventDefault();
         navigate(-1);
-      } else if (e.key === 'ArrowRight') {
+      },
+    });
+
+    window.MedPrep.shortcuts.register({
+      scope: 'Flashcards',
+      keys: 'ArrowRight',
+      label: 'Next card',
+      description: 'Advance to the next flashcard',
+      when: inStudyMode,
+      handler: function (e) {
         e.preventDefault();
         navigate(1);
-      }
+      },
+    });
+
+    // Rating shortcuts — only active when flipped and not yet rated
+    var canRate = function () {
+      return inStudyMode() && state.flipped && !state.rated;
+    };
+
+    window.MedPrep.shortcuts.register({
+      scope: 'Flashcards',
+      keys: '1',
+      label: 'Rate: Again',
+      description: 'Reset and review again tomorrow',
+      when: canRate,
+      handler: function (e) {
+        e.preventDefault();
+        rateCurrentCard(1);
+      },
+    });
+
+    window.MedPrep.shortcuts.register({
+      scope: 'Flashcards',
+      keys: '2',
+      label: 'Rate: Hard',
+      description: 'Passed with difficulty',
+      when: canRate,
+      handler: function (e) {
+        e.preventDefault();
+        rateCurrentCard(3);
+      },
+    });
+
+    window.MedPrep.shortcuts.register({
+      scope: 'Flashcards',
+      keys: '3',
+      label: 'Rate: Good',
+      description: 'Passed normally',
+      when: canRate,
+      handler: function (e) {
+        e.preventDefault();
+        rateCurrentCard(4);
+      },
+    });
+
+    window.MedPrep.shortcuts.register({
+      scope: 'Flashcards',
+      keys: '4',
+      label: 'Rate: Easy',
+      description: 'Passed easily — longer interval',
+      when: canRate,
+      handler: function (e) {
+        e.preventDefault();
+        rateCurrentCard(5);
+      },
     });
   }
 
@@ -631,3 +684,4 @@
     boot();
   }
 })();
+

@@ -670,6 +670,40 @@
     wireMessageActions();
     wireClearChat();
     updateInputState();
+    registerAssistantShortcuts();
+  }
+
+  function registerAssistantShortcuts() {
+    if (!window.MedPrep || !window.MedPrep.shortcuts) return;
+
+    window.MedPrep.shortcuts.register({
+      scope: 'Assistant',
+      keys: 'Shift+Enter',
+      label: 'Submit question',
+      description: 'Send the question in the composer (Enter alone submits too)',
+      when: function () {
+        return true;
+      },
+      handler: function () {
+        // The composer already handles Shift+Enter natively — no-op for
+        // documentation purposes (the modal still lists it)
+      },
+    });
+
+    window.MedPrep.shortcuts.register({
+      scope: 'Assistant',
+      keys: 'Escape',
+      label: 'Close quiz',
+      description: 'Close the inline quiz if one is open',
+      when: function () {
+        return Boolean(document.querySelector('.inline-quiz'));
+      },
+      handler: function (e) {
+        e.preventDefault();
+        var closeBtn = document.querySelector('[data-quiz-close]');
+        if (closeBtn) closeBtn.click();
+      },
+    });
   }
 
   if (document.readyState === 'loading') {
@@ -678,5 +712,6 @@
     boot();
   }
 })();
+
 
 
