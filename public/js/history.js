@@ -304,8 +304,193 @@
     }
   }
 
+
+  // ---------- Export CSV (Phase 26.17) ----------
+
+  async function collectAllSessionsForExport() {
+    var items = [];
+
+    // 1. Offline sessions from IDB
+    try {
+      if (window.MedPrep && window.MedPrep.idb) {
+        var offline = await window.MedPrep.idb.getAllSessions();
+        if (Array.isArray(offline)) {
+          offline
+            .filter(function (s) {
+              return s.status !== 'in-progress';
+            })
+            .forEach(function (s) {
+              var r = s.results || {};
+              items.push({
+                date: s.submittedAt || s.startedAt || '',
+                mode: s.mode === 'exam' ? 'Exam' : 'Practice',
+                subject:
+                  (s.subject && s.subject.name) ||
+                  (s.subject && s.subject.slug) ||
+                  'General',
+                topicSlug:
+                  (s.topic && s.topic.slug) || '',
+                questions: (s.questions || []).length,
+                correct: r.correct || 0,
+                incorrect: r.incorrect || 0,
+                unanswered: r.unanswered || 0,
+                score: Math.round(r.scorePercentage || 0),
+                offline: true,
+                source: 'offline',
+              });
+            });
+        }
+      }
+    } catch (err) {
+      console.warn('[export] offline fetch failed:', err.message);
+    }
+
+    // 2. Online sessions from API (fetch all pages)
+    if (typeof navigator === 'undefined' || navigator.onLine !== false) {
+      try {
+        var anonId =
+          (window.MedPrep &&
+            window.MedPrep.storage &&
+            window.MedPrep.storage.getAnonymousId &&
+            window.MedPrep.storage.getAnonymousId()) ||
+          '';
+        var page = 1;
+        var maxPages = 10; // safety cap
+        while (page <= maxPages) {
+          var response = await fetch(
+            '/api/exams/history?page=' + page + '&limit=100',
+            {
+              headers: {
+                Accept: 'application/json',
+                'X-Anonymous-Id': anonId,
+              },
+              credentials: 'same-origin',
+            }
+          );
+          if (!response.ok) break;
+          var json = await response.json();
+          var batch = Array.isArray(json.data) ? json.data : [];
+          batch.forEach(function (s) {
+            var date = s.submittedAt || s.startedAt || '';
+            items.push({
+              date: date,
+              mode: s.mode === 'exam' ? 'Exam' : 'Practice',
+              subject: (s.subject && s.subject.name) || 'General',
+              topicSlug: '',
+              questions: s.totalQuestions || 0,
+              correct: s.correct || 0,
+              incorrect:
+                (s.totalQuestions || 0) - (s.correct || 0),
+              unanswered: 0,
+              score: Math.round(s.scorePercentage || 0),
+              offline: false,
+              source: 'online',
+            });
+          });
+          var meta = json.meta || {};
+          if (!meta.pages || page >= meta.pages) break;
+          page += 1;
+        }
+      } catch (err) {
+        console.warn('[export] API fetch failed:', err.message);
+      }
+    }
+
+    // Sort by date descending
+    items.sort(function (a, b) {
+      return new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime();
+    });
+
+    return items;
+  }
+
+  function formatDateForCsv(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    // ISO 8601 without milliseconds — universally parseable
+    return d.toISOString().replace(/\.\d{3}Z$/, 'Z');
+  }
+
+  function wireExport() {
+    var btn = document.querySelector('[data-export-csv]');
+    if (!btn) return;
+
+    btn.addEventListener('click', async function () {
+      var originalLabel = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = 'Exporting…';
+
+      try {
+        var items = await collectAllSessionsForExport();
+        if (items.length === 0) {
+          if (window.MedPrep && window.MedPrep.toast) {
+            window.MedPrep.toast.warning('No sessions to export yet');
+          }
+          return;
+        }
+
+        var rows = items.map(function (s) {
+          return {
+            date: formatDateForCsv(s.date),
+            mode: s.mode,
+            subject: s.subject,
+            questions: s.questions,
+            correct: s.correct,
+            incorrect: s.incorrect,
+            unanswered: s.unanswered,
+            score: s.score,
+            source: s.source,
+          };
+        });
+
+        var columns = [
+          { key: 'date', label: 'Date' },
+          { key: 'mode', label: 'Mode' },
+          { key: 'subject', label: 'Subject' },
+          { key: 'questions', label: 'Questions' },
+          { key: 'correct', label: 'Correct' },
+          { key: 'incorrect', label: 'Incorrect' },
+          { key: 'unanswered', label: 'Unanswered' },
+          { key: 'score', label: 'Score %' },
+          { key: 'source', label: 'Source' },
+        ];
+
+        var filename =
+          'medprep-history-' +
+          new Date().toISOString().slice(0, 10) +
+          '.csv';
+
+        if (window.MedPrep && window.MedPrep.csv) {
+          window.MedPrep.csv.download(filename, rows, columns);
+        } else {
+          if (window.MedPrep && window.MedPrep.toast) {
+            window.MedPrep.toast.error('CSV module not loaded');
+          }
+        }
+
+        if (window.MedPrep && window.MedPrep.toast) {
+          window.MedPrep.toast.success(
+            'Exported ' + rows.length + ' session' + (rows.length === 1 ? '' : 's')
+          );
+        }
+      } catch (err) {
+        console.warn('[export] Failed:', err);
+        if (window.MedPrep && window.MedPrep.toast) {
+          window.MedPrep.toast.error(
+            'Export failed: ' + ((err && err.message) || 'unknown error')
+          );
+        }
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalLabel;
+      }
+    });
+  }
+
   function boot() {
     wirePagination();
+    wireExport();
     loadWithMeta();
   }
 
@@ -315,3 +500,4 @@
     boot();
   }
 })();
+

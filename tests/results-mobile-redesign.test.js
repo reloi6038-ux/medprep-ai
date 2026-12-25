@@ -94,3 +94,31 @@ describe('Results mobile redesign — JS wiring', () => {
     expect(res.text).not.toContain('review-filter-topic__select');
   });
 });
+
+describe('Results breadcrumb — horizontal layout (Phase 26.18)', () => {
+  test('results.css defines .breadcrumb ol as a flex row', async () => {
+    const res = await request(app).get('/css/results.css');
+    expect(res.text).toMatch(/\.breadcrumb ol\s*\{[^}]*display:\s*flex/);
+  });
+
+  test('results.css removes default list-style on breadcrumb ol', async () => {
+    const res = await request(app).get('/css/results.css');
+    expect(res.text).toMatch(/\.breadcrumb ol\s*\{[^}]*list-style:\s*none/);
+  });
+
+  test('breadcrumb has slash separator via ::after', async () => {
+    const res = await request(app).get('/css/results.css');
+    expect(res.text).toMatch(/\.breadcrumb li:not\(:last-child\)::after/);
+    expect(res.text).toMatch(/content:\s*'\/'/);
+  });
+
+  test('breadcrumb current page has emphasis styling', async () => {
+    const res = await request(app).get('/css/results.css');
+    expect(res.text).toMatch(/\.breadcrumb \[aria-current='page'\]/);
+  });
+
+  test('breadcrumb wraps gracefully on very narrow screens', async () => {
+    const res = await request(app).get('/css/results.css');
+    expect(res.text).toMatch(/@media \(max-width: 480px\)[\s\S]{0,800}\.breadcrumb/);
+  });
+});

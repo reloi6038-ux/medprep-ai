@@ -625,8 +625,36 @@
     }
   }
 
+
+  // ---------- Share button (Phase 26.17) ----------
+
+  function wireShare() {
+    var buttons = document.querySelectorAll('[data-share-results]');
+    if (buttons.length === 0) return;
+
+    var sessionId = getSessionId();
+    var shareUrl = sessionId
+      ? window.location.origin + '/results?session=' + encodeURIComponent(sessionId)
+      : window.location.href;
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', async function () {
+        if (!window.MedPrep || !window.MedPrep.share) return;
+        var title = document.title || 'MedPrep AI result';
+        try {
+          await window.MedPrep.share.shareUrl(shareUrl, title);
+        } catch (err) {
+          if (window.MedPrep.toast) {
+            window.MedPrep.toast.error('Could not share: ' + (err && err.message));
+          }
+        }
+      });
+    });
+  }
+
   function boot() {
     wireReviewFilters();
+    wireShare();
     load();
   }
 
@@ -636,5 +664,6 @@
     boot();
   }
 })();
+
 
 

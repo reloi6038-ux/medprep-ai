@@ -18,7 +18,7 @@
  * ---------------------------------------------------------------------------
  */
 
-const CACHE_VERSION = 'medprep-v6';
+const CACHE_VERSION = 'medprep-v7';
 const APP_SHELL = [
   // Pages
   '/',
@@ -95,6 +95,8 @@ const APP_SHELL = [
   '/js/celebrate.js',
   '/js/bottom-nav.js',
   '/js/shortcuts.js',
+  '/js/share.js',
+  '/js/export-csv.js',
 ];
 
 // ---------- install: pre-cache the app shell ----------
@@ -204,6 +206,7 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
 
 
 
