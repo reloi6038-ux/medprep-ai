@@ -331,6 +331,21 @@
       renderWeekly(data.weekly || []);
       renderMissed(data.topMissed || []);
       renderRecent(data.recent || []);
+
+      // Render achievements grid + check for newly unlocked badges
+      if (window.MedPrep && window.MedPrep.achievementsUI) {
+        try {
+          window.MedPrep.achievementsUI.render(
+            '[data-achievements-grid]',
+            data,
+            {}
+          );
+          window.MedPrep.achievementsUI.watch(data, {});
+        } catch (achErr) {
+          console.warn('[dashboard] achievements failed:', achErr.message);
+        }
+      }
+
       showContent();
     } catch (err) {
       showError(err.message || 'Unknown error');
@@ -347,3 +362,4 @@
     boot();
   }
 })();
+

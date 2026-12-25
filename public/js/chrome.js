@@ -80,6 +80,14 @@
     if (!navList) return;
 
     // Dashboard link — first injected nav item
+    if (!navList.querySelector('a[href="/achievements"]')) {
+      var liAch = document.createElement('li');
+      var aAch = document.createElement('a');
+      aAch.href = '/achievements';
+      aAch.textContent = 'Achievements';
+      liAch.appendChild(aAch);
+      navList.appendChild(liAch);
+    }
     if (!navList.querySelector('a[href="/dashboard"]')) {
       var liD = document.createElement('li');
       var aD = document.createElement('a');
@@ -247,6 +255,7 @@
     setFooterYear: setFooterYear,
   };
 })();
+
 
 
 

@@ -18,7 +18,7 @@
  * ---------------------------------------------------------------------------
  */
 
-const CACHE_VERSION = 'medprep-v7';
+const CACHE_VERSION = 'medprep-v8';
 const APP_SHELL = [
   // Pages
   '/',
@@ -40,6 +40,7 @@ const APP_SHELL = [
   '/admin',
   '/calculators',
   '/labs',
+  '/achievements',
   // Stylesheets
   '/css/tokens.css',
   '/css/themes.css',
@@ -60,6 +61,7 @@ const APP_SHELL = [
   '/css/celebrate.css',
   '/css/bottom-nav.css',
   '/css/shortcuts.css',
+  '/css/achievements.css',
   // Scripts
   '/js/theme-bootstrap.js',
   '/js/storage.js',
@@ -97,6 +99,9 @@ const APP_SHELL = [
   '/js/shortcuts.js',
   '/js/share.js',
   '/js/export-csv.js',
+  '/js/achievements.js',
+  '/js/achievements-ui.js',
+  '/js/achievements-page.js',
 ];
 
 // ---------- install: pre-cache the app shell ----------
@@ -206,6 +211,7 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
 
 
 

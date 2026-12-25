@@ -384,6 +384,29 @@
     var detail = document.querySelector('[data-calculator-detail]');
     if (!index || !detail) return;
 
+    // Track unique calculators tried (for achievements)
+    try {
+      var seen = JSON.parse(localStorage.getItem('medprep.calculatorsSeen') || '[]');
+      if (!Array.isArray(seen)) seen = [];
+      if (seen.indexOf(calc.id) === -1) {
+        seen.push(calc.id);
+        localStorage.setItem('medprep.calculatorsSeen', JSON.stringify(seen));
+        if (window.MedPrep && window.MedPrep.achievements) {
+          var counts = JSON.parse(localStorage.getItem('medprep.counts') || '{}');
+          counts.calculatorsTried = seen.length;
+          localStorage.setItem('medprep.counts', JSON.stringify(counts));
+          if (seen.length === 15 && window.MedPrep.achievementsUI) {
+            window.MedPrep.achievementsUI.watch(
+              { totals: { quizzes: 0, questions: 0 }, streak: { longest: 0 } },
+              {}
+            );
+          }
+        }
+      }
+    } catch (_) {
+      /* ignore */
+    }
+
     state.activeCalc = calc;
     renderHeader(calc);
     renderForm(calc);
@@ -486,3 +509,4 @@
     boot();
   }
 })();
+

@@ -387,6 +387,21 @@
         timestamp: Date.now(),
       });
 
+      // Increment the assistant question counter (used by achievements)
+      if (window.MedPrep && window.MedPrep.achievements) {
+        try {
+          var count = window.MedPrep.achievements.incrementCount('assistantQuestions', 1);
+          if (window.MedPrep.achievementsUI && count === 10) {
+            window.MedPrep.achievementsUI.watch(
+              { totals: { quizzes: 0, questions: 0 }, streak: { longest: 0 } },
+              {}
+            );
+          }
+        } catch (_) {
+          /* ignore */
+        }
+      }
+
       renderMessages();
       saveHistory();
     } catch (err) {
@@ -712,6 +727,7 @@
     boot();
   }
 })();
+
 
 
 

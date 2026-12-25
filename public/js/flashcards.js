@@ -346,6 +346,15 @@
 
     await saveCardState(card._id, newState);
 
+    // Increment the flashcard counter (used by achievements)
+    if (window.MedPrep && window.MedPrep.achievements) {
+      try {
+        window.MedPrep.achievements.incrementCount('flashcardsReviewed', 1);
+      } catch (_) {
+        /* ignore */
+      }
+    }
+
     state.rated = true;
     updateRatingVisibility(card);
 
@@ -372,6 +381,18 @@
     } else {
       // In All mode — stay on current card until user clicks Next
       render();
+    }
+
+    // Check for newly-earned flashcard achievement
+    if (window.MedPrep && window.MedPrep.achievementsUI) {
+      try {
+        window.MedPrep.achievementsUI.watch(
+          { totals: { quizzes: 0, questions: 0 }, streak: { longest: 0 } },
+          {}
+        );
+      } catch (achErr) {
+        console.warn('[flashcards] achievements check failed:', achErr.message);
+      }
     }
   }
 
@@ -684,4 +705,5 @@
     boot();
   }
 })();
+
 

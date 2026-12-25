@@ -26,6 +26,7 @@
       <link rel="stylesheet" href="/css/celebrate.css" />
       <link rel="stylesheet" href="/css/bottom-nav.css" />
       <link rel="stylesheet" href="/css/shortcuts.css" />
+      <link rel="stylesheet" href="/css/achievements.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -204,6 +205,15 @@
             <ul class="recent-list" data-recent-list></ul>
           </section>
 
+          <!-- Achievements -->
+          <section class="dash-section" aria-label="Achievements">
+            <header class="dash-section__header">
+              <h2 class="dash-section__title">Achievements</h2>
+              <span class="achievements-summary" data-achievements-summary>0 / 12 unlocked</span>
+            </header>
+            <div class="achievements-grid" data-achievements-grid></div>
+          </section>
+
           <div class="dashboard-actions">
             <a href="/subjects" class="btn btn-primary btn-lg">Start a new quiz</a>
           </div>
@@ -235,6 +245,8 @@
     <script src="/js/offline.js" defer></script>
     <script src="/js/chrome.js" defer></script>
     <script src="/js/bottom-nav.js" defer></script>
+        <script src="/js/achievements.js" defer></script>
+    <script src="/js/achievements-ui.js" defer></script>
     <script src="/js/dashboard.js" defer></script>
     <script src="/js/clear-data.js" defer></script>
     <script src="/js/pwa.js" defer></script>
@@ -245,6 +257,7 @@
     <script src="/js/celebrate.js" defer></script>
   </body>
 </html>
+
 
 
 

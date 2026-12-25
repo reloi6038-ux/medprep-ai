@@ -2,13 +2,6 @@
  * subjects.css — subject browser + single subject page
  */
 
-/* ---------- Breadcrumb ---------- */
-
-.breadcrumb {
-  padding-block: var(--space-6) 0;
-  font-size: var(--text-sm);
-}
-
 .breadcrumb ol {
   display: flex;
   flex-wrap: wrap;
